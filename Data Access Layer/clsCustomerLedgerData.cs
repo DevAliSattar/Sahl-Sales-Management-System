@@ -248,40 +248,34 @@ namespace Data_Access_Layer
                 Update(existingLedgerID, customerID, invoiceID, null, tranDate, debit, credit, notes, "Invoice", currency, con, tran);
             }
         }
-        
+
 
         public static decimal GetBalance(int customerID, string currency)
         {
             decimal balance = 0;
-            using (SqlConnection con = new SqlConnection(clsDataAccessSetting.Connection))
+            string query = "SELECT ISNULL(SUM(Debit - Credit), 0) FROM CustomerLedger WHERE CustomerID = @CustomerID AND Currency = @Currency";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
             {
-                // Logic: Sum(Debit - Credit).
-                // Filter: 
-                // If Currency is IQD: Include 'IQD' AND NULL
-                // If Currency is USD: Include 'USD' only
-
-                string query = @"
-                    SELECT SUM(Debit - Credit) 
-                    FROM CustomerLedger 
-                    WHERE CustomerID = @CustomerID 
-                    AND (Currency = @Currency OR (@Currency = 'IQD' AND Currency IS NULL))
-                ";
-
-                using (SqlCommand cmd = new SqlCommand(query, con))
+                using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    cmd.Parameters.AddWithValue("@CustomerID", customerID);
-                    cmd.Parameters.AddWithValue("@Currency", currency);
+                    // --- الحل هنا: يجب ربط الباراميترات بالقيمة المرسلة ---
+                    command.Parameters.AddWithValue("@CustomerID", customerID);
+                    command.Parameters.AddWithValue("@Currency", currency);
 
                     try
                     {
-                        con.Open();
-                        object result = cmd.ExecuteScalar();
-                        if (result != null && result != DBNull.Value)
+                        connection.Open();
+                        object result = command.ExecuteScalar();
+                        if (result != null && decimal.TryParse(result.ToString(), out decimal dbBalance))
                         {
-                            balance = Convert.ToDecimal(result);
+                            balance = dbBalance;
                         }
                     }
-                    catch { /* Ignore or Log */ }
+                    catch (Exception ex)
+                    {
+                        // سجل الخطأ أو تعامل معه
+                    }
                 }
             }
             return balance;

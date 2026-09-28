@@ -23,8 +23,9 @@ namespace SAHL.Accounting
 
         private void frmJournalEntry_Load(object sender, EventArgs e)
         {
+            _UpdateBalance(sender, e);
             _LoadCustomers();
-            cmbCurrency.SelectedIndex = 0; // IQD Default
+            cmbCurrency.SelectedIndex = 1; // IQD Default
 
             // Disable Entry Number Editing
             numEntryNumber.Enabled = false;
@@ -66,7 +67,7 @@ namespace SAHL.Accounting
             Font contentFont = new Font("Janna LT", 12, FontStyle.Regular);
 
             // Title
-            string storeName = SAHL.Global.clsGlobal.CurrentUser?.StoreName ?? "سند قيد";
+            string storeName = SAHL.Global.clsGlobal.CurrentUser?.UserName ?? "سند قيد";
             if (string.IsNullOrEmpty(storeName)) storeName = "سند قيد";
 
             SizeF titleSize = g.MeasureString(storeName, titleFont);
@@ -230,17 +231,19 @@ namespace SAHL.Accounting
         {
             if (cmbCustomer.SelectedIndex == -1)
             {
-                MessageBox.Show("الرجاء اختيار الحساب");
+                MessageBox.Show("الرجاء اختيار الحساب", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             if (numAmount.Value <= 0)
             {
-                MessageBox.Show("الرجاء ادخال مبلغ صالح");
+                MessageBox.Show("الرجاء إدخال مبلغ صالح أكبر من صفر", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             if (cmbCurrency.SelectedIndex == -1)
             {
-                MessageBox.Show("الرجاء اختيار العملة");
+                MessageBox.Show("الرجاء اختيار العملة", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -250,50 +253,70 @@ namespace SAHL.Accounting
                 dynamic item = cmbCustomer.SelectedItem;
                 customerID = item.Value;
             }
-            catch { return; }
+            catch
+            {
+                MessageBox.Show("خطأ في تحديد الزبون", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             decimal amount = numAmount.Value;
             string currency = cmbCurrency.Text;
             int? entryNumber = numEntryNumber.Value > 0 ? (int?)numEntryNumber.Value : null;
-            bool isDebit = rbDebit.Checked; // Debit = We give / Charge -> Increase Debt
-                                            // However, context matters.
-                                            // If "Qayd Dayn" (Credit) -> Payment Received -> Decrease Debt
-                                            // If "Qayd Madin" (Debit) -> Charge/Fee -> Increase Debt
+            bool isDebit = rbDebit.Checked;
 
-            // Ledger Logic:
-            // Debit Column vs Credit Column
-            decimal debitAmount = isDebit ? amount : 0;
-            decimal creditAmount = isDebit ? 0 : amount;
+            // حساب المدين والدائن والتغير في الرصيد الجديد
+            decimal newDebit = isDebit ? amount : 0;
+            decimal newCredit = isDebit ? 0 : amount;
+            decimal newBalanceChange = isDebit ? amount : -amount;
 
-            // Balance Update Logic:
-            // Increase Balance if Debit, Decrease if Credit
-            decimal balanceChange = isDebit ? amount : -amount;
-
-            // 1. Create Ledger Entry using BLL
-            clsCustomerLedger ledger = new clsCustomerLedger();
-            ledger.CustomerID = customerID;
-            ledger.TranDate = dtpDate.Value;
-            ledger.EntryNumber = entryNumber;
-            ledger.Debit = debitAmount;
-            ledger.Credit = creditAmount;
-            ledger.Notes = txtNotes.Text;
-            ledger.SourceType = "Journal";
-            ledger.Currency = currency;
-
-            if (ledger.Save())
+            // 2. معالجة الحفظ حسب الوضع (إضافة جديد أو تعديل)
+            if (_Mode == enMode.AddNew)
             {
-                // 2. Update Customer Balance
-                clsCustomers.UpdateBalance(customerID, balanceChange, currency);
+                _Ledger = new clsCustomerLedger();
+            }
+            else // Mode == Update
+            {
+                // إلغاء أثر القيد القديم قبل تطبيق التعديل الجديد
+                decimal oldBalanceChange = (_Ledger.Debit > 0) ? _Ledger.Debit : -_Ledger.Credit;
+                clsCustomers.UpdateBalance(_Ledger.CustomerID, -oldBalanceChange, _Ledger.Currency);
+            }
 
-                MessageBox.Show("تم حفظ القيد بنجاح");
-                // Reset
-                numAmount.Value = 0;
-                numEntryNumber.Value = 0;
-                txtNotes.Clear();
+            // 3. تعبئة بيانات القيد
+            _Ledger.CustomerID = customerID;
+            _Ledger.TranDate = dtpDate.Value;
+            _Ledger.EntryNumber = entryNumber;
+            _Ledger.Debit = newDebit;
+            _Ledger.Credit = newCredit;
+            _Ledger.Notes = txtNotes.Text;
+            _Ledger.SourceType = "Journal";
+            _Ledger.Currency = currency;
+
+            // 4. تنفيذ الحفظ وتحديث الرصيد
+            if (_Ledger.Save())
+            {
+                // تطبيق التغير الجديد على رصيد الزبون
+                clsCustomers.UpdateBalance(customerID, newBalanceChange, currency);
+
+                MessageBox.Show("تم حفظ القيد بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (_Mode == enMode.AddNew)
+                {
+                    // إعادة ضبط الشاشة لإضافة قيد جديد
+                    numAmount.Value = 0;
+                    txtNotes.Clear();
+                    numEntryNumber.Value = clsCustomerLedger.GetNextEntryNumber();
+                }
+                else
+                {
+                    this.Close();
+                }
+
+                // تحديث الرصيد الظاهر في الشاشة فوراً
+                _UpdateBalance(sender, e);
             }
             else
             {
-                MessageBox.Show("فشل الحفظ");
+                MessageBox.Show("فشل حفظ القيد في قاعدة البيانات", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

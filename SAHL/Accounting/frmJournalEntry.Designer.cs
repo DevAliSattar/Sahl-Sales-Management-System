@@ -48,49 +48,49 @@ namespace SAHL.Accounting
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Janna LT", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(521, 168);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(61, 30);
+            this.label1.Size = new System.Drawing.Size(64, 20);
             this.label1.TabIndex = 0;
             this.label1.Text = ": الحساب";
             // 
             // cmbCustomer
             // 
             this.cmbCustomer.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbCustomer.Font = new System.Drawing.Font("Janna LT", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbCustomer.FormattingEnabled = true;
             this.cmbCustomer.Location = new System.Drawing.Point(322, 169);
             this.cmbCustomer.Name = "cmbCustomer";
-            this.cmbCustomer.Size = new System.Drawing.Size(193, 32);
+            this.cmbCustomer.Size = new System.Drawing.Size(193, 24);
             this.cmbCustomer.TabIndex = 1;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Janna LT", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(521, 244);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(59, 30);
+            this.label2.Size = new System.Drawing.Size(62, 20);
             this.label2.TabIndex = 2;
             this.label2.Text = ": التاريخ";
             // 
             // dtpDate
             // 
-            this.dtpDate.Font = new System.Drawing.Font("Janna LT", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpDate.CustomFormat = "dd/MM/yyyy";
+            this.dtpDate.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpDate.Location = new System.Drawing.Point(322, 244);
             this.dtpDate.Name = "dtpDate";
-            this.dtpDate.Size = new System.Drawing.Size(193, 32);
+            this.dtpDate.Size = new System.Drawing.Size(193, 22);
             this.dtpDate.TabIndex = 3;
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.rbCredit);
             this.groupBox1.Controls.Add(this.rbDebit);
-            this.groupBox1.Font = new System.Drawing.Font("Janna LT", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(297, 282);
+            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.groupBox1.Location = new System.Drawing.Point(310, 327);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.groupBox1.Size = new System.Drawing.Size(218, 56);
@@ -101,9 +101,9 @@ namespace SAHL.Accounting
             // rbCredit
             // 
             this.rbCredit.AutoSize = true;
-            this.rbCredit.Location = new System.Drawing.Point(23, 23);
+            this.rbCredit.Location = new System.Drawing.Point(12, 23);
             this.rbCredit.Name = "rbCredit";
-            this.rbCredit.Size = new System.Drawing.Size(86, 28);
+            this.rbCredit.Size = new System.Drawing.Size(90, 20);
             this.rbCredit.TabIndex = 1;
             this.rbCredit.Text = "دائن (قبض)";
             this.rbCredit.UseVisualStyleBackColor = true;
@@ -114,7 +114,7 @@ namespace SAHL.Accounting
             this.rbDebit.Checked = true;
             this.rbDebit.Location = new System.Drawing.Point(105, 23);
             this.rbDebit.Name = "rbDebit";
-            this.rbDebit.Size = new System.Drawing.Size(92, 28);
+            this.rbDebit.Size = new System.Drawing.Size(94, 20);
             this.rbDebit.TabIndex = 0;
             this.rbDebit.TabStop = true;
             this.rbDebit.Text = "مدين (صرف)";
@@ -123,54 +123,54 @@ namespace SAHL.Accounting
             // numAmount
             // 
             this.numAmount.DecimalPlaces = 2;
-            this.numAmount.Font = new System.Drawing.Font("Janna LT", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numAmount.Location = new System.Drawing.Point(322, 351);
+            this.numAmount.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numAmount.Location = new System.Drawing.Point(322, 389);
             this.numAmount.Maximum = new decimal(new int[] {
             100000000,
             0,
             0,
             0});
             this.numAmount.Name = "numAmount";
-            this.numAmount.Size = new System.Drawing.Size(193, 32);
+            this.numAmount.Size = new System.Drawing.Size(193, 22);
             this.numAmount.TabIndex = 5;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Janna LT", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(521, 349);
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(521, 387);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(60, 30);
+            this.label3.Size = new System.Drawing.Size(51, 20);
             this.label3.TabIndex = 6;
             this.label3.Text = ": المبلغ";
             // 
             // cmbCurrency
             // 
             this.cmbCurrency.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbCurrency.Font = new System.Drawing.Font("Janna LT", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbCurrency.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbCurrency.FormattingEnabled = true;
             this.cmbCurrency.Items.AddRange(new object[] {
             "IQD",
             "USD"});
-            this.cmbCurrency.Location = new System.Drawing.Point(322, 408);
+            this.cmbCurrency.Location = new System.Drawing.Point(320, 427);
             this.cmbCurrency.Name = "cmbCurrency";
-            this.cmbCurrency.Size = new System.Drawing.Size(193, 32);
+            this.cmbCurrency.Size = new System.Drawing.Size(193, 24);
             this.cmbCurrency.TabIndex = 7;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Janna LT", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(521, 408);
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(519, 427);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(63, 30);
+            this.label4.Size = new System.Drawing.Size(53, 20);
             this.label4.TabIndex = 8;
             this.label4.Text = ": العملة";
             // 
             // txtNotes
             // 
-            this.txtNotes.Font = new System.Drawing.Font("Janna LT", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtNotes.Location = new System.Drawing.Point(322, 466);
+            this.txtNotes.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNotes.Location = new System.Drawing.Point(320, 485);
             this.txtNotes.Multiline = true;
             this.txtNotes.Name = "txtNotes";
             this.txtNotes.Size = new System.Drawing.Size(193, 62);
@@ -179,10 +179,10 @@ namespace SAHL.Accounting
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Janna LT", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(521, 465);
+            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(519, 484);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(80, 30);
+            this.label5.Size = new System.Drawing.Size(72, 20);
             this.label5.TabIndex = 10;
             this.label5.Text = ": ملاحظات";
             // 
@@ -215,49 +215,49 @@ namespace SAHL.Accounting
             // lblCurrentBalance
             // 
             this.lblCurrentBalance.AutoSize = true;
-            this.lblCurrentBalance.Font = new System.Drawing.Font("Janna LT", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCurrentBalance.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCurrentBalance.ForeColor = System.Drawing.Color.Green;
-            this.lblCurrentBalance.Location = new System.Drawing.Point(12, 303);
+            this.lblCurrentBalance.Location = new System.Drawing.Point(320, 289);
             this.lblCurrentBalance.Name = "lblCurrentBalance";
             this.lblCurrentBalance.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.lblCurrentBalance.Size = new System.Drawing.Size(35, 30);
+            this.lblCurrentBalance.Size = new System.Drawing.Size(28, 20);
             this.lblCurrentBalance.TabIndex = 13;
             this.lblCurrentBalance.Text = "\" \"";
             // 
             // lblLedgerIDValue
             // 
             this.lblLedgerIDValue.AutoSize = true;
-            this.lblLedgerIDValue.Font = new System.Drawing.Font("Janna LT", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLedgerIDValue.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLedgerIDValue.ForeColor = System.Drawing.Color.Red;
             this.lblLedgerIDValue.Location = new System.Drawing.Point(397, 128);
             this.lblLedgerIDValue.Name = "lblLedgerIDValue";
-            this.lblLedgerIDValue.Size = new System.Drawing.Size(42, 29);
+            this.lblLedgerIDValue.Size = new System.Drawing.Size(35, 18);
             this.lblLedgerIDValue.TabIndex = 21;
             this.lblLedgerIDValue.Text = "N/A";
             // 
             // lblLedgerIDLabel
             // 
             this.lblLedgerIDLabel.AutoSize = true;
-            this.lblLedgerIDLabel.Font = new System.Drawing.Font("Janna LT", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLedgerIDLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLedgerIDLabel.Location = new System.Drawing.Point(520, 124);
             this.lblLedgerIDLabel.Name = "lblLedgerIDLabel";
-            this.lblLedgerIDLabel.Size = new System.Drawing.Size(98, 35);
+            this.lblLedgerIDLabel.Size = new System.Drawing.Size(80, 24);
             this.lblLedgerIDLabel.TabIndex = 20;
             this.lblLedgerIDLabel.Text = ": رقم القيد";
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Janna LT", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.Location = new System.Drawing.Point(521, 204);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(85, 30);
+            this.label6.Size = new System.Drawing.Size(70, 20);
             this.label6.TabIndex = 22;
             this.label6.Text = ": رقم القيد";
             // 
             // numEntryNumber
             // 
-            this.numEntryNumber.Font = new System.Drawing.Font("Janna LT", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numEntryNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.numEntryNumber.Location = new System.Drawing.Point(322, 206);
             this.numEntryNumber.Maximum = new decimal(new int[] {
             100000000,
@@ -265,7 +265,7 @@ namespace SAHL.Accounting
             0,
             0});
             this.numEntryNumber.Name = "numEntryNumber";
-            this.numEntryNumber.Size = new System.Drawing.Size(193, 32);
+            this.numEntryNumber.Size = new System.Drawing.Size(193, 22);
             this.numEntryNumber.TabIndex = 23;
             // 
             // panel1
@@ -280,18 +280,18 @@ namespace SAHL.Accounting
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Janna LT", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.White;
             this.label7.Location = new System.Drawing.Point(350, 9);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(165, 89);
+            this.label7.Size = new System.Drawing.Size(113, 55);
             this.label7.TabIndex = 0;
             this.label7.Text = "القيود";
             // 
             // btnPrintEntry
             // 
             this.btnPrintEntry.BackColor = System.Drawing.Color.RoyalBlue;
-            this.btnPrintEntry.Font = new System.Drawing.Font("Janna LT", 12F, System.Drawing.FontStyle.Bold);
+            this.btnPrintEntry.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
             this.btnPrintEntry.Location = new System.Drawing.Point(357, 564);
             this.btnPrintEntry.Name = "btnPrintEntry";
             this.btnPrintEntry.Size = new System.Drawing.Size(100, 40);
