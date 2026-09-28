@@ -30,7 +30,7 @@ namespace SAHL
         private void Form1_Load(object sender, EventArgs e)
         {
             lbltime.Text = DateTime.Now.ToString();
-            lblCompanyName.Text = clsGlobal.CurrentUser.StoreName;
+            lblCompanyName.Text = clsGlobal.CurrentUser.UserName;
 
             // Optional Auto-Upgrade Script for InvoiceType (Sales=1, Purchases=2)
             try

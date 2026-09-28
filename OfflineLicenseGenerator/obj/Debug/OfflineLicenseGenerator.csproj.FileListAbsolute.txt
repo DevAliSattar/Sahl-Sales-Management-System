@@ -22,3 +22,9 @@ D:\Sahl V0.1\OfflineLicenseGenerator\obj\Debug\OfflineLicenseGenerator.csproj.As
 D:\Sahl V0.1\OfflineLicenseGenerator\obj\Debug\OfflineLicenseGenerator.csproj.CoreCompileInputs.cache
 D:\Sahl V0.1\OfflineLicenseGenerator\obj\Debug\OfflineLicenseGenerator.exe
 D:\Sahl V0.1\OfflineLicenseGenerator\obj\Debug\OfflineLicenseGenerator.pdb
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\OfflineLicenseGenerator\bin\Debug\OfflineLicenseGenerator.exe
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\OfflineLicenseGenerator\bin\Debug\OfflineLicenseGenerator.pdb
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\OfflineLicenseGenerator\obj\Debug\OfflineLicenseGenerator.csproj.AssemblyReference.cache
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\OfflineLicenseGenerator\obj\Debug\OfflineLicenseGenerator.csproj.CoreCompileInputs.cache
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\OfflineLicenseGenerator\obj\Debug\OfflineLicenseGenerator.exe
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\OfflineLicenseGenerator\obj\Debug\OfflineLicenseGenerator.pdb

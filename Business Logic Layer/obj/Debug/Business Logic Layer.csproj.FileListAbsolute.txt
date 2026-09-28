@@ -7,3 +7,12 @@ D:\نظام المبيعات سهل المعدل\نظام المبيعات سه�
 D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\obj\Debug\Business.6AB683E1.Up2Date
 D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\obj\Debug\Business Logic Layer.dll
 D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\obj\Debug\Business Logic Layer.pdb
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\bin\Debug\Business Logic Layer.dll
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\bin\Debug\Business Logic Layer.pdb
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\bin\Debug\Data Access Layer.dll
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\bin\Debug\Data Access Layer.pdb
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\obj\Debug\Business Logic Layer.csproj.AssemblyReference.cache
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\obj\Debug\Business Logic Layer.csproj.CoreCompileInputs.cache
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\obj\Debug\Business.6AB683E1.Up2Date
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\obj\Debug\Business Logic Layer.dll
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Business Logic Layer\obj\Debug\Business Logic Layer.pdb

@@ -122,7 +122,17 @@ namespace Business_Logic_Layer
 
         public static decimal GetTotalSalesAmount(DateTime FromDate, DateTime ToDate, string CategoryName = null, string Currency = "IQD")
         {
-            return clsInvoicesData.GetTotalSalesAmount(FromDate, ToDate, CategoryName, Currency);
+            return clsInvoicesData.GetTotalAmount(FromDate, ToDate, (byte)enInvoiceType.Sales, CategoryName, Currency);
+        }
+
+        public static decimal GetTotalPurchasesAmount(DateTime FromDate, DateTime ToDate, string CategoryName = null, string Currency = "IQD")
+        {
+            return clsInvoicesData.GetTotalAmount(FromDate, ToDate, (byte)enInvoiceType.Purchases, CategoryName, Currency);
+        }
+
+        public static decimal GetNetProfit(DateTime FromDate, DateTime ToDate, string CategoryName = null, string Currency = "IQD")
+        {
+            return clsInvoicesData.GetNetProfitAmount(FromDate, ToDate, CategoryName, Currency);
         }
     }
 }

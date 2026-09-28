@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 using Business_Logic_Layer;
 
@@ -34,29 +35,19 @@ namespace SAHL.Accounting.Checking
         private void btnCheck_Click(object sender, EventArgs e)
         {
             DateTime fromDate = dtpFromDate.Value.Date;
-            DateTime toDate = dtpToDate.Value.Date;
-            toDate = new DateTime(toDate.Year, toDate.Month, toDate.Day, 23, 59, 59);
+            DateTime toDate = dtpToDate.Value.Date.AddDays(1).AddTicks(-1);
 
-            string category = cbCategory.Text;
-            if (category == "All") category = null;
+            string category = cbCategory.Text == "All" ? null : cbCategory.Text;
 
-            // IQD Calculation
-            decimal salesIQD = clsInvoices.GetTotalSalesAmount(fromDate, toDate, category, "IQD");
-            // decimal purchasesIQD = clsPurchaseOrders.GetTotalPurchaseAmount(fromDate, toDate, category, "IQD");
-            decimal purchasesIQD = 0; // Temporarily 0 to fix build error
-            decimal profitIQD = salesIQD - purchasesIQD;
+            // IQD Calculations
+            decimal profitIQD = clsInvoices.GetNetProfit(fromDate, toDate, category, "IQD");
             lblProfitIQD.Text = profitIQD.ToString("N2") + " IQD";
+            lblProfitIQD.ForeColor = profitIQD >= 0 ? Color.Green : Color.Red;
 
-            // USD Calculation
-            decimal salesUSD = clsInvoices.GetTotalSalesAmount(fromDate, toDate, category, "USD");
-            // decimal purchasesUSD = clsPurchaseOrders.GetTotalPurchaseAmount(fromDate, toDate, category, "USD");
-            decimal purchasesUSD = 0; // Temporarily 0 to fix build error
-            decimal profitUSD = salesUSD - purchasesUSD;
+            // USD Calculations
+            decimal profitUSD = clsInvoices.GetNetProfit(fromDate, toDate, category, "USD");
             lblProfitUSD.Text = profitUSD.ToString("N2") + " USD";
-
-            // Optional: Change color if negative
-            lblProfitIQD.ForeColor = profitIQD >= 0 ? System.Drawing.Color.Green : System.Drawing.Color.Red;
-            lblProfitUSD.ForeColor = profitUSD >= 0 ? System.Drawing.Color.Green : System.Drawing.Color.Red;
+            lblProfitUSD.ForeColor = profitUSD >= 0 ? Color.Green : Color.Red;
         }
 
         private void btnClose_Click(object sender, EventArgs e)

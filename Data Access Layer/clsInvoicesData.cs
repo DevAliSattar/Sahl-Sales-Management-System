@@ -160,7 +160,6 @@ namespace Data_Access_Layer
             }
             catch (Exception ex)
             {
-                // Console.WriteLine("Error: " + ex.Message);
             }
             finally
             {
@@ -195,7 +194,6 @@ namespace Data_Access_Layer
             }
             catch (Exception ex)
             {
-                // Console.WriteLine("Error: " + ex.Message);
             }
             finally
             {
@@ -213,13 +211,11 @@ namespace Data_Access_Layer
 
             if (string.IsNullOrEmpty(CategoryName) || CategoryName == "All")
             {
-                // Sum of Invoice Totals (Existing Logic)
                 query = @"SELECT SUM(TotalAmount) FROM Invoices 
                            WHERE InvoiceDate >= @FromDate AND InvoiceDate <= @ToDate AND Currency = @Currency AND InvoiceType = @InvoiceType";
             }
             else
             {
-                // Sum of Line items for specific Category
                 query = @"SELECT SUM(D.Subtotal) 
                            FROM Invoices I
                            INNER JOIN InvoiceDetails D ON I.InvoiceID = D.InvoiceID
@@ -234,7 +230,6 @@ namespace Data_Access_Layer
             Command.Parameters.AddWithValue("@FromDate", FromDate);
             Command.Parameters.AddWithValue("@ToDate", ToDate);
             Command.Parameters.AddWithValue("@Currency", Currency);
-            // Defaulting to Sales for this financial dashboard function. Can be expanded later.
             Command.Parameters.AddWithValue("@InvoiceType", (byte)1);
 
             if (!string.IsNullOrEmpty(CategoryName) && CategoryName != "All")
@@ -288,6 +283,116 @@ namespace Data_Access_Layer
             }
 
             return nextID;
+        }
+        public static decimal GetTotalAmount(DateTime FromDate, DateTime ToDate, byte InvoiceType, string CategoryName = null, string Currency = "IQD")
+        {
+            decimal total = 0;
+
+            string query = "";
+            bool hasCategory = !string.IsNullOrEmpty(CategoryName) && CategoryName != "All";
+
+            if (!hasCategory)
+            {
+                query = @"SELECT ISNULL(SUM(TotalAmount), 0) 
+                          FROM Invoices 
+                          WHERE InvoiceDate >= @FromDate AND InvoiceDate <= @ToDate 
+                            AND Currency = @Currency AND InvoiceType = @InvoiceType";
+            }
+            else
+            {
+                query = @"SELECT ISNULL(SUM(D.Subtotal), 0) 
+                          FROM Invoices I
+                          INNER JOIN InvoiceDetails D ON I.InvoiceID = D.InvoiceID
+                          INNER JOIN Products P ON D.ProductID = P.ProductID
+                          WHERE I.InvoiceDate >= @FromDate AND I.InvoiceDate <= @ToDate
+                            AND P.Category = @CategoryName
+                            AND I.Currency = @Currency
+                            AND I.InvoiceType = @InvoiceType";
+            }
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@FromDate", FromDate);
+                command.Parameters.AddWithValue("@ToDate", ToDate);
+                command.Parameters.AddWithValue("@Currency", Currency);
+                command.Parameters.AddWithValue("@InvoiceType", InvoiceType);
+
+                if (hasCategory)
+                {
+                    command.Parameters.AddWithValue("@CategoryName", CategoryName);
+                }
+
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        total = Convert.ToDecimal(result);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Logging Strategy
+                }
+            }
+
+            return total;
+        }
+
+
+        public static decimal GetNetProfitAmount(DateTime FromDate, DateTime ToDate, string CategoryName = null, string Currency = "IQD")
+        {
+            decimal profit = 0;
+
+            // استخدام PurchasePrice بدلاً من CostPrice
+            string query = @"SELECT ISNULL(SUM((ISNULL(D.UnitPrice, 0) - ISNULL(P.PurchasePrice, 0)) * ISNULL(D.Quantity, 0)), 0)
+                    FROM Invoices I
+                    INNER JOIN InvoiceDetails D ON I.InvoiceID = D.InvoiceID
+                    INNER JOIN Products P ON D.ProductID = P.ProductID
+                    WHERE I.InvoiceDate >= @FromDate AND I.InvoiceDate <= @ToDate
+                      AND I.Currency = @Currency
+                      AND I.InvoiceType = 1"; // 1 = Sales
+
+            // في حال تفعيل تصفية الأصناف مستقبلاً عبر جدول Categories المربوط بالمنتجات
+            if (!string.IsNullOrEmpty(CategoryName) && CategoryName != "All")
+            {
+                query += @" AND P.ProductID IN (
+                        SELECT ProductID FROM Products P2 
+                        INNER JOIN Categories C ON P2.CategoryID = C.CategoryID 
+                        WHERE C.CategoryName = @CategoryName
+                    )";
+            }
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@FromDate", FromDate);
+                command.Parameters.AddWithValue("@ToDate", ToDate);
+                command.Parameters.AddWithValue("@Currency", Currency);
+
+                if (!string.IsNullOrEmpty(CategoryName) && CategoryName != "All")
+                {
+                    command.Parameters.AddWithValue("@CategoryName", CategoryName);
+                }
+
+                try
+                {
+                    connection.Open();
+                    object result = command.ExecuteScalar();
+                    if (result != null && result != DBNull.Value)
+                    {
+                        profit = Convert.ToDecimal(result);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine("Error in GetNetProfitAmount: " + ex.Message);
+                }
+            }
+
+            return profit;
         }
     }
 }

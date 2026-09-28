@@ -4,3 +4,9 @@ D:\نظام المبيعات سهل المعدل\نظام المبيعات سه�
 D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\obj\Debug\Data Access Layer.csproj.CoreCompileInputs.cache
 D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\obj\Debug\Data Access Layer.dll
 D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\obj\Debug\Data Access Layer.pdb
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\bin\Debug\Data Access Layer.dll
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\bin\Debug\Data Access Layer.pdb
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\obj\Debug\Data Access Layer.csproj.AssemblyReference.cache
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\obj\Debug\Data Access Layer.csproj.CoreCompileInputs.cache
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\obj\Debug\Data Access Layer.dll
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\Data Access Layer\obj\Debug\Data Access Layer.pdb
