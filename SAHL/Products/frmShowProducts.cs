@@ -77,23 +77,26 @@ namespace SAHL.Products
 
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
-            string FilterColumn = "";
-            if (cbFilterBy.Text == "اسم المنتج")
-            {
-                FilterColumn = "ProductName";
-            }
-            if (txtFilter.Text.Trim() == "" || FilterColumn == "None")
+            if (_dtAllProducts == null) return;
+
+            string filterText = txtFilter.Text.Trim().Replace("'", "''");
+
+            if (string.IsNullOrEmpty(filterText))
             {
                 _dtAllProducts.DefaultView.RowFilter = "";
-                lblCounts.Text = dgvProducts.Rows.Count.ToString();
-                return;
             }
-            if (FilterColumn == "ProductName")
+            else
             {
-                _dtAllProducts.DefaultView.RowFilter = string.Format("[{0}] LIKE '{1}%'", FilterColumn, txtFilter.Text.Trim());
+                // تحقق هل يوجد عمود باسم ProductName في الجدول أم لا
+                string colName = _dtAllProducts.Columns.Contains("ProductName") ? "ProductName" :
+                                  _dtAllProducts.Columns.Contains("اسم المادة") ? "اسم المادة" : "";
 
+                if (!string.IsNullOrEmpty(colName))
+                {
+                    // البحث عن النص المكتوب داخل اسم المادة (Contains)
+                    _dtAllProducts.DefaultView.RowFilter = string.Format("{0} LIKE '%{1}%'", colName, filterText);
+                }
             }
-            lblCounts.Text = dgvProducts.Rows.Count.ToString();
 
         }
 

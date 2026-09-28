@@ -59,37 +59,38 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Janna LT", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.label1.Location = new System.Drawing.Point(349, 17);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(377, 118);
+            this.label1.Size = new System.Drawing.Size(284, 73);
             this.label1.TabIndex = 0;
             this.label1.Text = "تعديل المادة";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Janna LT", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.Location = new System.Drawing.Point(761, 254);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(173, 59);
+            this.label2.Size = new System.Drawing.Size(127, 37);
             this.label2.TabIndex = 11;
             this.label2.Text = "اسم المادة";
             // 
             // txtFilter
             // 
-            this.txtFilter.Font = new System.Drawing.Font("Janna LT", 24F, System.Drawing.FontStyle.Bold);
+            this.txtFilter.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Bold);
             this.txtFilter.Location = new System.Drawing.Point(301, 251);
             this.txtFilter.Name = "txtFilter";
-            this.txtFilter.Size = new System.Drawing.Size(425, 67);
+            this.txtFilter.Size = new System.Drawing.Size(425, 44);
             this.txtFilter.TabIndex = 12;
+            this.txtFilter.TextChanged += new System.EventHandler(this.txtFilter_TextChanged);
             this.txtFilter.Validating += new System.ComponentModel.CancelEventHandler(this.txtFilter_Validating);
             // 
             // button2
             // 
             this.button2.BackColor = System.Drawing.Color.OrangeRed;
-            this.button2.Font = new System.Drawing.Font("Janna LT", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.button2.Location = new System.Drawing.Point(141, 254);
             this.button2.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);

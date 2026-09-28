@@ -13,6 +13,8 @@ namespace SAHL.Products
 {
     public partial class ctrlProductsInfoWithFilter : UserControl
     {
+        private DataTable _dtProducts;
+        private ListBox _lstSuggestions;
 
         public event Action<int> OnProductSelected;
         protected virtual void PersonSelected(int ProductID)
@@ -20,14 +22,27 @@ namespace SAHL.Products
             Action<int> handler = OnProductSelected;
             if (handler != null)
             {
-                handler(ProductID); 
+                handler(ProductID);
             }
         }
 
         public ctrlProductsInfoWithFilter()
         {
             InitializeComponent();
+            InitializeCustomListBox();
         }
+
+        private void InitializeCustomListBox()
+        {
+            // إنشاء ListBox ديناميكي للمقترحات لدعم Contains
+            _lstSuggestions = new ListBox();
+            _lstSuggestions.Visible = false;
+            _lstSuggestions.Click += LstSuggestions_Click;
+            _lstSuggestions.KeyDown += LstSuggestions_KeyDown;
+            this.Controls.Add(_lstSuggestions);
+            _lstSuggestions.BringToFront();
+        }
+
         public int ProductID
         {
             get { return ctrlProductsInfo1.ProductID; }
@@ -38,15 +53,17 @@ namespace SAHL.Products
             base.OnLoad(e);
             if (!this.DesignMode)
             {
-                txtFilter.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-                txtFilter.AutoCompleteSource = AutoCompleteSource.CustomSource;
-                AutoCompleteStringCollection coll = new AutoCompleteStringCollection();
-                DataTable dt = clsProducts.GetAllProduct();
-                foreach (DataRow row in dt.Rows)
-                {
-                    coll.Add(row["ProductName"].ToString());
-                }
-                txtFilter.AutoCompleteCustomSource = coll;
+                // إلغاء الـ AutoComplete المباشر الخاص بالتكست بوكس لأنه يدعم StartsWith فقط
+                txtFilter.AutoCompleteMode = AutoCompleteMode.None;
+
+                // جلب بيانات المنتجات
+                _dtProducts = clsProducts.GetAllProduct();
+
+                // ضبط موقع قائمة المقترحات أسفل التكست بوكس تماماً
+                _lstSuggestions.Left = txtFilter.Left;
+                _lstSuggestions.Top = txtFilter.Bottom + 2;
+                _lstSuggestions.Width = txtFilter.Width;
+                _lstSuggestions.Height = 120;
             }
         }
 
@@ -55,39 +72,36 @@ namespace SAHL.Products
             get { return ctrlProductsInfo1.SelectedProduct; }
         }
 
-
         public void LoadPersonInfo(int ProductID)
         {
-
             txtFilter.Text = ProductID.ToString();
             FindNow();
-
         }
+
         public void LoadPersonInfo(string ProductName)
         {
-
-            txtFilter.Text = ProductName.ToString();
+            txtFilter.Text = ProductName;
             FindNow();
-
         }
+
         public void FindNow()
         {
+            _lstSuggestions.Visible = false;
+            if (string.IsNullOrWhiteSpace(txtFilter.Text)) return;
+
             ctrlProductsInfo1.LoadProductInfo(txtFilter.Text);
-            if (OnProductSelected!=null )
+            if (OnProductSelected != null)
             {
                 OnProductSelected(ctrlProductsInfo1.ProductID);
             }
-
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             if (!this.ValidateChildren())
             {
-                //Here we dont continue becuase the form is not valid
-                MessageBox.Show("بعض الحقول غير مملوءة", "خطا في الادخال ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("بعض الحقول غير مملوءة", "خطأ في الإدخال", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
-
             }
             FindNow();
         }
@@ -97,12 +111,66 @@ namespace SAHL.Products
             if (string.IsNullOrEmpty(txtFilter.Text.Trim()))
             {
                 e.Cancel = true;
-                errorProvider1.SetError(txtFilter, "يرجى ملى الحقل");
+                errorProvider1.SetError(txtFilter, "يرجى ملء الحقل");
             }
             else
             {
-                //e.Cancel = false;
                 errorProvider1.SetError(txtFilter, null);
+            }
+        }
+
+        // --- حدث تغير النص للبحث بأسلوب Contains ---
+        private void txtFilter_TextChanged(object sender, EventArgs e)
+        {
+            string filterText = txtFilter.Text.Trim();
+
+            if (_dtProducts == null || string.IsNullOrEmpty(filterText))
+            {
+                _lstSuggestions.Visible = false;
+                return;
+            }
+
+            string safeFilter = filterText.Replace("'", "''");
+
+            // البحث بـ Contains في أي مكان داخل اسم المادة
+            DataRow[] foundRows = _dtProducts.Select($"ProductName LIKE '%{safeFilter}%'");
+
+            if (foundRows.Length > 0)
+            {
+                _lstSuggestions.Items.Clear();
+                foreach (DataRow row in foundRows)
+                {
+                    _lstSuggestions.Items.Add(row["ProductName"].ToString());
+                }
+
+                _lstSuggestions.Visible = true;
+                _lstSuggestions.BringToFront();
+            }
+            else
+            {
+                _lstSuggestions.Visible = false;
+            }
+        }
+
+        // عند اختيار مادة بالماوس من قائمة المقترحات
+        private void LstSuggestions_Click(object sender, EventArgs e)
+        {
+            if (_lstSuggestions.SelectedItem != null)
+            {
+                txtFilter.Text = _lstSuggestions.SelectedItem.ToString();
+                _lstSuggestions.Visible = false;
+                FindNow();
+            }
+        }
+
+        // عند التنقل بالأسهم واختيار بالـ Enter من قائمة المقترحات
+        private void LstSuggestions_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter && _lstSuggestions.SelectedItem != null)
+            {
+                txtFilter.Text = _lstSuggestions.SelectedItem.ToString();
+                _lstSuggestions.Visible = false;
+                FindNow();
             }
         }
     }
