@@ -230,23 +230,12 @@ namespace Data_Access_Layer
             return dt;
         }
 
-        // أهم دالة: Sync لحركة الفاتورة (Upsert/Delete)
-        public static void SyncInvoiceLedger(int invoiceID, int customerID, DateTime tranDate, decimal totalAmount,
-                                             bool isCreditInvoice, string currency, string notes = null,
-                                             SqlConnection con = null, SqlTransaction tran = null, byte invoiceType = 1)
+        public static void SyncInvoiceLedger(int invoiceID, int customerID, DateTime tranDate,
+                                      decimal debit, decimal credit, string currency,
+                                      string notes = null, SqlConnection con = null,
+                                      SqlTransaction tran = null, byte invoiceType = 1)
         {
-            // إذا ليست آجل: احذف أي حركة مرتبطة بالفاتورة
-            if (!isCreditInvoice)
-            {
-                DeleteByInvoiceID(invoiceID, con, tran);
-                return;
-            }
-
-            // إذا آجل: Upsert حسب InvoiceID
             int existingLedgerID = GetLedgerIDByInvoiceID(invoiceID, con, tran);
-
-            decimal debit = (invoiceType == 1) ? totalAmount : 0; // Sales -> Debit
-            decimal credit = (invoiceType == 2) ? totalAmount : 0; // Purchases -> Credit
 
             if (existingLedgerID == -1)
             {
@@ -257,7 +246,6 @@ namespace Data_Access_Layer
                 Update(existingLedgerID, customerID, invoiceID, null, tranDate, debit, credit, notes, "Invoice", currency, con, tran);
             }
         }
-
 
         public static decimal GetBalance(int customerID, string currency)
         {

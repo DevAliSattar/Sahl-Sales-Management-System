@@ -46,6 +46,8 @@ namespace SAHL.Invoices
             this.panel1 = new System.Windows.Forms.Panel();
             this.lblTitle = new System.Windows.Forms.Label();
             this.btnPrint = new System.Windows.Forms.Button();
+            this.txtPaidAmount = new System.Windows.Forms.TextBox();
+            this.lblPaidAmount = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvItems)).BeginInit();
@@ -109,6 +111,7 @@ namespace SAHL.Invoices
             this.cmbStatus.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.cmbStatus.Size = new System.Drawing.Size(150, 24);
             this.cmbStatus.TabIndex = 2;
+            this.cmbStatus.SelectedIndexChanged += new System.EventHandler(this.cmbStatus_SelectedIndexChanged);
             // 
             // cmbCustomer
             // 
@@ -312,7 +315,7 @@ namespace SAHL.Invoices
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.749999F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(770, 611);
+            this.label7.Location = new System.Drawing.Point(403, 629);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(90, 16);
             this.label7.TabIndex = 4;
@@ -323,7 +326,7 @@ namespace SAHL.Invoices
             this.lblTotalAmount.AutoSize = true;
             this.lblTotalAmount.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalAmount.ForeColor = System.Drawing.Color.Black;
-            this.lblTotalAmount.Location = new System.Drawing.Point(859, 613);
+            this.lblTotalAmount.Location = new System.Drawing.Point(499, 628);
             this.lblTotalAmount.Name = "lblTotalAmount";
             this.lblTotalAmount.Size = new System.Drawing.Size(35, 15);
             this.lblTotalAmount.TabIndex = 5;
@@ -385,6 +388,24 @@ namespace SAHL.Invoices
             this.btnPrint.Text = "طباعة";
             this.btnPrint.UseVisualStyleBackColor = false;
             // 
+            // txtPaidAmount
+            // 
+            this.txtPaidAmount.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPaidAmount.Location = new System.Drawing.Point(680, 623);
+            this.txtPaidAmount.Name = "txtPaidAmount";
+            this.txtPaidAmount.Size = new System.Drawing.Size(115, 26);
+            this.txtPaidAmount.TabIndex = 10;
+            // 
+            // lblPaidAmount
+            // 
+            this.lblPaidAmount.AutoSize = true;
+            this.lblPaidAmount.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPaidAmount.Location = new System.Drawing.Point(801, 629);
+            this.lblPaidAmount.Name = "lblPaidAmount";
+            this.lblPaidAmount.Size = new System.Drawing.Size(72, 16);
+            this.lblPaidAmount.TabIndex = 11;
+            this.lblPaidAmount.Text = "المبلغ الواصل ";
+            // 
             // frmAddUpdateInvoice
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -393,6 +414,8 @@ namespace SAHL.Invoices
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(942, 744);
+            this.Controls.Add(this.lblPaidAmount);
+            this.Controls.Add(this.txtPaidAmount);
             this.Controls.Add(this.btnPrint);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnClose);
@@ -446,5 +469,7 @@ namespace SAHL.Invoices
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Button btnPrint;
+        private System.Windows.Forms.TextBox txtPaidAmount;
+        private System.Windows.Forms.Label lblPaidAmount;
     }
 }

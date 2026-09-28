@@ -66,7 +66,6 @@ namespace SAHL.Accounting
 
         private void Button1_Click(object sender, EventArgs e)
         {
-
             if (cbCustomers.SelectedIndex == -1)
             {
                 MessageBox.Show("الرجاء اختيار الحساب");
@@ -86,6 +85,7 @@ namespace SAHL.Accounting
             string selectedCurrency = cbCurrency.Text;
             txtSearchNotes.Visible = true;
             label6.Visible = true;
+
             // Get Data (All entries for customer)
             DataTable dtLedger = clsCustomerLedger.GetByCustomerID(customerID);
 
@@ -97,7 +97,7 @@ namespace SAHL.Accounting
             if (selectedCurrency != "All")
             {
                 if (selectedCurrency == "IQD")
-                    filter = $"(Currency = 'IQD' OR Currency IS NULL)";
+                    filter = "(Currency = 'IQD' OR Currency IS NULL)";
                 else
                     filter = $"Currency = '{selectedCurrency}'";
             }
@@ -122,12 +122,13 @@ namespace SAHL.Accounting
 
             foreach (DataRowView row in dv)
             {
-                decimal debit = Convert.ToDecimal(row["Debit"]);
-                decimal credit = Convert.ToDecimal(row["Credit"]);
+                decimal debit = row["Debit"] != DBNull.Value ? Convert.ToDecimal(row["Debit"]) : 0;
+                decimal credit = row["Credit"] != DBNull.Value ? Convert.ToDecimal(row["Credit"]) : 0;
                 string currency = row["Currency"] != DBNull.Value ? row["Currency"].ToString() : "IQD";
 
                 decimal currentBalance = 0;
 
+                // حساب الرصيد التراكمي الصحيح (المدين - الدائن)
                 if (currency == "USD")
                 {
                     runningBalanceUSD += (debit - credit);
@@ -143,12 +144,13 @@ namespace SAHL.Accounting
                 string displayNotes = row["Notes"] != DBNull.Value ? row["Notes"].ToString() : "";
                 string numStr = "";
 
-                if (sourceType == "Invoice")
+                // المرونة في التحقق من نوع المصدر (سواء كان نصاً أو رقماً)
+                if (sourceType.Equals("Invoice", StringComparison.OrdinalIgnoreCase) || sourceType == "0" || sourceType == "1")
                 {
                     sourceType = debit > 0 ? "فاتورة مبيعات" : "فاتورة مشتريات";
-                    numStr = row["InvoiceID"].ToString();
+                    numStr = row["InvoiceID"] != DBNull.Value ? row["InvoiceID"].ToString() : "";
                 }
-                else if (sourceType == "Journal")
+                else if (sourceType.Equals("Journal", StringComparison.OrdinalIgnoreCase) || sourceType == "2")
                 {
                     sourceType = debit > 0 ? "قيد مدين (صرف)" : "قيد دائن (قبض)";
                     numStr = row["EntryNumber"] != DBNull.Value ? row["EntryNumber"].ToString() : "";
@@ -168,7 +170,6 @@ namespace SAHL.Accounting
                 );
             }
 
-
             // Apply Search Filter
             if (!string.IsNullOrWhiteSpace(txtSearchNotes.Text))
             {
@@ -184,7 +185,7 @@ namespace SAHL.Accounting
             if (dgvInvoices.Columns.Contains("InvoiceID")) dgvInvoices.Columns["InvoiceID"].Visible = false;
             if (dgvInvoices.Columns.Contains("LedgerID")) dgvInvoices.Columns["LedgerID"].Visible = false;
 
-            // Formating
+            // Formatting
             dgvInvoices.Columns["رقم القائمة/القيد"].FillWeight = 15;
             dgvInvoices.Columns["التاريخ"].FillWeight = 20;
             dgvInvoices.Columns["النوع"].FillWeight = 15;

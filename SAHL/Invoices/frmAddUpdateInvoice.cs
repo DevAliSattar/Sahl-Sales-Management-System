@@ -489,43 +489,57 @@ namespace SAHL.Invoices
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (cmbCustomer.SelectedIndex == -1)
+            if (cmbCustomer.SelectedIndex == -1 || cmbCustomer.SelectedValue == null)
             {
-                MessageBox.Show("الرجاء اختيار زبون / مورد");
+                MessageBox.Show("الرجاء اختيار زبون / مورد", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            int customerID = -1;
-            try
+            // 2. التحقق من وجود مواد في الفاتورة
+            if (_dtInvoiceDetails.Rows.Count == 0)
             {
-                if (cmbCustomer.SelectedValue != null)
+                MessageBox.Show("لا يمكن حفظ فاتورة فارغة بدون مواد!", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int custID = Convert.ToInt32(cmbCustomer.SelectedValue);
+            string currency = cmbCurrency.Text.Trim();
+
+            // 3. حساب المجموع الكلي والواصل حسب طريقة الدفع
+            decimal total = decimal.Parse(lblTotalAmount.Text);
+            decimal debitAmount = total;  // المجموع الكلي للفاتورة (مدين في المبيعات)
+            decimal creditAmount = 0;    // الواصل (دائن)
+
+            if (cmbStatus.Text.Trim() == "كاش")
+            {
+                creditAmount = total; // كاش: الواصل = المجموع الكلي
+            }
+            else if (cmbStatus.Text.Trim() == "آجل")
+            {
+                // آجل: قراءة المبلغ الجزئي المكتوب في txtPaidAmount
+                if (!string.IsNullOrWhiteSpace(txtPaidAmount.Text))
                 {
-                    customerID = Convert.ToInt32(cmbCustomer.SelectedValue);
+                    decimal.TryParse(txtPaidAmount.Text.Trim(), out creditAmount);
+                }
+
+                // حماية: التأكد من عدم إدخال مبلغ واصل أكبر من قيمة الفاتورة الكلية
+                if (creditAmount > total)
+                {
+                    MessageBox.Show("المبلغ الواصل أكبر من إجمالي الفاتورة!", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
                 }
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("خطأ في معرف الزبون: " + ex.Message);
-                return;
-            }
 
-            _Invoice.CustomerID = customerID;
+            // 4. تعبئة كائن الفاتورة الأساسي
+            _Invoice.CustomerID = custID;
             _Invoice.InvoiceDate = dtpInvoiceDate.Value;
             _Invoice.Status = cmbStatus.Text.Trim();
-            _Invoice.Currency = cmbCurrency.Text;
-
-            if (_Invoice.Status == "راجع")
-            {
-                _Invoice.TotalAmount = 0;
-            }
-            else
-            {
-                _Invoice.TotalAmount = decimal.Parse(lblTotalAmount.Text);
-            }
+            _Invoice.Currency = currency;
+            _Invoice.TotalAmount = (_Invoice.Status == "راجع") ? 0 : total;
 
             try
             {
-                // 1. إذا كنا في وضع التعديل (Update)، نعيد المخزون القديم أولاً بالكامل
+                // 5. في حالة التعديل: إرجاع الكميات القديمة للمخزون وحذف التفاصيل القديمة
                 if (_Mode == enMode.Update)
                 {
                     DataTable oldDetails = clsInvoiceDetails.GetInvoiceDetails(_Invoice.InvoiceID);
@@ -546,14 +560,13 @@ namespace SAHL.Invoices
                         }
                     }
 
-                    // حذف التفاصيل القديمة بعد تسوية المخزون
                     clsInvoiceDetails.DeleteDetailsByInvoiceID(_Invoice.InvoiceID);
                 }
 
-                // 2. حفظ بيانات الفاتورة الأساسية
+                // 6. حفظ الفاتورة الأساسية أولاً للحصول على InvoiceID
                 if (_Invoice.Save())
                 {
-                    // 3. حفظ التفاصيل الجديدة وتحديث المخزون بناءً عليها
+                    // 7. حفظ التفاصيل الجديدة وتحديث الكميات في المخزن
                     foreach (DataRow row in _dtInvoiceDetails.Rows)
                     {
                         clsInvoiceDetails detail = new clsInvoiceDetails();
@@ -564,7 +577,6 @@ namespace SAHL.Invoices
                         detail.Subtotal = (decimal)row["الاجمالي"];
                         detail.Save();
 
-                        // تحديث المخزون فقط إذا لم تكن الفاتورة "راجع"
                         if (_Invoice.Status != "راجع")
                         {
                             clsProducts product = clsProducts.Find(detail.ProductID);
@@ -580,35 +592,36 @@ namespace SAHL.Invoices
                         }
                     }
 
-                    // --- تحديث الرصيد والحسابات ---
-                    bool isCredit = (cmbStatus.SelectedIndex == 1);
-                    string currency = cmbCurrency.Text;
-                    decimal total = _Invoice.TotalAmount;
-                    int custID = _Invoice.CustomerID;
+                    // 8. إعداد البيان ومزامنة القيد المحاسبي في CustomerLedger
+                    string note = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات #" : "فاتورة مشتريات #";
 
-                    try
-                    {
-                        string note = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات #" : "فاتورة مشتريات #";
+                    clsCustomerLedger.SyncInvoiceLedger(
+                        _Invoice.InvoiceID,
+                        custID,
+                        dtpInvoiceDate.Value,
+                        debitAmount,
+                        creditAmount,
+                        currency,
+                        note + _Invoice.InvoiceID,
+                        null,
+                        null,
+                        (byte)_InvoiceType
+                    );
 
-                        clsCustomerLedger.SyncInvoiceLedger(_Invoice.InvoiceID, custID, dtpInvoiceDate.Value, total, isCredit, currency, note + _Invoice.InvoiceID, null, null, (byte)_InvoiceType);
-                        _SyncCustomerBalance(custID, currency);
+                    // 9. مزامنة رصيد الزبون
+                    _SyncCustomerBalance(custID, currency);
 
-                        MessageBox.Show("تم الحفظ بنجاح");
-                        this.Close();
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("حدث خطأ أثناء تحديث الرصيد: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    MessageBox.Show("تم حفظ الفاتورة وتحديث الحساب بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    this.Close();
                 }
                 else
                 {
-                    MessageBox.Show("فشل الحفظ");
+                    MessageBox.Show("فشل حفظ الفاتورة الأساسية!", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("حدث خطأ أثناء الحفظ: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("حدث خطأ أثناء الحفظ: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -637,6 +650,19 @@ namespace SAHL.Invoices
             ppd.Document = pd;
             ppd.WindowState = FormWindowState.Maximized;
             ppd.ShowDialog();
+        }
+
+        private void cmbStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool isCredit = (cmbStatus.SelectedIndex == 1);
+
+            txtPaidAmount.Visible = isCredit;
+            lblPaidAmount.Visible = isCredit;
+
+            if (!isCredit)
+            {
+                txtPaidAmount.Clear();
+            }
         }
     }
 }

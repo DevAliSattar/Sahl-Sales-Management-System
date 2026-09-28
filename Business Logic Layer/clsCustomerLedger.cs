@@ -81,11 +81,13 @@ namespace Business_Logic_Layer
         public static DataTable GetByCustomerID(int customerID)
             => clsCustomerLedgerData.GetByCustomerID(customerID);
 
-        public static void SyncInvoiceLedger(int invoiceID, int customerID, DateTime tranDate, decimal totalAmount,
-                                             bool isCreditInvoice, string currency, string notes = null,
-                                             SqlConnection con = null, SqlTransaction tran = null, byte invoiceType = 1)
+        public static void SyncInvoiceLedger(int invoiceID, int customerID, DateTime tranDate,
+                                             decimal debit, decimal credit, string currency,
+                                             string notes = null, SqlConnection con = null,
+                                             SqlTransaction tran = null, byte invoiceType = 1)
         {
-            clsCustomerLedgerData.SyncInvoiceLedger(invoiceID, customerID, tranDate, totalAmount, isCreditInvoice, currency, notes, con, tran, invoiceType);
+            // إرسال القيم المباشرة للمدين والدائن إلى طبقة الوصول للبيانات Data Access Layer
+            clsCustomerLedgerData.SyncInvoiceLedger(invoiceID, customerID, tranDate, debit, credit, currency, notes, con, tran, invoiceType);
         }
 
         public static bool DeleteByInvoiceID(int invoiceID, SqlConnection con = null, SqlTransaction tran = null)
