@@ -231,21 +231,24 @@ namespace Data_Access_Layer
         }
 
         public static void SyncInvoiceLedger(int invoiceID, int customerID, DateTime tranDate,
-                                      decimal debit, decimal credit, string currency,
-                                      string notes = null, SqlConnection con = null,
-                                      SqlTransaction tran = null, byte invoiceType = 1)
+                                             decimal debit, decimal credit, string currency,
+                                             string notes, SqlConnection con = null,
+                                             SqlTransaction tran = null, byte invoiceType = 1)
         {
             int existingLedgerID = GetLedgerIDByInvoiceID(invoiceID, con, tran);
 
             if (existingLedgerID == -1)
             {
+                // إضافة قيد جديد بالقيمة الصحيحة لـ credit
                 AddNew(customerID, invoiceID, null, tranDate, debit, credit, notes, "Invoice", currency, con, tran);
             }
             else
             {
+                // تحديث القيد الحالي
                 Update(existingLedgerID, customerID, invoiceID, null, tranDate, debit, credit, notes, "Invoice", currency, con, tran);
             }
         }
+        
 
         public static decimal GetBalance(int customerID, string currency)
         {

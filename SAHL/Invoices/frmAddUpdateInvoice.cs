@@ -510,16 +510,23 @@ namespace SAHL.Invoices
             decimal debitAmount = total;  // المجموع الكلي للفاتورة (مدين في المبيعات)
             decimal creditAmount = 0;    // الواصل (دائن)
 
-            if (cmbStatus.Text.Trim() == "كاش")
+            string statusText = cmbStatus.Text.Trim();
+
+            if (statusText.Contains("كاش"))
             {
                 creditAmount = total; // كاش: الواصل = المجموع الكلي
             }
-            else if (cmbStatus.Text.Trim() == "آجل")
+            else if (statusText.Contains("آجل") || statusText.Contains("اجل"))
             {
                 // آجل: قراءة المبلغ الجزئي المكتوب في txtPaidAmount
                 if (!string.IsNullOrWhiteSpace(txtPaidAmount.Text))
                 {
-                    decimal.TryParse(txtPaidAmount.Text.Trim(), out creditAmount);
+                    decimal.TryParse(
+                        txtPaidAmount.Text.Trim(),
+                        System.Globalization.NumberStyles.Any,
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out creditAmount
+                    );
                 }
 
                 // حماية: التأكد من عدم إدخال مبلغ واصل أكبر من قيمة الفاتورة الكلية
@@ -533,7 +540,7 @@ namespace SAHL.Invoices
             // 4. تعبئة كائن الفاتورة الأساسي
             _Invoice.CustomerID = custID;
             _Invoice.InvoiceDate = dtpInvoiceDate.Value;
-            _Invoice.Status = cmbStatus.Text.Trim();
+            _Invoice.Status = statusText;
             _Invoice.Currency = currency;
             _Invoice.TotalAmount = (_Invoice.Status == "راجع") ? 0 : total;
 
