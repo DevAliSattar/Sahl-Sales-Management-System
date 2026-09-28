@@ -505,35 +505,75 @@ namespace SAHL.Invoices
             int custID = Convert.ToInt32(cmbCustomer.SelectedValue);
             string currency = cmbCurrency.Text.Trim();
 
-            // 3. حساب المجموع الكلي والواصل حسب طريقة الدفع
+            // 3. حساب المجموع الكلي وقيم المدين/الدائن حسب نوع الفاتورة وطريقة الدفع
             decimal total = decimal.Parse(lblTotalAmount.Text);
-            decimal debitAmount = total;  // المجموع الكلي للفاتورة (مدين في المبيعات)
-            decimal creditAmount = 0;    // الواصل (دائن)
+            decimal debitAmount = 0;  // مدين
+            decimal creditAmount = 0; // دائن
 
             string statusText = cmbStatus.Text.Trim();
 
-            if (statusText.Contains("كاش"))
+            if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
             {
-                creditAmount = total; // كاش: الواصل = المجموع الكلي
-            }
-            else if (statusText.Contains("آجل") || statusText.Contains("اجل"))
-            {
-                // آجل: قراءة المبلغ الجزئي المكتوب في txtPaidAmount
-                if (!string.IsNullOrWhiteSpace(txtPaidAmount.Text))
-                {
-                    decimal.TryParse(
-                        txtPaidAmount.Text.Trim(),
-                        System.Globalization.NumberStyles.Any,
-                        System.Globalization.CultureInfo.InvariantCulture,
-                        out creditAmount
-                    );
-                }
+                // --- فاتورة مبيعات ---
+                // الفاتورة تزيد من دين الزبون (Debit)
+                debitAmount = total;
 
-                // حماية: التأكد من عدم إدخال مبلغ واصل أكبر من قيمة الفاتورة الكلية
-                if (creditAmount > total)
+                if (statusText.Contains("كاش"))
                 {
-                    MessageBox.Show("المبلغ الواصل أكبر من إجمالي الفاتورة!", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
+                    // كاش: الواصل (Credit) = المجموع الكلي
+                    creditAmount = total;
+                }
+                else if (statusText.Contains("آجل") || statusText.Contains("اجل"))
+                {
+                    // آجل: قراءة المبلغ الجزئي المكتوب في txtPaidAmount
+                    if (!string.IsNullOrWhiteSpace(txtPaidAmount.Text))
+                    {
+                        decimal.TryParse(
+                            txtPaidAmount.Text.Trim(),
+                            System.Globalization.NumberStyles.Any,
+                            System.Globalization.CultureInfo.InvariantCulture,
+                            out creditAmount
+                        );
+                    }
+
+                    // حماية: التأكد من عدم إدخال مبلغ واصل أكبر من قيمة الفاتورة
+                    if (creditAmount > total)
+                    {
+                        MessageBox.Show("المبلغ الواصل أكبر من إجمالي الفاتورة!", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+            }
+            else // clsInvoices.enInvoiceType.Purchases
+            {
+                // --- فاتورة مشتريات ---
+                // الفاتورة تقلل من دين العميل أو تنشئ حقاً له (Credit)
+                creditAmount = total;
+
+                if (statusText.Contains("كاش"))
+                {
+                    // كاش: المبلغ المدفوع له (Debit) = المجموع الكلي
+                    debitAmount = total;
+                }
+                else if (statusText.Contains("آجل") || statusText.Contains("اجل"))
+                {
+                    // آجل: قراءة المبلغ المدفوع له جزئياً وتثبيته في الـ Debit
+                    if (!string.IsNullOrWhiteSpace(txtPaidAmount.Text))
+                    {
+                        decimal.TryParse(
+                            txtPaidAmount.Text.Trim(),
+                            System.Globalization.NumberStyles.Any,
+                            System.Globalization.CultureInfo.InvariantCulture,
+                            out debitAmount
+                        );
+                    }
+
+                    // حماية: التأكد من عدم إدخال مبلغ مدفوع أكبر من قيمة الفاتورة
+                    if (debitAmount > total)
+                    {
+                        MessageBox.Show("المبلغ المدفوع أكبر من إجمالي الفاتورة!", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
                 }
             }
 

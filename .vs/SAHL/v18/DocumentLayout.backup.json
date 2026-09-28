@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\sahl\\invoices\\frmaddupdateinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|solutionrelative:sahl\\invoices\\frmaddupdateinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\sahl\\invoices\\frmaddupdateinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|solutionrelative:sahl\\invoices\\frmaddupdateinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|d:\\sahlcommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\sahl-sales-management-main\\sahl-sales-management-main\\sahl\\products\\ctrlproductsinfowithfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|solutionrelative:sahl\\products\\ctrlproductsinfowithfilter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -31,16 +39,8 @@
       "RelativeMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|solutionrelative:sahl\\products\\categories\\frmshowcategories.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\sahl\\invoices\\frmaddupdateinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|solutionrelative:sahl\\invoices\\frmaddupdateinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B2564D53-A6B3-4472-95C4-ABB15D96FAEA}|Data Access Layer\\Data Access Layer.csproj|d:\\sahlcommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\sahl-sales-management-main\\sahl-sales-management-main\\data access layer\\clscustomerledgerdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B2564D53-A6B3-4472-95C4-ABB15D96FAEA}|Data Access Layer\\Data Access Layer.csproj|solutionrelative:data access layer\\clscustomerledgerdata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\sahl\\invoices\\frmaddupdateinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|solutionrelative:sahl\\invoices\\frmaddupdateinvoice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{787562EB-8A3D-46C5-A88D-04ED96D321A3}|SAHL\\SAHL.csproj|d:\\sahlcommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\sahl-sales-management-main\\sahl-sales-management-main\\sahl\\accounting\\frmaccountdetails.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
@@ -102,48 +102,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "ctrlProductsInfoWithFilter.cs",
               "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\ctrlProductsInfoWithFilter.cs",
               "RelativeDocumentMoniker": "SAHL\\Products\\ctrlProductsInfoWithFilter.cs",
-              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\ctrlProductsInfoWithFilter.cs*",
-              "RelativeToolTip": "SAHL\\Products\\ctrlProductsInfoWithFilter.cs*",
-              "ViewState": "AgIAAGoAAAAAAAAAAAA2wJEAAAABAAAAAAAAAA==",
+              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\ctrlProductsInfoWithFilter.cs",
+              "RelativeToolTip": "SAHL\\Products\\ctrlProductsInfoWithFilter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAALAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T21:27:32.376Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ctrlProductsInfoWithFilter.cs [Design]",
-              "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\ctrlProductsInfoWithFilter.cs",
-              "RelativeDocumentMoniker": "SAHL\\Products\\ctrlProductsInfoWithFilter.cs",
-              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\ctrlProductsInfoWithFilter.cs [Design]*",
-              "RelativeToolTip": "SAHL\\Products\\ctrlProductsInfoWithFilter.cs [Design]*",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T21:27:30.43Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "frmSearchEditProduct.cs [Design]",
-              "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\frmSearchEditProduct.cs",
-              "RelativeDocumentMoniker": "SAHL\\Products\\frmSearchEditProduct.cs",
-              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\frmSearchEditProduct.cs [Design]",
-              "RelativeToolTip": "SAHL\\Products\\frmSearchEditProduct.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T21:26:35.392Z",
-              "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "frmShowProducts.cs",
               "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\frmShowProducts.cs",
               "RelativeDocumentMoniker": "SAHL\\Products\\frmShowProducts.cs",
@@ -156,7 +132,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "frmShowProducts.cs [Design]",
               "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\frmShowProducts.cs",
               "RelativeDocumentMoniker": "SAHL\\Products\\frmShowProducts.cs",
@@ -168,7 +144,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "frmShowProductDetails.cs [Design]",
               "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\frmShowProductDetails.cs",
               "RelativeDocumentMoniker": "SAHL\\Products\\frmShowProductDetails.cs",
@@ -180,7 +156,56 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 1,
+              "Title": "frmAddUpdateInvoice.cs [Design]",
+              "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Invoices\\frmAddUpdateInvoice.cs",
+              "RelativeDocumentMoniker": "SAHL\\Invoices\\frmAddUpdateInvoice.cs",
+              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Invoices\\frmAddUpdateInvoice.cs [Design]*",
+              "RelativeToolTip": "SAHL\\Invoices\\frmAddUpdateInvoice.cs [Design]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-28T19:36:48.557Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frmAddUpdateInvoice.cs",
+              "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Invoices\\frmAddUpdateInvoice.cs",
+              "RelativeDocumentMoniker": "SAHL\\Invoices\\frmAddUpdateInvoice.cs",
+              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Invoices\\frmAddUpdateInvoice.cs*",
+              "RelativeToolTip": "SAHL\\Invoices\\frmAddUpdateInvoice.cs*",
+              "ViewState": "AgIAAHgCAAAAAAAAAAAiwJ8CAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-28T19:36:49.797Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "frmSearchEditProduct.cs [Design]",
+              "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\frmSearchEditProduct.cs",
+              "RelativeDocumentMoniker": "SAHL\\Products\\frmSearchEditProduct.cs",
+              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\frmSearchEditProduct.cs [Design]",
+              "RelativeToolTip": "SAHL\\Products\\frmSearchEditProduct.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-28T21:26:35.392Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ctrlProductsInfoWithFilter.cs [Design]",
+              "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\ctrlProductsInfoWithFilter.cs",
+              "RelativeDocumentMoniker": "SAHL\\Products\\ctrlProductsInfoWithFilter.cs",
+              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\ctrlProductsInfoWithFilter.cs [Design]",
+              "RelativeToolTip": "SAHL\\Products\\ctrlProductsInfoWithFilter.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-28T21:27:30.43Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "frmShowCategories.cs [Design]",
               "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Products\\Categories\\frmShowCategories.cs",
               "RelativeDocumentMoniker": "SAHL\\Products\\Categories\\frmShowCategories.cs",
@@ -205,20 +230,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "frmAddUpdateInvoice.cs",
-              "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Invoices\\frmAddUpdateInvoice.cs",
-              "RelativeDocumentMoniker": "SAHL\\Invoices\\frmAddUpdateInvoice.cs",
-              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Invoices\\frmAddUpdateInvoice.cs",
-              "RelativeToolTip": "SAHL\\Invoices\\frmAddUpdateInvoice.cs",
-              "ViewState": "AgIAANgAAAAAAAAAAAAAAGcCAAAWAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T19:36:49.797Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "clsCustomerLedgerData.cs",
               "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\Data Access Layer\\clsCustomerLedgerData.cs",
               "RelativeDocumentMoniker": "Data Access Layer\\clsCustomerLedgerData.cs",
@@ -228,18 +240,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-09-28T20:26:53.172Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "frmAddUpdateInvoice.cs [Design]",
-              "DocumentMoniker": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Invoices\\frmAddUpdateInvoice.cs",
-              "RelativeDocumentMoniker": "SAHL\\Invoices\\frmAddUpdateInvoice.cs",
-              "ToolTip": "D:\\SahlCommits\\\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0633\u0647\u0644 \u0627\u0644\u0645\u0639\u062F\u0644\\Sahl-Sales-Management-main\\Sahl-Sales-Management-main\\SAHL\\Invoices\\frmAddUpdateInvoice.cs [Design]",
-              "RelativeToolTip": "SAHL\\Invoices\\frmAddUpdateInvoice.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-28T19:36:48.557Z",
-              "EditorCaption": " [Design]"
             },
             {
               "$type": "Document",
