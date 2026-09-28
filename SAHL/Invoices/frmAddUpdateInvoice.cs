@@ -17,6 +17,7 @@ namespace SAHL.Invoices
 
         // Temporary table to hold items before saving
         private DataTable _dtInvoiceDetails;
+        private DataTable _dtProducts; // جدول المنتجات المحلي للبحث
 
         public frmAddUpdateInvoice()
         {
@@ -67,7 +68,6 @@ namespace SAHL.Invoices
             this.cmbCustomer.SelectedIndexChanged += new System.EventHandler(this.cmbCustomer_SelectedIndexChanged);
             this.cmbCurrency.SelectedIndexChanged += new System.EventHandler(this.cmbCurrency_SelectedIndexChanged);
 
-            
             btnPrint.Click += new EventHandler(btnPrint_Click);
 
             _UpdateBalance();
@@ -159,26 +159,103 @@ namespace SAHL.Invoices
 
         private void _LoadProducts()
         {
-            DataTable dt = clsProducts.GetAllProduct();
-            foreach (DataRow row in dt.Rows)
+            _dtProducts = clsProducts.GetAllProduct();
+
+            cmbProduct.DataSource = _dtProducts;
+            cmbProduct.DisplayMember = "ProductName";
+            cmbProduct.ValueMember = "ProductID";
+            cmbProduct.SelectedIndex = -1;
+
+            // ربط حدث التصفية الديناميكية
+            cmbProduct.TextUpdate -= cmbProduct_TextUpdate;
+            cmbProduct.TextUpdate += cmbProduct_TextUpdate;
+        }
+
+        private void cmbProduct_TextUpdate(object sender, EventArgs e)
+        {
+            if (_dtProducts == null) return;
+
+            // حفظ النص المكتوب ومكان الماوس
+            string filterText = cmbProduct.Text;
+            int selectionStart = cmbProduct.SelectionStart;
+
+            // تعطيل الحدث مؤقتاً لمنع حدوث الـ Loop أو الاستثناء الداخلي
+            cmbProduct.SelectedIndexChanged -= cmbProduct_SelectedIndexChanged;
+
+            try
             {
-                cmbProduct.Items.Add(new { Text = row["ProductName"].ToString(), Value = row["ProductID"], SalePrice = row["SalePrice"] });
+                if (string.IsNullOrWhiteSpace(filterText))
+                {
+                    _dtProducts.DefaultView.RowFilter = string.Empty;
+                }
+                else
+                {
+                    // Escape للمحارف الخاصة في SQL لمنع أخطاء التنسيق
+                    string safeText = filterText.Replace("'", "''")
+                                               .Replace("[", "[[]")
+                                               .Replace("%", "[%]")
+                                               .Replace("*", "[*]");
+
+                    _dtProducts.DefaultView.RowFilter = string.Format("ProductName LIKE '%{0}%'", safeText);
+                }
+
+                // استرجاع النص المكتوب لأن تغيير ה-DataView يمسح النص في بعض الأحيان
+                cmbProduct.Text = filterText;
+                cmbProduct.SelectionStart = selectionStart;
+                cmbProduct.SelectionLength = 0;
+
+                // إظهار القائمة فقط إذا كانت هناك نتائج
+                if (_dtProducts.DefaultView.Count > 0)
+                {
+                    cmbProduct.DroppedDown = true;
+                }
+                else
+                {
+                    cmbProduct.DroppedDown = false;
+                }
             }
-            cmbProduct.DisplayMember = "Text";
-            cmbProduct.ValueMember = "Value";
-            cmbProduct.AutoCompleteSource = AutoCompleteSource.ListItems;
-            cmbProduct.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("Filter Error: " + ex.Message);
+            }
+            finally
+            {
+                // إعادة تفعيل الحدث
+                cmbProduct.SelectedIndexChanged += cmbProduct_SelectedIndexChanged;
+                Cursor.Current = Cursors.Default;
+            }
+        }
+        private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbProduct.SelectedIndex != -1 && cmbProduct.SelectedValue != null)
+            {
+                try
+                {
+                    if (cmbProduct.SelectedItem is DataRowView drv)
+                    {
+                        if (drv.Row.Table.Columns.Contains("SalePrice") && drv["SalePrice"] != DBNull.Value)
+                        {
+                            txtPrice.Text = drv["SalePrice"].ToString();
+                        }
+                    }
+                }
+                catch { }
+            }
+            else
+            {
+                txtPrice.Clear();
+            }
         }
 
         private void _UpdateBalance()
         {
             try
             {
-
-
                 int customerID = -1;
-                dynamic item = cmbCustomer.SelectedItem;
-                customerID = item.Value;
+                if (cmbCustomer.SelectedValue != null)
+                {
+                    int.TryParse(cmbCustomer.SelectedValue.ToString(), out customerID);
+                }
 
                 string currency = cmbCurrency.Text;
 
@@ -286,9 +363,9 @@ namespace SAHL.Invoices
 
             // Header
             string title = SAHL.Global.clsGlobal.CurrentUser.StoreName;
-            if (string.IsNullOrEmpty(title)) 
+            if (string.IsNullOrEmpty(title))
                 title = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات" : "فاتورة مشتريات";
-            
+
             SizeF titleSize = g.MeasureString(title, fontHeader);
             g.DrawString(title, fontHeader, brush, (pageWidth - titleSize.Width) / 2, y);
             y += 40;
@@ -350,23 +427,10 @@ namespace SAHL.Invoices
             string totalStr = "المجموع الكلي: " + lblTotalAmount.Text + " " + cmbCurrency.Text;
             g.DrawString(totalStr, fontHeader, brush, pageWidth - marginX, y, rightAlign);
         }
-        private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cmbProduct.SelectedItem != null)
-            {
-                try
-                {
-                    dynamic item = cmbProduct.SelectedItem;
-                    if (item.SalePrice != null)
-                        txtPrice.Text = item.SalePrice.ToString();
-                }
-                catch { }
-            }
-        }
 
         private void btnAddItem_Click(object sender, EventArgs e)
         {
-            if (cmbProduct.SelectedIndex == -1 || string.IsNullOrWhiteSpace(txtQuantity.Text) || string.IsNullOrWhiteSpace(txtPrice.Text))
+            if (cmbProduct.SelectedValue == null || string.IsNullOrWhiteSpace(txtQuantity.Text) || string.IsNullOrWhiteSpace(txtPrice.Text))
             {
                 MessageBox.Show("الرجاء اختيار اسم المادة, الكمية و السعر.");
                 return;
@@ -376,10 +440,8 @@ namespace SAHL.Invoices
             string productName = "";
             try
             {
-                dynamic item = cmbProduct.SelectedItem;
-                productID = item.Value;
-                productName = item.Text;
-
+                productID = Convert.ToInt32(cmbProduct.SelectedValue);
+                productName = cmbProduct.Text;
             }
             catch
             {
@@ -421,10 +483,9 @@ namespace SAHL.Invoices
             // Clear inputs
             txtQuantity.Clear();
             txtPrice.Clear();
+            _dtProducts.DefaultView.RowFilter = string.Empty; // إعادة ضبط الفلتر
             cmbProduct.SelectedIndex = -1;
         }
-
-
 
         private void btnSave_Click(object sender, EventArgs e)
         {
@@ -437,14 +498,9 @@ namespace SAHL.Invoices
             int customerID = -1;
             try
             {
-                dynamic item = cmbCustomer.SelectedItem;
-                if (item is DataRowView)
+                if (cmbCustomer.SelectedValue != null)
                 {
-                    customerID = (int)((DataRowView)item)["CustomerID"];
-                }
-                else
-                {
-                    customerID = item.Value;
+                    customerID = Convert.ToInt32(cmbCustomer.SelectedValue);
                 }
             }
             catch (Exception ex)
@@ -481,9 +537,6 @@ namespace SAHL.Invoices
 
                         if (prod != null)
                         {
-                            // عكس العملية القديمة تماماً:
-                            // إذا كانت مبيعات: نُعيد الكمية للمخزون (+)
-                            // إذا كانت مشتريات: نخصم الكمية التي أُضيفت سابقاً (-)
                             if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
                                 prod.QuantityInStock += oldQty;
                             else
@@ -517,9 +570,6 @@ namespace SAHL.Invoices
                             clsProducts product = clsProducts.Find(detail.ProductID);
                             if (product != null)
                             {
-                                // تطبيق تأثير الفاتورة الجديدة:
-                                // المبيعات: تخصم من المخزون (-)
-                                // المشتريات: تضيف للمخزون (+)
                                 if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
                                     product.QuantityInStock -= detail.Quantity;
                                 else
@@ -588,7 +638,5 @@ namespace SAHL.Invoices
             ppd.WindowState = FormWindowState.Maximized;
             ppd.ShowDialog();
         }
-
-
     }
 }
