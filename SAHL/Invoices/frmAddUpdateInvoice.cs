@@ -1,0 +1,594 @@
+using System;
+using System.Data;
+using System.Windows.Forms;
+using Business_Logic_Layer;
+using System.Drawing;
+using System.Drawing.Printing;
+
+namespace SAHL.Invoices
+{
+    public partial class frmAddUpdateInvoice : Form
+    {
+        public enum enMode { AddNew = 0, Update = 1 };
+        private enMode _Mode;
+        private int _InvoiceID = -1;
+        private clsInvoices _Invoice;
+        private clsInvoices.enInvoiceType _InvoiceType = clsInvoices.enInvoiceType.Sales;
+
+        // Temporary table to hold items before saving
+        private DataTable _dtInvoiceDetails;
+
+        public frmAddUpdateInvoice()
+        {
+            InitializeComponent();
+            _Mode = enMode.AddNew;
+            _InvoiceType = clsInvoices.enInvoiceType.Sales;
+        }
+
+        public frmAddUpdateInvoice(clsInvoices.enInvoiceType invoiceType)
+        {
+            InitializeComponent();
+            _Mode = enMode.AddNew;
+            _InvoiceType = invoiceType;
+        }
+
+        public frmAddUpdateInvoice(int InvoiceID, clsInvoices.enInvoiceType invoiceType = clsInvoices.enInvoiceType.Sales)
+        {
+            InitializeComponent();
+            _Mode = enMode.Update;
+            _InvoiceID = InvoiceID;
+            _InvoiceType = invoiceType;
+        }
+
+        private void frmAddUpdateInvoice_Load(object sender, EventArgs e)
+        {
+            _InitDetailsTable();
+            _LoadCustomers();
+            _LoadProducts();
+
+            if (_Mode == enMode.AddNew)
+            {
+                lblTitle.Text = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "اضافة فاتورة مبيعات" : "اضافة فاتورة مشتريات";
+                _Invoice = new clsInvoices();
+                _Invoice.InvoiceType = _InvoiceType;
+                cmbStatus.SelectedIndex = 0; // Paid ?
+                cmbCurrency.SelectedIndex = 0; // IQD Default
+
+                // Show Next Invoice ID
+                lblInvoiceID.Text = clsInvoices.GetNewInvoiceID().ToString();
+                return;
+            }
+
+            _LoadInvoiceData();
+            // Show Current Invoice ID
+            lblInvoiceID.Text = _InvoiceID.ToString();
+
+            // Wire Events for Balance
+            this.cmbCustomer.SelectedIndexChanged += new System.EventHandler(this.cmbCustomer_SelectedIndexChanged);
+            this.cmbCurrency.SelectedIndexChanged += new System.EventHandler(this.cmbCurrency_SelectedIndexChanged);
+
+            
+            btnPrint.Click += new EventHandler(btnPrint_Click);
+
+            _UpdateBalance();
+        }
+
+        private void _InitDetailsTable()
+        {
+            _dtInvoiceDetails = new DataTable();
+            _dtInvoiceDetails.Columns.Add("ProductID", typeof(int));
+            _dtInvoiceDetails.Columns.Add("اسم المادة", typeof(string));
+            _dtInvoiceDetails.Columns.Add("الكمية", typeof(int));
+            _dtInvoiceDetails.Columns.Add("السعر", typeof(decimal));
+            _dtInvoiceDetails.Columns.Add("الاجمالي", typeof(decimal));
+
+            dgvItems.DataSource = _dtInvoiceDetails;
+            dgvItems.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvItems.Columns[0].Visible = false; // Hide ID
+
+            // Weights
+            dgvItems.Columns[1].FillWeight = 40; // Product Name
+            dgvItems.Columns[2].FillWeight = 15; // Qty
+            dgvItems.Columns[3].FillWeight = 15; // Price
+            dgvItems.Columns[4].FillWeight = 15; // Total
+
+            // Make Line Total ReadOnly
+            dgvItems.Columns["الاجمالي"].ReadOnly = true;
+            dgvItems.Columns["اسم المادة"].ReadOnly = true;
+            dgvItems.Columns["السعر"].ReadOnly = true;
+
+            // Add Delete Button Column
+            DataGridViewButtonColumn btnDelete = new DataGridViewButtonColumn();
+            btnDelete.HeaderText = "";
+            btnDelete.Text = "حذف"; // Text on the button
+            btnDelete.Name = "btnDelete";
+            btnDelete.UseColumnTextForButtonValue = true;
+            btnDelete.FillWeight = 10; // Small
+            dgvItems.Columns.Add(btnDelete);
+
+            // Wire Event
+            dgvItems.CellContentClick += dgvItems_CellContentClick;
+
+            // Wire Auto Calculation Event
+            dgvItems.CellEndEdit += dgvItems_CellEndEdit;
+        }
+
+        private void dgvItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Check if Delete button was clicked
+            if (e.RowIndex >= 0 && dgvItems.Columns[e.ColumnIndex].Name == "btnDelete")
+            {
+                if (!dgvItems.Rows[e.RowIndex].IsNewRow)
+                {
+                    dgvItems.Rows.RemoveAt(e.RowIndex);
+                    _CalculateTotal();
+                }
+            }
+        }
+
+        private void dgvItems_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            // Auto Calculate Line Total when Quantity or Price changes
+            string colName = dgvItems.Columns[e.ColumnIndex].Name;
+
+            if (colName == "الكمية" || colName == "السعر")
+            {
+                DataRow row = ((DataRowView)dgvItems.Rows[e.RowIndex].DataBoundItem).Row;
+                int qty = 0;
+                decimal price = 0;
+
+                int.TryParse(row["الكمية"].ToString(), out qty);
+                decimal.TryParse(row["السعر"].ToString(), out price);
+
+                row["الاجمالي"] = qty * price;
+                _CalculateTotal();
+            }
+        }
+
+        private void _LoadCustomers()
+        {
+            // Use DataSource binding for robust ValueMember handling
+            DataTable dt = clsCustomers.GetAllCustomers();
+            cmbCustomer.DataSource = dt;
+            cmbCustomer.DisplayMember = "FullName";
+            cmbCustomer.ValueMember = "CustomerID";
+            cmbCustomer.AutoCompleteSource = AutoCompleteSource.ListItems;
+            cmbCustomer.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            cmbCustomer.SelectedIndex = -1;
+        }
+
+        private void _LoadProducts()
+        {
+            DataTable dt = clsProducts.GetAllProduct();
+            foreach (DataRow row in dt.Rows)
+            {
+                cmbProduct.Items.Add(new { Text = row["ProductName"].ToString(), Value = row["ProductID"], SalePrice = row["SalePrice"] });
+            }
+            cmbProduct.DisplayMember = "Text";
+            cmbProduct.ValueMember = "Value";
+            cmbProduct.AutoCompleteSource = AutoCompleteSource.ListItems;
+            cmbProduct.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+        }
+
+        private void _UpdateBalance()
+        {
+            try
+            {
+
+
+                int customerID = -1;
+                dynamic item = cmbCustomer.SelectedItem;
+                customerID = item.Value;
+
+                string currency = cmbCurrency.Text;
+
+                decimal balance = clsCustomers.GetBalance(customerID, currency);
+            }
+            catch
+            {
+                // Hello Enemy
+            }
+        }
+
+        private void cmbCustomer_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _UpdateBalance();
+        }
+
+        private void _UpdateGridFormat()
+        {
+            string format = (cmbCurrency.Text == "IQD" || string.IsNullOrEmpty(cmbCurrency.Text)) ? "N0" : "N2";
+            if (dgvItems.Columns.Contains("السعر"))
+                dgvItems.Columns["السعر"].DefaultCellStyle.Format = format;
+            if (dgvItems.Columns.Contains("الاجمالي"))
+                dgvItems.Columns["الاجمالي"].DefaultCellStyle.Format = format;
+        }
+
+        private void cmbCurrency_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _UpdateBalance();
+            _UpdateGridFormat();
+            _CalculateTotal(); // Re-display total with new format
+        }
+
+        private void _CalculateTotal()
+        {
+            decimal total = 0;
+            foreach (DataRow row in _dtInvoiceDetails.Rows)
+            {
+                total += Convert.ToDecimal(row["الاجمالي"]);
+            }
+            string format = (cmbCurrency.Text == "IQD" || string.IsNullOrEmpty(cmbCurrency.Text)) ? "N0" : "N2";
+            lblTotalAmount.Text = total.ToString(format);
+        }
+
+        private void _LoadInvoiceData()
+        {
+            _Invoice = clsInvoices.Find(_InvoiceID);
+
+            if (_Invoice == null)
+            {
+                MessageBox.Show("الفاتورة غير موجودة", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
+            }
+
+            lblTitle.Text = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "تعديل فاتورة مبيعات" : "تعديل فاتورة مشتريات";
+
+            // Set Customer
+            if (cmbCustomer.Items.Count > 0)
+            {
+                cmbCustomer.SelectedValue = _Invoice.CustomerID;
+            }
+
+            dtpInvoiceDate.Value = _Invoice.InvoiceDate;
+            cmbStatus.SelectedItem = _Invoice.Status;
+            cmbCurrency.SelectedItem = _Invoice.Currency;
+
+            // Format will be applied by cmbCurrency_SelectedIndexChanged or manually below
+            string format = (_Invoice.Currency == "IQD") ? "N0" : "N2";
+            lblTotalAmount.Text = _Invoice.TotalAmount.ToString(format);
+
+            // Load Details
+            DataTable dtDetails = clsInvoiceDetails.GetInvoiceDetails(_InvoiceID);
+            foreach (DataRow row in dtDetails.Rows)
+            {
+                int productID = (int)row["ProductID"];
+                clsProducts prod = clsProducts.Find(productID);
+                string prodName = prod != null ? prod.ProductName : "Unknown";
+
+                _dtInvoiceDetails.Rows.Add(
+                    productID,
+                    prodName,
+                    row["Quantity"],
+                    row["UnitPrice"],
+                    row["Subtotal"]
+                );
+            }
+            _UpdateGridFormat();
+        }
+
+        private void PrintInvoicePage(object sender, PrintPageEventArgs e)
+        {
+            // Setup
+            Graphics g = e.Graphics;
+            Font fontHeader = new Font("Arial", 20, FontStyle.Bold);
+            Font fontSubHeader = new Font("Arial", 14, FontStyle.Bold);
+            Font fontNormal = new Font("Arial", 12);
+            Brush brush = Brushes.Black;
+            Pen pen = new Pen(Color.Black, 1);
+
+            float marginX = 50;
+            float marginY = 50;
+            float pageWidth = e.PageBounds.Width;
+            float contentWidth = pageWidth - (2 * marginX);
+            float y = marginY;
+
+            // Header
+            string title = SAHL.Global.clsGlobal.CurrentUser.StoreName;
+            if (string.IsNullOrEmpty(title)) 
+                title = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات" : "فاتورة مشتريات";
+            
+            SizeF titleSize = g.MeasureString(title, fontHeader);
+            g.DrawString(title, fontHeader, brush, (pageWidth - titleSize.Width) / 2, y);
+            y += 40;
+
+            // Invoice Info
+            StringFormat rightAlign = new StringFormat();
+            rightAlign.FormatFlags = StringFormatFlags.DirectionRightToLeft;
+
+            g.DrawString("رقم الفاتورة: " + _Invoice.InvoiceID.ToString(), fontSubHeader, brush, pageWidth - marginX, y, rightAlign);
+            g.DrawString("التاريخ: " + _Invoice.InvoiceDate.ToShortDateString(), fontSubHeader, brush, marginX + 200, y, rightAlign);
+            y += 30;
+
+            g.DrawString("العميل: " + cmbCustomer.Text, fontSubHeader, brush, pageWidth - marginX, y, rightAlign);
+            g.DrawString("طريقة الدفع: " + cmbStatus.Text, fontSubHeader, brush, marginX + 200, y, rightAlign);
+            y += 40;
+
+            // Table Header
+            float col1X = pageWidth - marginX - 250; // Product Name (Wide)
+            float col2X = col1X - 100; // Qty
+            float col3X = col2X - 100; // Price
+            float col4X = col3X - 150; // Total
+
+            // Draw Header Line
+            g.DrawLine(pen, marginX, y, pageWidth - marginX, y);
+            y += 5;
+
+            g.DrawString("المادة", fontSubHeader, brush, pageWidth - marginX, y, rightAlign);
+            g.DrawString("الكمية", fontSubHeader, brush, col1X, y, rightAlign);
+            g.DrawString("السعر", fontSubHeader, brush, col2X, y, rightAlign);
+            g.DrawString("الاجمالي", fontSubHeader, brush, col3X, y, rightAlign);
+
+            y += 30;
+            g.DrawLine(pen, marginX, y, pageWidth - marginX, y);
+            y += 10;
+
+            string format = (cmbCurrency.Text == "IQD" || string.IsNullOrEmpty(cmbCurrency.Text)) ? "N0" : "N2";
+
+            // Table Rows
+            foreach (DataRow row in _dtInvoiceDetails.Rows)
+            {
+                string prodName = row["اسم المادة"].ToString();
+                string qty = row["الكمية"].ToString();
+                decimal price = Convert.ToDecimal(row["السعر"]);
+                decimal subtotal = Convert.ToDecimal(row["الاجمالي"]);
+
+                g.DrawString(prodName, fontNormal, brush, pageWidth - marginX, y, rightAlign);
+                g.DrawString(qty, fontNormal, brush, col1X, y, rightAlign);
+                g.DrawString(price.ToString(format), fontNormal, brush, col2X, y, rightAlign);
+                g.DrawString(subtotal.ToString(format), fontNormal, brush, col3X, y, rightAlign);
+
+                y += 25;
+            }
+
+            // Footer
+            y += 20;
+            g.DrawLine(pen, marginX, y, pageWidth - marginX, y);
+            y += 10;
+
+            string totalStr = "المجموع الكلي: " + lblTotalAmount.Text + " " + cmbCurrency.Text;
+            g.DrawString(totalStr, fontHeader, brush, pageWidth - marginX, y, rightAlign);
+        }
+        private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbProduct.SelectedItem != null)
+            {
+                try
+                {
+                    dynamic item = cmbProduct.SelectedItem;
+                    if (item.SalePrice != null)
+                        txtPrice.Text = item.SalePrice.ToString();
+                }
+                catch { }
+            }
+        }
+
+        private void btnAddItem_Click(object sender, EventArgs e)
+        {
+            if (cmbProduct.SelectedIndex == -1 || string.IsNullOrWhiteSpace(txtQuantity.Text) || string.IsNullOrWhiteSpace(txtPrice.Text))
+            {
+                MessageBox.Show("الرجاء اختيار اسم المادة, الكمية و السعر.");
+                return;
+            }
+
+            int productID = -1;
+            string productName = "";
+            try
+            {
+                dynamic item = cmbProduct.SelectedItem;
+                productID = item.Value;
+                productName = item.Text;
+
+            }
+            catch
+            {
+                MessageBox.Show("خطا في اختيار المادة");
+                return;
+            }
+
+            int qty = int.Parse(txtQuantity.Text);
+
+            // Stock Validation - ONLY for Sales
+            if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
+            {
+                clsProducts prodCheck = clsProducts.Find(productID);
+                if (prodCheck != null)
+                {
+                    int currentGridQty = 0;
+                    foreach (DataRow row in _dtInvoiceDetails.Rows)
+                    {
+                        if ((int)row["ProductID"] == productID)
+                        {
+                            currentGridQty += (int)row["الكمية"];
+                        }
+                    }
+
+                    if ((currentGridQty + qty) > prodCheck.QuantityInStock)
+                    {
+                        MessageBox.Show("الكمية الموجودة اقل من المطلوبة يرجى تعديل الكمية", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+            }
+
+            decimal price = decimal.Parse(txtPrice.Text);
+            decimal total = qty * price;
+
+            _dtInvoiceDetails.Rows.Add(productID, productName, qty, price, total);
+            _CalculateTotal();
+
+            // Clear inputs
+            txtQuantity.Clear();
+            txtPrice.Clear();
+            cmbProduct.SelectedIndex = -1;
+        }
+
+
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            if (cmbCustomer.SelectedIndex == -1)
+            {
+                MessageBox.Show("الرجاء اختيار زبون / مورد");
+                return;
+            }
+
+            int customerID = -1;
+            try
+            {
+                dynamic item = cmbCustomer.SelectedItem;
+                if (item is DataRowView)
+                {
+                    customerID = (int)((DataRowView)item)["CustomerID"];
+                }
+                else
+                {
+                    customerID = item.Value;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("خطأ في معرف الزبون: " + ex.Message);
+                return;
+            }
+
+            _Invoice.CustomerID = customerID;
+            _Invoice.InvoiceDate = dtpInvoiceDate.Value;
+            _Invoice.Status = cmbStatus.Text.Trim();
+            _Invoice.Currency = cmbCurrency.Text;
+
+            if (_Invoice.Status == "راجع")
+            {
+                _Invoice.TotalAmount = 0;
+            }
+            else
+            {
+                _Invoice.TotalAmount = decimal.Parse(lblTotalAmount.Text);
+            }
+
+            try
+            {
+                // 1. إذا كنا في وضع التعديل (Update)، نعيد المخزون القديم أولاً بالكامل
+                if (_Mode == enMode.Update)
+                {
+                    DataTable oldDetails = clsInvoiceDetails.GetInvoiceDetails(_Invoice.InvoiceID);
+                    foreach (DataRow row in oldDetails.Rows)
+                    {
+                        int prodId = (int)row["ProductID"];
+                        int oldQty = (int)row["Quantity"];
+                        clsProducts prod = clsProducts.Find(prodId);
+
+                        if (prod != null)
+                        {
+                            // عكس العملية القديمة تماماً:
+                            // إذا كانت مبيعات: نُعيد الكمية للمخزون (+)
+                            // إذا كانت مشتريات: نخصم الكمية التي أُضيفت سابقاً (-)
+                            if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
+                                prod.QuantityInStock += oldQty;
+                            else
+                                prod.QuantityInStock -= oldQty;
+
+                            prod.Save();
+                        }
+                    }
+
+                    // حذف التفاصيل القديمة بعد تسوية المخزون
+                    clsInvoiceDetails.DeleteDetailsByInvoiceID(_Invoice.InvoiceID);
+                }
+
+                // 2. حفظ بيانات الفاتورة الأساسية
+                if (_Invoice.Save())
+                {
+                    // 3. حفظ التفاصيل الجديدة وتحديث المخزون بناءً عليها
+                    foreach (DataRow row in _dtInvoiceDetails.Rows)
+                    {
+                        clsInvoiceDetails detail = new clsInvoiceDetails();
+                        detail.InvoiceID = _Invoice.InvoiceID;
+                        detail.ProductID = (int)row["ProductID"];
+                        detail.Quantity = (int)row["الكمية"];
+                        detail.UnitPrice = (decimal)row["السعر"];
+                        detail.Subtotal = (decimal)row["الاجمالي"];
+                        detail.Save();
+
+                        // تحديث المخزون فقط إذا لم تكن الفاتورة "راجع"
+                        if (_Invoice.Status != "راجع")
+                        {
+                            clsProducts product = clsProducts.Find(detail.ProductID);
+                            if (product != null)
+                            {
+                                // تطبيق تأثير الفاتورة الجديدة:
+                                // المبيعات: تخصم من المخزون (-)
+                                // المشتريات: تضيف للمخزون (+)
+                                if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
+                                    product.QuantityInStock -= detail.Quantity;
+                                else
+                                    product.QuantityInStock += detail.Quantity;
+
+                                product.Save();
+                            }
+                        }
+                    }
+
+                    // --- تحديث الرصيد والحسابات ---
+                    bool isCredit = (cmbStatus.SelectedIndex == 1);
+                    string currency = cmbCurrency.Text;
+                    decimal total = _Invoice.TotalAmount;
+                    int custID = _Invoice.CustomerID;
+
+                    try
+                    {
+                        string note = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات #" : "فاتورة مشتريات #";
+
+                        clsCustomerLedger.SyncInvoiceLedger(_Invoice.InvoiceID, custID, dtpInvoiceDate.Value, total, isCredit, currency, note + _Invoice.InvoiceID, null, null, (byte)_InvoiceType);
+                        _SyncCustomerBalance(custID, currency);
+
+                        MessageBox.Show("تم الحفظ بنجاح");
+                        this.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("حدث خطأ أثناء تحديث الرصيد: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("فشل الحفظ");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("حدث خطأ أثناء الحفظ: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void _SyncCustomerBalance(int customerID, string currency)
+        {
+            decimal actualBalance = clsCustomerLedger.GetBalance(customerID, currency);
+            decimal storedBalance = clsCustomers.GetBalance(customerID, currency);
+            decimal difference = actualBalance - storedBalance;
+
+            if (difference != 0)
+            {
+                clsCustomers.UpdateBalance(customerID, difference, currency);
+            }
+        }
+
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+            PrintDocument pd = new PrintDocument();
+            pd.PrintPage += new PrintPageEventHandler(PrintInvoicePage);
+            PrintPreviewDialog ppd = new PrintPreviewDialog();
+            ppd.Document = pd;
+            ppd.WindowState = FormWindowState.Maximized;
+            ppd.ShowDialog();
+        }
+
+
+    }
+}

@@ -1,0 +1,35 @@
+D:\Sahl V0.1\SAHL\bin\Release\Database\Schema.sql
+D:\Sahl V0.1\SAHL\bin\Release\SAHL.exe.config
+D:\Sahl V0.1\SAHL\bin\Release\SAHL.exe
+D:\Sahl V0.1\SAHL\bin\Release\SAHL.pdb
+D:\Sahl V0.1\SAHL\bin\Release\Business Logic Layer.dll
+D:\Sahl V0.1\SAHL\bin\Release\Data Access Layer.dll
+D:\Sahl V0.1\SAHL\bin\Release\Business Logic Layer.pdb
+D:\Sahl V0.1\SAHL\bin\Release\Data Access Layer.pdb
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.csproj.AssemblyReference.cache
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Accounting.Checking.frmSalesChecking.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Accounting.Checking.frmProfitChecking.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Accounting.frmAccountDetails.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Accounting.frmAccountingMainMenu.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Customers.frmAddUpdateCustomer.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Accounting.frmJournalEntry.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Customers.frmManageCustomers.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Invoices.frmAddUpdateInvoice.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Invoices.frmManageInvoices.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.frmMain.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.frmLogin.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.Categories.frmAddEditCategories.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.Categories.frmShowCategories.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.ctrlProductsInfo.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.ctrlProductsInfoWithFilter.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.frmAddUpdateProducts.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.frmProductsMainMenu.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.frmSearchEditProduct.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.frmShowProductDetails.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Products.frmShowProducts.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.Properties.Resources.resources
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.csproj.GenerateResource.cache
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.csproj.CoreCompileInputs.cache
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.csproj.Up2Date
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.exe
+D:\Sahl V0.1\SAHL\obj\Release\SAHL.pdb

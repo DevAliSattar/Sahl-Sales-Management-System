@@ -1,0 +1,9 @@
+USE [SAHL]
+GO
+
+IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'CustomerLedger' AND COLUMN_NAME = 'EntryNumber')
+BEGIN
+    ALTER TABLE [dbo].[CustomerLedger]
+    ADD [EntryNumber] INT NULL;
+END
+GO

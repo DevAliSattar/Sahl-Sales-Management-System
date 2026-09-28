@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{787562EB-8A3D-46C5-A88D-04ED96D321A3}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>SAHL</RootNamespace>
+    <AssemblyName>SAHL</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>appicon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Security" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Accounting\Checking\frmSalesChecking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\Checking\frmSalesChecking.Designer.cs">
+      <DependentUpon>frmSalesChecking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\Checking\frmProfitChecking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\Checking\frmProfitChecking.Designer.cs">
+      <DependentUpon>frmProfitChecking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\frmAccountDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\frmAccountDetails.Designer.cs">
+      <DependentUpon>frmAccountDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\frmAccountingMainMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\frmAccountingMainMenu.Designer.cs">
+      <DependentUpon>frmAccountingMainMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AppPaths.cs" />
+    <Compile Include="Global\clsValidation.cs" />
+    <Compile Include="Main.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main.Designer.cs">
+      <DependentUpon>Main.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Global\clsGlobal.cs" />
+    <Compile Include="Login\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\Categories\frmAddEditCategories.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Products\Categories\frmAddEditCategories.Designer.cs">
+      <DependentUpon>frmAddEditCategories.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\Categories\frmShowCategories.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Products\Categories\frmShowCategories.Designer.cs">
+      <DependentUpon>frmShowCategories.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\ctrlProductsInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Products\ctrlProductsInfo.Designer.cs">
+      <DependentUpon>ctrlProductsInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\ctrlProductsInfoWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Products\ctrlProductsInfoWithFilter.Designer.cs">
+      <DependentUpon>ctrlProductsInfoWithFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\frmAddUpdateProducts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Products\frmAddUpdateProducts.Designer.cs">
+      <DependentUpon>frmAddUpdateProducts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\frmProductsMainMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Products\frmProductsMainMenu.Designer.cs">
+      <DependentUpon>frmProductsMainMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\frmSearchEditProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Products\frmSearchEditProduct.Designer.cs">
+      <DependentUpon>frmSearchEditProduct.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\frmShowProductDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Products\frmShowProductDetails.Designer.cs">
+      <DependentUpon>frmShowProductDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Products\frmShowProducts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Products\frmShowProducts.Designer.cs">
+      <DependentUpon>frmShowProducts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Activation\frmActivation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Security\LicenseManager.cs" />
+    <Compile Include="Startup\AppBootstrapper.cs" />
+    <Compile Include="Startup\DatabaseBootstrapper.cs" />
+    <Compile Include="Accounting\Customers\frmAddUpdateCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\Customers\frmAddUpdateCustomer.Designer.cs">
+      <DependentUpon>frmAddUpdateCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\frmJournalEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\frmJournalEntry.Designer.cs">
+      <DependentUpon>frmJournalEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\Customers\frmManageCustomers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\Customers\frmManageCustomers.Designer.cs">
+      <DependentUpon>frmManageCustomers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Invoices\frmAddUpdateInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Invoices\frmAddUpdateInvoice.Designer.cs">
+      <DependentUpon>frmAddUpdateInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Invoices\frmManageInvoices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Invoices\frmManageInvoices.Designer.cs">
+      <DependentUpon>frmManageInvoices.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Accounting\Checking\frmSalesChecking.resx">
+      <DependentUpon>frmSalesChecking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\Checking\frmProfitChecking.resx">
+      <DependentUpon>frmProfitChecking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\frmAccountDetails.resx">
+      <DependentUpon>frmAccountDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\frmAccountingMainMenu.resx">
+      <DependentUpon>frmAccountingMainMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\Customers\frmAddUpdateCustomer.resx">
+      <DependentUpon>frmAddUpdateCustomer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\frmJournalEntry.resx">
+      <DependentUpon>frmJournalEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\Customers\frmManageCustomers.resx">
+      <DependentUpon>frmManageCustomers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Invoices\frmAddUpdateInvoice.resx">
+      <DependentUpon>frmAddUpdateInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Invoices\frmManageInvoices.resx">
+      <DependentUpon>frmManageInvoices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Main.resx">
+      <DependentUpon>Main.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\Categories\frmAddEditCategories.resx">
+      <DependentUpon>frmAddEditCategories.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\Categories\frmShowCategories.resx">
+      <DependentUpon>frmShowCategories.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\ctrlProductsInfo.resx">
+      <DependentUpon>ctrlProductsInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\ctrlProductsInfoWithFilter.resx">
+      <DependentUpon>ctrlProductsInfoWithFilter.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\frmAddUpdateProducts.resx">
+      <DependentUpon>frmAddUpdateProducts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\frmProductsMainMenu.resx">
+      <DependentUpon>frmProductsMainMenu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\frmSearchEditProduct.resx">
+      <DependentUpon>frmSearchEditProduct.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\frmShowProductDetails.resx">
+      <DependentUpon>frmShowProductDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Products\frmShowProducts.resx">
+      <DependentUpon>frmShowProducts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Database\Schema.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\resized_image_2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Accounts.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Products.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\login %282%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\key.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ChatGPT Image Dec 12, 2025, 08_14_16 PM.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Whatsapp_icon-icons.com_66931.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo_15465653.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-new-product-100.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Business Logic Layer\Business Logic Layer.csproj">
+      <Project>{f4f0cd84-8ae7-469d-9c5e-d61a5962038e}</Project>
+      <Name>Business Logic Layer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Data Access Layer\Data Access Layer.csproj">
+      <Project>{b2564d53-a6b3-4472-95c4-abb15d96faea}</Project>
+      <Name>Data Access Layer</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\folder-pen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\podcast.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\chart-bar-stacked.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\receipt.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Sahl system logo on orange background.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-quantity-50.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\file-plus-corner.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\file-plus-corner1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\shopping-basket.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\file-pen-line.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\panel-top-bottom-dashed.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\container.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\search.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pencil.png" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\trash.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\circle-plus.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\phone.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mail.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\map-pin-house.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\contact.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\users.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\chart-bar-stacked %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\notebook-pen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\user-round-search.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\circle-percent.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\diamond-percent.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\hand-coins.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\database-backup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="appicon.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
