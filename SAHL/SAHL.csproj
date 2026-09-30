@@ -63,6 +63,18 @@
     <Compile Include="Accounting\Checking\frmProfitChecking.Designer.cs">
       <DependentUpon>frmProfitChecking.cs</DependentUpon>
     </Compile>
+    <Compile Include="Accounting\Customers\frmThursdayAccounts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\Customers\frmThursdayAccounts.Designer.cs">
+      <DependentUpon>frmThursdayAccounts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Accounting\Customers\frmUnpaidItemsDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Accounting\Customers\frmUnpaidItemsDetails.Designer.cs">
+      <DependentUpon>frmUnpaidItemsDetails.cs</DependentUpon>
+    </Compile>
     <Compile Include="Accounting\frmAccountDetails.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -186,6 +198,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Accounting\Checking\frmProfitChecking.resx">
       <DependentUpon>frmProfitChecking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\Customers\frmThursdayAccounts.resx">
+      <DependentUpon>frmThursdayAccounts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Accounting\Customers\frmUnpaidItemsDetails.resx">
+      <DependentUpon>frmUnpaidItemsDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Accounting\frmAccountDetails.resx">
       <DependentUpon>frmAccountDetails.cs</DependentUpon>

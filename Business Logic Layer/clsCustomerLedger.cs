@@ -119,6 +119,15 @@ namespace Business_Logic_Layer
         {
             return clsCustomerLedgerData.GetCustomerIDByEntryNumber(entryNumber);
         }
+        public static DataTable GetThursdayAccountsSummary()
+        {
+            return clsCustomerLedgerData.GetThursdayAccountsSummary();
+        }
+
+        public static DataTable GetUnpaidItemsByCustomerID(int customerID)
+        {
+            return clsCustomerLedgerData.GetUnpaidItemsByCustomerID(customerID);
+        }
     }
 }
 

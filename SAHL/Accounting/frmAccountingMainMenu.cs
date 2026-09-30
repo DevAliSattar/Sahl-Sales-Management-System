@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SAHL.Accounting.Checking;
+using SAHL.Accounting.Customers;
 using SAHL.Customers;
 
 namespace SAHL.Accounting
@@ -53,6 +54,12 @@ namespace SAHL.Accounting
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form frm = new frmThursdayAccounts();
+            frm.ShowDialog();
         }
     }
 }

@@ -57,7 +57,10 @@ namespace SAHL.Invoices
         {
             _dtAllInvoices = clsInvoices.GetAllInvoices((byte)_InvoiceType);
             dgvInvoices.DataSource = _dtAllInvoices;
-
+            if (dgvInvoices.Columns.Contains("InvoiceType")) // أو "invoice type" حسب اسم العمود في الداتا سورس
+            {
+                dgvInvoices.Columns["InvoiceType"].Visible = false;
+            }
             if (dgvInvoices.Rows.Count > 0)
             {
                 dgvInvoices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;

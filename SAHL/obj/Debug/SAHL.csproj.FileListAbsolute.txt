@@ -103,3 +103,5 @@ D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Manageme
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.csproj.Up2Date
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.exe
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.pdb
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.Customers.frmUnpaidItemsDetails.resources
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmThursdayAccounts.resources

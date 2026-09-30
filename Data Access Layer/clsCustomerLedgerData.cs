@@ -390,5 +390,100 @@ namespace Data_Access_Layer
                 }
             }
         }
+        public static DataTable GetThursdayAccountsSummary()
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection conn = new SqlConnection(clsDataAccessSetting.Connection))
+            {
+                string query = @"
+                    SELECT 
+                        c.CustomerID,
+                        c.FullName,
+                        ISNULL(SUM(l.Debit), 0) AS TotalGiven,
+                        ISNULL(SUM(l.Credit), 0) AS TotalPaid,
+                        l.Currency
+                    FROM Customers c
+                    INNER JOIN CustomerLedger l ON c.CustomerID = l.CustomerID
+                    GROUP BY c.CustomerID, c.FullName, l.Currency";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    try
+                    {
+                        conn.Open();
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            dt.Load(reader);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // Logging exception if needed
+                        throw ex;
+                    }
+                }
+            }
+
+            return dt;
+        }
+
+    
+          public static DataTable GetUnpaidItemsByCustomerID(int customerID)
+        {
+            DataTable dt = new DataTable();
+
+            string query = @"
+SELECT 
+    p.ProductID AS [رقم المادة],
+    p.ProductName AS [اسم المادة],
+    ii.Quantity AS [الكمية],
+    ii.UnitPrice AS [السعر],
+    (ii.Quantity * ii.UnitPrice) AS [المجموع],
+    i.InvoiceID AS [رقم الفاتورة],
+    i.InvoiceDate AS [تاريخ الفاتورة],
+    i.TotalAmount AS [اجمالي الفاتورة],
+    ISNULL(cl.TotalPaid, 0) AS [المسدد],
+    (i.TotalAmount - ISNULL(cl.TotalPaid, 0)) AS [المتبقي]
+FROM Invoices i
+INNER JOIN InvoiceDetails ii ON i.InvoiceID = ii.InvoiceID
+INNER JOIN Products p ON ii.ProductID = p.ProductID
+LEFT JOIN (
+    SELECT InvoiceID, SUM(Credit) AS TotalPaid
+    FROM CustomerLedger
+    WHERE InvoiceID IS NOT NULL
+    GROUP BY InvoiceID
+) cl ON i.InvoiceID = cl.InvoiceID
+WHERE i.CustomerID = @CustomerID 
+  AND (i.TotalAmount - ISNULL(cl.TotalPaid, 0)) > 0
+ORDER BY i.InvoiceDate DESC;";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    // إرسال قيمة البارامتر
+                    command.Parameters.AddWithValue("@CustomerID", customerID);
+
+                    try
+                    {
+                        connection.Open();
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.HasRows)
+                            {
+                                dt.Load(reader);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("خطأ أثناء جلب التفاصيل: " + ex.Message);
+                    }
+                }
+            }
+
+            return dt;
+        }
     }
 }
