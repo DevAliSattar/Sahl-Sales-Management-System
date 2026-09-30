@@ -362,7 +362,7 @@ namespace SAHL.Invoices
             float y = marginY;
 
             // Header
-            string title = SAHL.Global.clsGlobal.CurrentUser.StoreName;
+            string title = SAHL.Global.clsGlobal.CurrentUser.UserName;
             if (string.IsNullOrEmpty(title))
                 title = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات" : "فاتورة مشتريات";
 

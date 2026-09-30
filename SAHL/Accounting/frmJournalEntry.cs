@@ -81,8 +81,6 @@ namespace SAHL.Accounting
 
             // Box for details
             int boxWidth = pageWidth - (2 * margin);
-            int boxHeight = 400; // Approximate
-            // g.DrawRectangle(Pens.Black, margin, currentY, boxWidth, boxHeight);
 
             // Data Preparation
             string entryID = lblLedgerIDValue.Text;
