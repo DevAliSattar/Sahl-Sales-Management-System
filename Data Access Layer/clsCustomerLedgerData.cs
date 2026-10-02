@@ -433,30 +433,22 @@ namespace Data_Access_Layer
         {
             DataTable dt = new DataTable();
 
-            string query = @"
-SELECT 
-    p.ProductID AS [رقم المادة],
+            string query = @"SELECT 
+    d.ProductID AS [رقم المادة],
     p.ProductName AS [اسم المادة],
-    ii.Quantity AS [الكمية],
-    ii.UnitPrice AS [السعر],
-    (ii.Quantity * ii.UnitPrice) AS [المجموع],
+    d.Quantity AS [الكمية],
+    d.UnitPrice AS [السعر],
+    d.Subtotal AS [المجموع],
     i.InvoiceID AS [رقم الفاتورة],
     i.InvoiceDate AS [تاريخ الفاتورة],
     i.TotalAmount AS [اجمالي الفاتورة],
-    ISNULL(cl.TotalPaid, 0) AS [المسدد],
-    (i.TotalAmount - ISNULL(cl.TotalPaid, 0)) AS [المتبقي]
-FROM Invoices i
-INNER JOIN InvoiceDetails ii ON i.InvoiceID = ii.InvoiceID
-INNER JOIN Products p ON ii.ProductID = p.ProductID
-LEFT JOIN (
-    SELECT InvoiceID, SUM(Credit) AS TotalPaid
-    FROM CustomerLedger
-    WHERE InvoiceID IS NOT NULL
-    GROUP BY InvoiceID
-) cl ON i.InvoiceID = cl.InvoiceID
+    i.PaidAmount AS [المسدد],
+    (i.TotalAmount - i.PaidAmount) AS [المتبقي]
+FROM [dbo].[Invoices] i
+INNER JOIN [dbo].[InvoiceDetails] d ON i.InvoiceID = d.InvoiceID
+INNER JOIN [dbo].[Products] p ON d.ProductID = p.ProductID
 WHERE i.CustomerID = @CustomerID 
-  AND (i.TotalAmount - ISNULL(cl.TotalPaid, 0)) > 0
-ORDER BY i.InvoiceDate DESC;";
+  AND (i.TotalAmount - i.PaidAmount) > 0";
 
             using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
             {
@@ -491,9 +483,9 @@ ORDER BY i.InvoiceDate DESC;";
             decimal totalCredit = 0;
 
             string query = @"SELECT ISNULL(SUM(Credit), 0) 
-                            FROM CustomerLedger 
-                            WHERE CustomerID = @CustomerID 
-                              AND SourceType = 'Journal'";
+                    FROM CustomerLedger 
+                    WHERE CustomerID = @CustomerID 
+                      AND SourceType = 'Journal'";
 
             using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
             {

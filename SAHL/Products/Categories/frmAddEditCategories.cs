@@ -84,7 +84,7 @@ namespace SAHL.Products.Categories
         {
             if (string.IsNullOrWhiteSpace(txtCategoryName.Text))
             {
-                e.Cancel = true;
+                e.Cancel = false;
                 errorProvider1.SetError(txtCategoryName, "This field is required!");
             }
             else

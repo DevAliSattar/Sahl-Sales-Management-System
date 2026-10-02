@@ -37,7 +37,7 @@ namespace SAHL.Customers
                 dataGridView1.Columns[4].Width = 150;
 
                 dataGridView1.Columns[5].HeaderText = "تاريخ التسجيل";
-                dataGridView1.Columns[5].Width = 120;
+                dataGridView1.Columns[5].Width = 150;
 
                 // Hide Balance
                 if (dataGridView1.Columns.Contains("Balance"))
