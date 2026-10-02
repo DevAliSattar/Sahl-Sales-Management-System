@@ -341,91 +341,223 @@ namespace SAHL.Invoices
                     row["UnitPrice"],
                     row["Subtotal"]
                 );
+                txtPaidAmount.Text = Convert.ToDecimal(row["UnitPrice"]).ToString("0.##");
             }
+
             _UpdateGridFormat();
         }
 
         private void PrintInvoicePage(object sender, PrintPageEventArgs e)
         {
-            // Setup
+            // 1. إعدادات الرسم والصفحة
             Graphics g = e.Graphics;
-            Font fontHeader = new Font("Arial", 20, FontStyle.Bold);
-            Font fontSubHeader = new Font("Arial", 14, FontStyle.Bold);
-            Font fontNormal = new Font("Arial", 12);
-            Brush brush = Brushes.Black;
-            Pen pen = new Pen(Color.Black, 1);
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-            float marginX = 50;
-            float marginY = 50;
+            float marginX = 40;
+            float marginY = 40;
             float pageWidth = e.PageBounds.Width;
             float contentWidth = pageWidth - (2 * marginX);
             float y = marginY;
 
-            // Header
-            string title = SAHL.Global.clsGlobal.CurrentUser.UserName;
-            if (string.IsNullOrEmpty(title))
-                title = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات" : "فاتورة مشتريات";
+            // 2. الخطوط (Fonts)
+            Font fontTitle = new Font("Segoe UI", 16, FontStyle.Bold);
+            Font fontSubTitle = new Font("Segoe UI", 11, FontStyle.Bold);
+            Font fontHeader = new Font("Segoe UI", 10, FontStyle.Bold);
+            Font fontRows = new Font("Segoe UI", 9.5f, FontStyle.Regular);
+            Font fontFooter = new Font("Segoe UI", 11, FontStyle.Bold);
 
-            SizeF titleSize = g.MeasureString(title, fontHeader);
-            g.DrawString(title, fontHeader, brush, (pageWidth - titleSize.Width) / 2, y);
-            y += 40;
+            // 3. الألوان والأقلام
+            Brush headerBrush = new SolidBrush(Color.OrangeRed);
+            Brush textBlack = Brushes.Black;
+            Brush textDarkBlue = new SolidBrush(Color.FromArgb(21, 67, 96));
+            Brush brushGreen = new SolidBrush(Color.FromArgb(39, 174, 96));
+            Brush brushRed = new SolidBrush(Color.FromArgb(192, 57, 43));
+            Pen borderPen = new Pen(Color.LightGray, 1);
+            Pen thickPen = new Pen(Color.OrangeRed, 2);
 
-            // Invoice Info
-            StringFormat rightAlign = new StringFormat();
-            rightAlign.FormatFlags = StringFormatFlags.DirectionRightToLeft;
-
-            g.DrawString("رقم الفاتورة: " + _Invoice.InvoiceID.ToString(), fontSubHeader, brush, pageWidth - marginX, y, rightAlign);
-            g.DrawString("التاريخ: " + _Invoice.InvoiceDate.ToShortDateString(), fontSubHeader, brush, marginX + 200, y, rightAlign);
-            y += 30;
-
-            g.DrawString("العميل: " + cmbCustomer.Text, fontSubHeader, brush, pageWidth - marginX, y, rightAlign);
-            g.DrawString("طريقة الدفع: " + cmbStatus.Text, fontSubHeader, brush, marginX + 200, y, rightAlign);
-            y += 40;
-
-            // Table Header
-            float col1X = pageWidth - marginX - 250; // Product Name (Wide)
-            float col2X = col1X - 100; // Qty
-            float col3X = col2X - 100; // Price
-            float col4X = col3X - 150; // Total
-
-            // Draw Header Line
-            g.DrawLine(pen, marginX, y, pageWidth - marginX, y);
-            y += 5;
-
-            g.DrawString("المادة", fontSubHeader, brush, pageWidth - marginX, y, rightAlign);
-            g.DrawString("الكمية", fontSubHeader, brush, col1X, y, rightAlign);
-            g.DrawString("السعر", fontSubHeader, brush, col2X, y, rightAlign);
-            g.DrawString("الاجمالي", fontSubHeader, brush, col3X, y, rightAlign);
-
-            y += 30;
-            g.DrawLine(pen, marginX, y, pageWidth - marginX, y);
-            y += 10;
-
-            string format = (cmbCurrency.Text == "IQD" || string.IsNullOrEmpty(cmbCurrency.Text)) ? "N0" : "N2";
-
-            // Table Rows
-            foreach (DataRow row in _dtInvoiceDetails.Rows)
+            // 4. تنسيقات النصوص (RTL)
+            StringFormat centerFormat = new StringFormat
             {
-                string prodName = row["اسم المادة"].ToString();
-                string qty = row["الكمية"].ToString();
-                decimal price = Convert.ToDecimal(row["السعر"]);
-                decimal subtotal = Convert.ToDecimal(row["الاجمالي"]);
+                Alignment = StringAlignment.Center,
+                LineAlignment = StringAlignment.Center,
+                FormatFlags = StringFormatFlags.DirectionRightToLeft
+            };
 
-                g.DrawString(prodName, fontNormal, brush, pageWidth - marginX, y, rightAlign);
-                g.DrawString(qty, fontNormal, brush, col1X, y, rightAlign);
-                g.DrawString(price.ToString(format), fontNormal, brush, col2X, y, rightAlign);
-                g.DrawString(subtotal.ToString(format), fontNormal, brush, col3X, y, rightAlign);
+            StringFormat rightFormat = new StringFormat
+            {
+                Alignment = StringAlignment.Near,
+                LineAlignment = StringAlignment.Center,
+                FormatFlags = StringFormatFlags.DirectionRightToLeft
+            };
 
-                y += 25;
+            // 5. جلب وتحديد عنوان الفاتورة
+            string storeName = SAHL.Global.clsGlobal.CurrentUser?.StoreName;
+            string invoiceTypeName = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات" : "فاتورة مشتريات";
+
+            if (string.IsNullOrEmpty(storeName))
+                storeName = invoiceTypeName;
+
+            // 6. رسم رأس الصفحة (Header Banner)
+            RectangleF headerRect = new RectangleF(marginX, y, contentWidth, 65);
+            g.FillRectangle(headerBrush, headerRect);
+
+            g.DrawString(storeName, fontTitle, Brushes.White, new RectangleF(marginX, y + 8, contentWidth, 30), centerFormat);
+            g.DrawString($"{invoiceTypeName} - Invoice", fontSubTitle, Brushes.White, new RectangleF(marginX, y + 38, contentWidth, 22), centerFormat);
+
+            y += 75;
+
+            // 7. رسم معلومات الفاتورة والعميل
+            float infoRowHeight = 28;
+
+            void DrawInfoRow(string label1, string val1, string label2, string val2)
+            {
+                float colWidth = contentWidth / 2;
+
+                RectangleF rectLabel1 = new RectangleF(marginX + colWidth + 10, y, colWidth - 10, infoRowHeight);
+                g.DrawString($"{label1} {val1}", fontSubTitle, textDarkBlue, rectLabel1, rightFormat);
+
+                RectangleF rectLabel2 = new RectangleF(marginX + 10, y, colWidth - 10, infoRowHeight);
+                g.DrawString($"{label2} {val2}", fontSubTitle, textDarkBlue, rectLabel2, rightFormat);
+
+                y += infoRowHeight;
             }
 
-            // Footer
-            y += 20;
-            g.DrawLine(pen, marginX, y, pageWidth - marginX, y);
+            DrawInfoRow("رقم الفاتورة:", _Invoice.InvoiceID.ToString(), "التاريخ:", _Invoice.InvoiceDate.ToString("yyyy/MM/dd hh:mm tt"));
+            DrawInfoRow("العميل / الحساب:", cmbCustomer.Text, "طريقة الدفع:", cmbStatus.Text);
+
+            y += 10;
+            g.DrawLine(thickPen, marginX, y, marginX + contentWidth, y);
+            y += 15;
+
+            // 8. أبعاد جدول المواد
+            float colWidth1 = contentWidth * 0.40f; // اسم المادة
+            float colWidth2 = contentWidth * 0.15f; // الكمية
+            float colWidth3 = contentWidth * 0.20f; // السعر
+            float colWidth4 = contentWidth * 0.25f; // الإجمالي
+
+            float x1 = marginX + contentWidth - colWidth1;
+            float x2 = x1 - colWidth2;
+            float x3 = x2 - colWidth3;
+            float x4 = marginX;
+
+            // رسم هيدر الجدول
+            float tableHeaderHeight = 30;
+            g.FillRectangle(Brushes.WhiteSmoke, marginX, y, contentWidth, tableHeaderHeight);
+            g.DrawRectangle(borderPen, marginX, y, contentWidth, tableHeaderHeight);
+
+            g.DrawString("المادة", fontHeader, textDarkBlue, new RectangleF(x1 - 5, y, colWidth1, tableHeaderHeight), rightFormat);
+            g.DrawString("الكمية", fontHeader, textDarkBlue, new RectangleF(x2, y, colWidth2, tableHeaderHeight), centerFormat);
+            g.DrawString("السعر", fontHeader, textDarkBlue, new RectangleF(x3, y, colWidth3, tableHeaderHeight), centerFormat);
+            g.DrawString("الاجمالي", fontHeader, textDarkBlue, new RectangleF(x4, y, colWidth4, tableHeaderHeight), centerFormat);
+
+            y += tableHeaderHeight;
+
+            // 9. طباعة صفوف المواد وحساب المجموع الكلي برمجياً
+            string currencyText = cmbCurrency.Text;
+            string format = (currencyText == "IQD" || string.IsNullOrEmpty(currencyText)) ? "N0" : "N2";
+            float rowHeight = 26;
+            decimal calculatedTotalAmount = 0;
+
+            if (_dtInvoiceDetails != null)
+            {
+                foreach (DataRow row in _dtInvoiceDetails.Rows)
+                {
+                    string prodName = row["اسم المادة"].ToString();
+                    string qty = Convert.ToDecimal(row["الكمية"]).ToString("N0");
+                    decimal price = Convert.ToDecimal(row["السعر"]);
+                    decimal subtotal = Convert.ToDecimal(row["الاجمالي"]);
+
+                    calculatedTotalAmount += subtotal; // تجميع الإجمالي برمجياً بدلاً من lblTotalAmount
+
+                    g.FillRectangle(Brushes.White, marginX, y, contentWidth, rowHeight);
+                    g.DrawRectangle(borderPen, marginX, y, contentWidth, rowHeight);
+
+                    g.DrawLine(borderPen, x1, y, x1, y + rowHeight);
+                    g.DrawLine(borderPen, x2, y, x2, y + rowHeight);
+                    g.DrawLine(borderPen, x3, y, x3, y + rowHeight);
+
+                    g.DrawString(prodName, fontRows, textBlack, new RectangleF(x1 - 5, y, colWidth1 - 5, rowHeight), rightFormat);
+                    g.DrawString(qty, fontRows, textBlack, new RectangleF(x2, y, colWidth2, rowHeight), centerFormat);
+                    g.DrawString(price.ToString(format), fontRows, textBlack, new RectangleF(x3, y, colWidth3, rowHeight), centerFormat);
+                    g.DrawString(subtotal.ToString(format), fontRows, textBlack, new RectangleF(x4, y, colWidth4, rowHeight), centerFormat);
+
+                    y += rowHeight;
+                }
+            }
+
+            y += 15;
+            g.DrawLine(thickPen, marginX, y, marginX + contentWidth, y);
             y += 10;
 
-            string totalStr = "المجموع الكلي: " + lblTotalAmount.Text + " " + cmbCurrency.Text;
-            g.DrawString(totalStr, fontHeader, brush, pageWidth - marginX, y, rightAlign);
+            // 10. جلب المبلغ المدفوع والمتبقي بشكل آمن دون الاعتماد على _Invoice.PaidAmount
+            decimal totalAmount = calculatedTotalAmount;
+            decimal paidAmount = 0;
+
+            // 1) محاولة قراءة المدفوع من حقل المدفوع في الشاشة إن وجد (مثل numPaidAmount أو txtPaidAmount)
+            Control[] paidControls = this.Controls.Find("numPaidAmount", true);
+            if (paidControls.Length == 0)
+            {
+                paidControls = this.Controls.Find("txtPaidAmount", true);
+            }
+
+            if (paidControls.Length > 0 && paidControls[0] is NumericUpDown numPaid)
+            {
+                paidAmount = numPaid.Value;
+            }
+            else if (paidControls.Length > 0 && paidControls[0] is TextBox txtPaid && decimal.TryParse(txtPaid.Text, out decimal parsedPaid))
+            {
+                paidAmount = parsedPaid;
+            }
+            else
+            {
+                // 2) في حال عدم وجود العنصر على الشاشة، يتم الاعتماد على طريقة الدفع في cmbStatus
+                string paymentStatus = cmbStatus.Text.Trim();
+                if (paymentStatus.Contains("نقداً") || paymentStatus.Contains("كاش") || paymentStatus.ToLower().Contains("cash"))
+                {
+                    paidAmount = totalAmount; // إذا كانت كاش يعتبر مدفوع بالكامل
+                }
+                else
+                {
+                    paidAmount = 0; // إذا كانت آجل يعتبر المدفوع 0
+                }
+            }
+
+            decimal remainingAmount = totalAmount - paidAmount;
+
+            // 11. عرض الحسابات والتذييل (المجموع، المدفوع، المتبقي)
+            float footerColWidth = contentWidth / 3;
+            float summaryBoxHeight = 35;
+
+            RectangleF summaryRect = new RectangleF(marginX, y, contentWidth, summaryBoxHeight);
+            g.FillRectangle(Brushes.WhiteSmoke, summaryRect);
+            g.DrawRectangle(borderPen, marginX, y, contentWidth, summaryBoxHeight);
+
+            // مجموع الفاتورة
+            string strTotal = $"المجموع: {totalAmount.ToString(format)} {currencyText}";
+            g.DrawString(strTotal, fontFooter, textDarkBlue, new RectangleF(marginX + (footerColWidth * 2), y + 5, footerColWidth - 10, summaryBoxHeight - 5), rightFormat);
+
+            // المبلغ المسدد
+            string strPaid = $"المسدد: {paidAmount.ToString(format)} {currencyText}";
+            g.DrawString(strPaid, fontFooter, brushGreen, new RectangleF(marginX + footerColWidth, y + 5, footerColWidth - 10, summaryBoxHeight - 5), rightFormat);
+
+            // المبلغ المتبقي
+            string strRemaining = $"المتبقي: {remainingAmount.ToString(format)} {currencyText}";
+            g.DrawString(strRemaining, fontFooter, remainingAmount > 0 ? brushRed : brushGreen, new RectangleF(marginX + 10, y + 5, footerColWidth - 10, summaryBoxHeight - 5), rightFormat);
+
+            y += summaryBoxHeight + 25;
+
+            // 12. قسم التواقيع السفلي
+            int footerY = e.PageBounds.Height - 90;
+            g.DrawLine(borderPen, marginX, footerY, marginX + contentWidth, footerY);
+            footerY += 15;
+
+            float sigWidth = contentWidth / 2;
+
+            g.DrawString("توقيع المحاسب / تنظيم:", fontHeader, textBlack, new RectangleF(marginX + sigWidth, footerY, sigWidth, 25), rightFormat);
+            g.DrawString("...................................", fontRows, Brushes.Gray, new RectangleF(marginX + sigWidth, footerY + 22, sigWidth, 25), rightFormat);
+
+            g.DrawString("توقيع المستلم / العميل:", fontHeader, textBlack, new RectangleF(marginX, footerY, sigWidth, 25), rightFormat);
+            g.DrawString("...................................", fontRows, Brushes.Gray, new RectangleF(marginX, footerY + 22, sigWidth, 25), rightFormat);
         }
 
         private void btnAddItem_Click(object sender, EventArgs e)

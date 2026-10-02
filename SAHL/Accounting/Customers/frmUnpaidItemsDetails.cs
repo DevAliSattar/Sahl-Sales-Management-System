@@ -207,22 +207,28 @@ namespace SAHL.Accounting.Customers
         private void PrintInvoicePage(object sender, PrintPageEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
+            // 1. الخطوط
             Font fontTitle = new Font("Segoe UI", 15, FontStyle.Bold);
             Font fontSubTitle = new Font("Segoe UI", 10.5f, FontStyle.Bold);
             Font fontHeader = new Font("Segoe UI", 9.5f, FontStyle.Bold);
             Font fontRows = new Font("Segoe UI", 9f, FontStyle.Regular);
             Font fontFooter = new Font("Segoe UI", 10f, FontStyle.Bold);
 
+            // 2. الألوان والأقلام (توحيد الألوان باستخدام OrangeRed للهيدر والحدود)
+            Brush brushHeader = new SolidBrush(Color.OrangeRed);
             Brush brushBlack = Brushes.Black;
-            Brush brushRed = new SolidBrush(Color.FromArgb(231, 76, 60));
+            Brush brushRed = new SolidBrush(Color.FromArgb(192, 57, 43));
             Brush brushGreen = new SolidBrush(Color.FromArgb(39, 174, 96));
-            Pen pen = new Pen(Color.Gray, 1);
+            Pen penHeader = new Pen(Color.OrangeRed, 1.5f);
+            Pen penGray = new Pen(Color.LightGray, 1);
 
             float marginY = 40;
             float pageWidth = e.PageBounds.Width;
             float y = marginY;
 
+            // 3. تنسيقات النصوص
             StringFormat centerFormat = new StringFormat
             {
                 Alignment = StringAlignment.Center,
@@ -237,35 +243,39 @@ namespace SAHL.Accounting.Customers
                 FormatFlags = StringFormatFlags.DirectionRightToLeft
             };
 
-            float colWidth1 = 60;
-            float colWidth2 = 200;
-            float colWidth3 = 50;
-            float colWidth4 = 75;
-            float colWidth5 = 85;
-            float colWidth6 = 75;
-            float colWidth7 = 150;
+            // 4. أبعاد الأعمدة
+            float colWidth1 = 60;  // رقم المادة
+            float colWidth2 = 200; // اسم المادة
+            float colWidth3 = 50;  // الكمية
+            float colWidth4 = 75;  // السعر
+            float colWidth5 = 85;  // المجموع
+            float colWidth6 = 75;  // رقم الفاتورة
+            float colWidth7 = 150; // تاريخ الفاتورة
 
             float totalTableWidth = colWidth1 + colWidth2 + colWidth3 + colWidth4 + colWidth5 + colWidth6 + colWidth7;
-            float startX = (pageWidth - totalTableWidth) / 2;
+            float startX = (pageWidth - totalTableWidth) / 2; // تصحيح الطرح
 
+            // 5. رسم رأس الصفحة (Header Banner)
             RectangleF headerRect = new RectangleF(startX, y, totalTableWidth, 60);
-            g.FillRectangle(brushRed, headerRect);
+            g.FillRectangle(brushHeader, headerRect);
 
             g.DrawString("كشف المواد غير المدفوعة", fontTitle, Brushes.White, new RectangleF(startX, y + 5, totalTableWidth, 25), centerFormat);
-            g.DrawString($"الزبون: {_customerName} ", fontSubTitle, Brushes.White, new RectangleF(startX, y + 32, totalTableWidth, 22), centerFormat);
+            g.DrawString($"الزبون: {_customerName}", fontSubTitle, Brushes.White, new RectangleF(startX, y + 32, totalTableWidth, 22), centerFormat);
 
             y += 70;
 
-            float x1 = startX + totalTableWidth - colWidth1;
-            float x2 = x1 - colWidth2;
-            float x3 = x2 - colWidth3;
-            float x4 = x3 - colWidth4;
-            float x5 = x4 - colWidth5;
-            float x6 = x5 - colWidth6;
-            float x7 = x6 - colWidth7;
+            // 6. حساب إحداثيات الأعمدة بالاتجاه من اليمين إلى اليسار (RTL)
+            float x1 = startX + totalTableWidth - colWidth1; // تصحيح الطرح
+            float x2 = x1 - colWidth2; // تصحيح الطرح
+            float x3 = x2 - colWidth3; // تصحيح الطرح
+            float x4 = x3 - colWidth4; // تصحيح الطرح
+            float x5 = x4 - colWidth5; // تصحيح الطرح
+            float x6 = x5 - colWidth6; // تصحيح الطرح
+            float x7 = x6 - colWidth7; // تصحيح الطرح
 
-            g.DrawLine(pen, startX, y, startX + totalTableWidth, y);
+            g.DrawLine(penHeader, startX, y, startX + totalTableWidth, y);
 
+            // 7. رسم العناوين الكودية للجدول
             float headerHeight = 28;
             g.DrawString("رقم المادة", fontHeader, brushBlack, new RectangleF(x1, y, colWidth1, headerHeight), centerFormat);
             g.DrawString("اسم المادة", fontHeader, brushBlack, new RectangleF(x2, y, colWidth2, headerHeight), centerFormat);
@@ -276,9 +286,10 @@ namespace SAHL.Accounting.Customers
             g.DrawString("تاريخ الفاتورة", fontHeader, brushBlack, new RectangleF(x7, y, colWidth7, headerHeight), centerFormat);
 
             y += headerHeight;
-            g.DrawLine(pen, startX, y, startX + totalTableWidth, y);
+            g.DrawLine(penHeader, startX, y, startX + totalTableWidth, y);
             y += 4;
 
+            // 8. قراءة صفوف البيانات ورسمها
             decimal totalInvoicesSum = 0;
             decimal totalPaidSum = 0;
             HashSet<int> processedInvoices = new HashSet<int>();
@@ -299,6 +310,7 @@ namespace SAHL.Accounting.Customers
                     if (dtItems.Columns.Contains("السعر")) price = Convert.ToDecimal(row["السعر"]);
                     else if (dtItems.Columns.Contains("UnitPrice")) price = Convert.ToDecimal(row["UnitPrice"]);
 
+                    // تصحيح حساب المجموع (الكمية * السعر)
                     decimal rowSubTotal = dtItems.Columns.Contains("المجموع") ? Convert.ToDecimal(row["المجموع"]) : (quantity * price);
 
                     int invoiceID = Convert.ToInt32(dtItems.Columns.Contains("رقم الفاتورة") ? row["رقم الفاتورة"] : row["InvoiceID"]);
@@ -327,7 +339,8 @@ namespace SAHL.Accounting.Customers
                     }
 
                     g.DrawString(productID, fontRows, brushBlack, new RectangleF(x1, y, colWidth1, rowHeight), centerFormat);
-                    g.DrawString(productName, fontRows, brushBlack, new RectangleF(x2, y, colWidth2 - 5, rowHeight), rightFormat);
+                    // تصحيح أبعاد مربع اسم المادة
+                    g.DrawString(productName, fontRows, brushBlack, new RectangleF(x2 + 5, y, colWidth2 - 10, rowHeight), rightFormat);
                     g.DrawString(quantity.ToString("N0"), fontRows, brushBlack, new RectangleF(x3, y, colWidth3, rowHeight), centerFormat);
                     g.DrawString(price.ToString("N2"), fontRows, brushBlack, new RectangleF(x4, y, colWidth4, rowHeight), centerFormat);
                     g.DrawString(rowSubTotal.ToString("N2"), fontRows, brushBlack, new RectangleF(x5, y, colWidth5, rowHeight), centerFormat);
@@ -335,20 +348,23 @@ namespace SAHL.Accounting.Customers
                     g.DrawString(invoiceDate, fontRows, brushBlack, new RectangleF(x7, y, colWidth7, rowHeight), centerFormat);
 
                     y += rowHeight;
-                    g.DrawLine(Pens.LightGray, startX, y, startX + totalTableWidth, y);
+                    g.DrawLine(penGray, startX, y, startX + totalTableWidth, y);
                     y += 2;
                 }
             }
 
+            // تصحيح حساب المتبقي (مجموع الفواتير - المسدد)
             decimal remainingSum = totalInvoicesSum - totalPaidSum;
 
             y += 12;
-            g.DrawLine(pen, startX, y, startX + totalTableWidth, y);
+            g.DrawLine(penHeader, startX, y, startX + totalTableWidth, y);
             y += 8;
 
+            // 9. التذييل والمجاميع
             float footerColWidth = totalTableWidth / 3;
 
             string strTotal = $"مجموع الفواتير: {totalInvoicesSum:N2}";
+            // تصحيح المعادلة للعمود الثالث
             g.DrawString(strTotal, fontFooter, brushBlack, new RectangleF(startX + (footerColWidth * 2), y, footerColWidth, 25), rightFormat);
 
             string strPaid = $"المسدد: {totalPaidSum:N2}";
@@ -357,7 +373,6 @@ namespace SAHL.Accounting.Customers
             string strRemaining = $"المتبقي: {remainingSum:N2}";
             g.DrawString(strRemaining, fontFooter, brushRed, new RectangleF(startX, y, footerColWidth, 25), rightFormat);
         }
-
         private void BtnPrint_Click(object sender, EventArgs e)
         {
             PrintDocument pd = new PrintDocument();

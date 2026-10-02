@@ -521,5 +521,39 @@ ORDER BY i.InvoiceDate DESC;";
 
             return totalCredit;
         }
+        public static decimal GetCustomerBalanceByCustomerID(int customerID)
+        {
+            decimal balance = 0;
+
+            string query = @"SELECT ISNULL(SUM(Debit), 0) - ISNULL(SUM(Credit), 0) 
+                            FROM CustomerLedger 
+                            WHERE CustomerID = @CustomerID";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@CustomerID", customerID);
+
+                    try
+                    {
+                        connection.Open();
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && decimal.TryParse(result.ToString(), out decimal value))
+                        {
+                            balance = value;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // يمكنك تسجيل الخطأ هنا حسب نظام Logging المتبع لديك
+                        balance = 0;
+                    }
+                }
+            }
+
+            return balance;
+        }
     }
 }

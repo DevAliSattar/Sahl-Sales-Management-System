@@ -7,6 +7,14 @@ using System.Drawing.Printing;
 
 namespace SAHL.Accounting
 {
+    // 1. تعريف الكلاس المساعد لربط الاسم بالـ ID
+    public class CustomerItem
+    {
+        public string Name { get; set; }
+        public int ID { get; set; }
+        public override string ToString() { return Name; }
+    }
+
     public partial class frmJournalEntry : Form
     {
         private enum enMode { AddNew = 0, Update = 1 };
@@ -23,7 +31,6 @@ namespace SAHL.Accounting
 
         private void frmJournalEntry_Load(object sender, EventArgs e)
         {
-            _UpdateBalance(sender, e);
             _LoadCustomers();
             cmbCurrency.SelectedIndex = 1; // IQD Default
 
@@ -40,6 +47,8 @@ namespace SAHL.Accounting
                 lblLedgerIDValue.Text = "جديد";
                 numEntryNumber.Value = clsCustomerLedger.GetNextEntryNumber();
             }
+
+            _UpdateBalance(sender, e);
             btnPrintEntry.Click += btnPrint_Click;
         }
 
@@ -55,90 +64,172 @@ namespace SAHL.Accounting
 
         private void PrintEntryPage(object sender, PrintPageEventArgs e)
         {
-            // Graphics setup
+            // 1. إعدادات الرسم والصفحة
             Graphics g = e.Graphics;
-            int margin = 50;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+
+            int margin = 40;
             int pageWidth = e.PageBounds.Width;
+            int contentWidth = pageWidth - (2 * margin);
             int currentY = margin;
 
-            // Fonts
-            Font titleFont = new Font("Janna LT", 20, FontStyle.Bold);
-            Font headerFont = new Font("Janna LT", 14, FontStyle.Bold);
-            Font contentFont = new Font("Janna LT", 12, FontStyle.Regular);
+            // 2. الخطوط (Fonts)
+            Font titleFont = new Font("Segoe UI", 18, FontStyle.Bold);
+            Font subTitleFont = new Font("Segoe UI", 12, FontStyle.Bold);
+            Font headerFont = new Font("Segoe UI", 11, FontStyle.Bold);
+            Font contentFont = new Font("Segoe UI", 10.5f, FontStyle.Regular);
+            Font boldContentFont = new Font("Segoe UI", 11f, FontStyle.Bold);
 
-            // Title
-            string storeName = SAHL.Global.clsGlobal.CurrentUser?.UserName ?? "سند قيد";
-            if (string.IsNullOrEmpty(storeName)) storeName = "سند قيد";
+            // 3. الألوان والأقلام (تغيير لون الهيدر والشريط إلى OrangeRed)
+            Brush headerBrush = new SolidBrush(Color.OrangeRed); // تم التغيير إلى OrangeRed
+            Brush textBlack = Brushes.Black;
+            Brush textDarkBlue = new SolidBrush(Color.FromArgb(21, 67, 96));
+            Brush brushGreen = new SolidBrush(Color.FromArgb(39, 174, 96));
+            Brush brushRed = new SolidBrush(Color.FromArgb(192, 57, 43));
+            Pen borderPen = new Pen(Color.LightGray, 1);
+            Pen thickPen = new Pen(Color.OrangeRed, 2); // تم التغيير ليطابق الهيدر
 
-            SizeF titleSize = g.MeasureString(storeName, titleFont);
-            g.DrawString(storeName, titleFont, Brushes.Black, (pageWidth - titleSize.Width) / 2, currentY);
-            currentY += 40;
+            // 4. تنسيق النصوص للغة العربية (RTL)
+            StringFormat centerFormat = new StringFormat
+            {
+                Alignment = StringAlignment.Center,
+                LineAlignment = StringAlignment.Center,
+                FormatFlags = StringFormatFlags.DirectionRightToLeft
+            };
 
-            string subTitle = "سند قيد - Journal Entry";
-            SizeF subTitleSize = g.MeasureString(subTitle, headerFont);
-            g.DrawString(subTitle, headerFont, Brushes.Gray, (pageWidth - subTitleSize.Width) / 2, currentY);
-            currentY += 60;
+            StringFormat rightFormat = new StringFormat
+            {
+                Alignment = StringAlignment.Near,
+                LineAlignment = StringAlignment.Center,
+                FormatFlags = StringFormatFlags.DirectionRightToLeft
+            };
 
-            // Box for details
-            int boxWidth = pageWidth - (2 * margin);
+            // 5. جلب البيانات من عناصر الشاشة
+            string storeName = SAHL.Global.clsGlobal.CurrentUser?.StoreName;
+            if (string.IsNullOrEmpty(storeName)) storeName = "سند قيد / محاسبة";
 
-            // Data Preparation
             string entryID = lblLedgerIDValue.Text;
             string entryNumber = numEntryNumber.Value.ToString();
             string customerName = cmbCustomer.Text;
-            string date = dtpDate.Value.ToString("yyyy/MM/dd");
-            string amount = numAmount.Value.ToString("N2");
+            string date = dtpDate.Value.ToString("yyyy/MM/dd hh:mm tt");
+            decimal entryAmount = numAmount.Value;
             string currency = cmbCurrency.Text;
-            string type = rbDebit.Checked ? "مدين (صرف)" : "دائن (قبض)";
-            string notes = txtNotes.Text;
+            bool isDebit = rbDebit.Checked;
+            string type = isDebit ? "مدين (صرف / عليه)" : "دائن (قبض / له)";
+            string notes = string.IsNullOrWhiteSpace(txtNotes.Text) ? "لا يوجد" : txtNotes.Text;
 
-            // Right-to-Left Layout setup
-            StringFormat rtlFormat = new StringFormat();
-            rtlFormat.Alignment = StringAlignment.Far; // Right aligned
-
-            int labelX = pageWidth - margin - 200; // X position for labels
-            int valueX = pageWidth - margin - 220; // X position for values starts (going left)
-
-            // Helper to draw rows
-            void DrawRow(string label, string value, ref int y)
+            // --- 1. استخراج CustomerID بواسطة CustomerItem بنفس طريقة كشف الحساب ---
+            int customerID = -1;
+            if (cmbCustomer.SelectedItem is CustomerItem selectedCustomer)
             {
-                g.DrawString(label, headerFont, Brushes.Black, new RectangleF(margin, y, pageWidth - 2 * margin, 30), rtlFormat);
-                g.DrawString(value, contentFont, Brushes.DarkBlue, new RectangleF(margin, y, pageWidth - 2 * margin - 150, 30), rtlFormat);
-                y += 40;
+                customerID = selectedCustomer.ID;
             }
 
-            DrawRow(": رقم السند", entryID, ref currentY);
-            DrawRow(": رقم القيد", entryNumber, ref currentY);
-            DrawRow(": الحساب", customerName, ref currentY);
-            DrawRow(": التاريخ", date, ref currentY);
-            DrawRow(": نوع العملية", type, ref currentY);
+            // --- 2. حساب الرصيد التراكمي للزبون بحسب العملة المحددة ---
+            decimal currentBalance = 0;
+            if (customerID > 0)
+            {
+                DataTable dtLedger = clsCustomerLedger.GetByCustomerID(customerID);
+                if (dtLedger != null)
+                {
+                    foreach (DataRow row in dtLedger.Rows)
+                    {
+                        decimal debit = row["Debit"] != DBNull.Value ? Convert.ToDecimal(row["Debit"]) : 0;
+                        decimal credit = row["Credit"] != DBNull.Value ? Convert.ToDecimal(row["Credit"]) : 0;
+                        string rowCurrency = row["Currency"] != DBNull.Value ? row["Currency"].ToString() : "IQD";
+
+                        if (string.Equals(rowCurrency, currency, StringComparison.OrdinalIgnoreCase) ||
+                           (currency == "IQD" && string.IsNullOrEmpty(rowCurrency)))
+                        {
+                            currentBalance += (debit - credit);
+                        }
+                    }
+                }
+            }
+
+            // --- 3. حساب الرصيد السابق والمتبقي ---
+            decimal previousBalance = isDebit ? (currentBalance - entryAmount) : (currentBalance + entryAmount);
+            decimal remainingBalance = currentBalance;
+
+            // 6. رسم رأس الصفحة (Header Banner)
+            RectangleF headerRect = new RectangleF(margin, currentY, contentWidth, 65);
+            g.FillRectangle(headerBrush, headerRect);
+
+            g.DrawString(storeName, titleFont, Brushes.White, new RectangleF(margin, currentY + 8, contentWidth, 30), centerFormat);
+            g.DrawString("سند قيد محاسبي - Journal Entry", subTitleFont, Brushes.White, new RectangleF(margin, currentY + 38, contentWidth, 22), centerFormat);
+
+            currentY += 75;
+
+            // 7. رسم جدول تفاصيل السند
+            float rowHeight = 32;
+            float col1Width = contentWidth * 0.30f;
+            float col2Width = contentWidth * 0.70f;
+
+            float col1X = margin + col2Width;
+            float col2X = margin;
+
+            void DrawDataRow(string label, string value, Brush valueBrush = null, bool isBold = false)
+            {
+                if (valueBrush == null) valueBrush = textBlack;
+                Font fontToUse = isBold ? boldContentFont : contentFont;
+
+                g.FillRectangle(Brushes.WhiteSmoke, margin, currentY, contentWidth, rowHeight);
+                g.DrawRectangle(borderPen, margin, currentY, contentWidth, rowHeight);
+                g.DrawLine(borderPen, col1X, currentY, col1X, currentY + rowHeight);
+
+                RectangleF rectLabel = new RectangleF(col1X, currentY, col1Width - 10, rowHeight);
+                RectangleF rectValue = new RectangleF(col2X + 10, currentY, col2Width - 20, rowHeight);
+
+                g.DrawString(label, headerFont, textDarkBlue, rectLabel, rightFormat);
+                g.DrawString(value, fontToUse, valueBrush, rectValue, rightFormat);
+
+                currentY += (int)rowHeight + 3;
+            }
+
+            // عرض بيانات السند الأساسية
+            DrawDataRow("رقم السند المرجعي:", entryID);
+            DrawDataRow("رقم القيد:", entryNumber);
+            DrawDataRow("تاريخ العملية:", date);
+            DrawDataRow("اسم الحساب / الزبون:", customerName, textBlack, true);
+            DrawDataRow("نوع العملية:", type, isDebit ? brushRed : brushGreen, true);
+
+            currentY += 5;
+            g.DrawLine(thickPen, margin, currentY, margin + contentWidth, currentY);
+            currentY += 10;
+
+            // عرض المبالغ والحسابات
+            DrawDataRow("المبلغ المسجل:", $"{entryAmount:N2} {currency}", textDarkBlue, true);
+            DrawDataRow("الرصيد السابق:", $"{previousBalance:N2} {currency}");
+            DrawDataRow("الرصيد المتبقي الحالي:", $"{remainingBalance:N2} {currency}", remainingBalance > 0 ? brushRed : brushGreen, true);
 
             currentY += 10;
-            g.DrawLine(Pens.Gray, margin, currentY, pageWidth - margin, currentY);
-            currentY += 20;
 
-            DrawRow(": المبلغ", $"{amount} {currency}", ref currentY);
+            // 8. قسم الملاحظات
+            g.DrawString("الملاحظات / البيان:", headerFont, textDarkBlue, new RectangleF(margin, currentY, contentWidth, 25), rightFormat);
+            currentY += 28;
 
-            currentY += 10;
-            g.DrawLine(Pens.Gray, margin, currentY, pageWidth - margin, currentY);
-            currentY += 20;
+            RectangleF notesRect = new RectangleF(margin, currentY, contentWidth, 60);
+            g.FillRectangle(Brushes.WhiteSmoke, notesRect);
+            g.DrawRectangle(borderPen, margin, currentY, contentWidth, 60);
 
-            // Notes might be multiline
-            g.DrawString(": ملاحظات", headerFont, Brushes.Black, new RectangleF(margin, currentY, pageWidth - 2 * margin, 30), rtlFormat);
-            currentY += 30;
+            RectangleF notesTextRect = new RectangleF(margin + 10, currentY + 5, contentWidth - 20, 50);
+            g.DrawString(notes, contentFont, textBlack, notesTextRect, rightFormat);
 
-            RectangleF notesRect = new RectangleF(margin, currentY, pageWidth - 2 * margin, 100);
-            g.DrawString(notes, contentFont, Brushes.Black, notesRect, rtlFormat);
+            currentY += 75;
 
-            // Footer
-            currentY = e.PageBounds.Height - 100;
-            g.DrawLine(Pens.Black, margin, currentY, pageWidth - margin, currentY);
-            currentY += 10;
-            string footer = "توقيع المحاسب: __________________";
-            g.DrawString(footer, headerFont, Brushes.Black, margin, currentY);
+            // 9. التواقيع والتذييل
+            int footerY = e.PageBounds.Height - 100;
+            g.DrawLine(borderPen, margin, footerY, margin + contentWidth, footerY);
+            footerY += 15;
 
+            float sigWidth = contentWidth / 2;
+
+            g.DrawString("توقيع المحاسب / الأمين:", headerFont, textBlack, new RectangleF(margin + sigWidth, footerY, sigWidth, 25), rightFormat);
+            g.DrawString("...................................", contentFont, Brushes.Gray, new RectangleF(margin + sigWidth, footerY + 25, sigWidth, 25), rightFormat);
+
+            g.DrawString("توقيع المستلم / العميل:", headerFont, textBlack, new RectangleF(margin, footerY, sigWidth, 25), rightFormat);
+            g.DrawString("...................................", contentFont, Brushes.Gray, new RectangleF(margin, footerY + 25, sigWidth, 25), rightFormat);
         }
-
         private void _LoadLedgerData()
         {
             _Ledger = clsCustomerLedger.Find(_LedgerID);
@@ -149,13 +240,10 @@ namespace SAHL.Accounting
                 return;
             }
 
-            // Populate Fields
-            // Use SelectedValue for Customer
+            // البحث عن الزبون المحدد باستخدام CustomerItem
             foreach (var item in cmbCustomer.Items)
             {
-                // Using dynamic to access anonymous type properties
-                dynamic obj = item;
-                if (obj.Value == _Ledger.CustomerID)
+                if (item is CustomerItem cust && cust.ID == _Ledger.CustomerID)
                 {
                     cmbCustomer.SelectedItem = item;
                     break;
@@ -181,14 +269,19 @@ namespace SAHL.Accounting
 
         private void _LoadCustomers()
         {
+            cmbCustomer.Items.Clear();
+
+            // تعبئة ComboBox باستخدام CustomerItem
             DataTable dt = clsCustomers.GetAllCustomers();
             foreach (DataRow row in dt.Rows)
             {
-                cmbCustomer.Items.Add(new { Text = row["FullName"].ToString(), Value = row["CustomerID"] });
+                cmbCustomer.Items.Add(new CustomerItem
+                {
+                    Name = row["FullName"].ToString(),
+                    ID = Convert.ToInt32(row["CustomerID"])
+                });
             }
 
-            cmbCustomer.DisplayMember = "Text";
-            cmbCustomer.ValueMember = "Value";
             cmbCustomer.AutoCompleteSource = AutoCompleteSource.ListItems;
             cmbCustomer.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
 
@@ -198,23 +291,15 @@ namespace SAHL.Accounting
 
         private void _UpdateBalance(object sender, EventArgs e)
         {
-            if (cmbCustomer.SelectedIndex == -1 || cmbCurrency.SelectedIndex == -1)
+            if (cmbCustomer.SelectedItem is CustomerItem selectedCustomer && cmbCurrency.SelectedIndex != -1)
             {
-                lblCurrentBalance.Text = "";
-                return;
-            }
-
-            try
-            {
-                dynamic item = cmbCustomer.SelectedItem;
-                int customerID = item.Value;
+                int customerID = selectedCustomer.ID;
                 string currency = cmbCurrency.Text;
 
-                // Use Calculated Balance from Ledger (Live) instead of Static Column
                 decimal balance = clsCustomerLedger.GetBalance(customerID, currency);
                 lblCurrentBalance.Text = $"الرصيد الحالي: {balance:N2} {currency}";
             }
-            catch
+            else
             {
                 lblCurrentBalance.Text = "";
             }
@@ -227,7 +312,7 @@ namespace SAHL.Accounting
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (cmbCustomer.SelectedIndex == -1)
+            if (!(cmbCustomer.SelectedItem is CustomerItem selectedCustomer))
             {
                 MessageBox.Show("الرجاء اختيار الحساب", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -245,41 +330,26 @@ namespace SAHL.Accounting
                 return;
             }
 
-            int customerID = -1;
-            try
-            {
-                dynamic item = cmbCustomer.SelectedItem;
-                customerID = item.Value;
-            }
-            catch
-            {
-                MessageBox.Show("خطأ في تحديد الزبون", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
+            int customerID = selectedCustomer.ID;
             decimal amount = numAmount.Value;
             string currency = cmbCurrency.Text;
             int? entryNumber = numEntryNumber.Value > 0 ? (int?)numEntryNumber.Value : null;
             bool isDebit = rbDebit.Checked;
 
-            // حساب المدين والدائن والتغير في الرصيد الجديد
             decimal newDebit = isDebit ? amount : 0;
             decimal newCredit = isDebit ? 0 : amount;
             decimal newBalanceChange = isDebit ? amount : -amount;
 
-            // 2. معالجة الحفظ حسب الوضع (إضافة جديد أو تعديل)
             if (_Mode == enMode.AddNew)
             {
                 _Ledger = new clsCustomerLedger();
             }
-            else // Mode == Update
+            else
             {
-                // إلغاء أثر القيد القديم قبل تطبيق التعديل الجديد
                 decimal oldBalanceChange = (_Ledger.Debit > 0) ? _Ledger.Debit : -_Ledger.Credit;
                 clsCustomers.UpdateBalance(_Ledger.CustomerID, -oldBalanceChange, _Ledger.Currency);
             }
 
-            // 3. تعبئة بيانات القيد
             _Ledger.CustomerID = customerID;
             _Ledger.TranDate = dtpDate.Value;
             _Ledger.EntryNumber = entryNumber;
@@ -289,17 +359,14 @@ namespace SAHL.Accounting
             _Ledger.SourceType = "Journal";
             _Ledger.Currency = currency;
 
-            // 4. تنفيذ الحفظ وتحديث الرصيد
             if (_Ledger.Save())
             {
-                // تطبيق التغير الجديد على رصيد الزبون
                 clsCustomers.UpdateBalance(customerID, newBalanceChange, currency);
 
                 MessageBox.Show("تم حفظ القيد بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 if (_Mode == enMode.AddNew)
                 {
-                    // إعادة ضبط الشاشة لإضافة قيد جديد
                     numAmount.Value = 0;
                     txtNotes.Clear();
                     numEntryNumber.Value = clsCustomerLedger.GetNextEntryNumber();
@@ -309,7 +376,6 @@ namespace SAHL.Accounting
                     this.Close();
                 }
 
-                // تحديث الرصيد الظاهر في الشاشة فوراً
                 _UpdateBalance(sender, e);
             }
             else

@@ -133,6 +133,10 @@ namespace Business_Logic_Layer
 
             return clsCustomerLedgerData.GetTotalJournalCreditByCustomerID(customerID);
         }
+        public static decimal GetCustomerBalanceByCustomerID(int customerID)
+        {
+            return clsCustomerLedgerData.GetCustomerBalanceByCustomerID(customerID);
+        }
     }
 }
 

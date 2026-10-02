@@ -169,9 +169,7 @@
     <Compile Include="Accounting\Customers\frmAddUpdateCustomer.Designer.cs">
       <DependentUpon>frmAddUpdateCustomer.cs</DependentUpon>
     </Compile>
-    <Compile Include="Accounting\frmJournalEntry.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="Accounting\frmJournalEntry.cs" />
     <Compile Include="Accounting\frmJournalEntry.Designer.cs">
       <DependentUpon>frmJournalEntry.cs</DependentUpon>
     </Compile>

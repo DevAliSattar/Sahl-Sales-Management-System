@@ -82,7 +82,6 @@ D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Manageme
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountDetails.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountingMainMenu.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Customers.frmAddUpdateCustomer.resources
-D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmJournalEntry.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Customers.frmManageCustomers.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Invoices.frmAddUpdateInvoice.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Invoices.frmManageInvoices.resources
@@ -105,3 +104,4 @@ D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Manageme
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.pdb
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.Customers.frmUnpaidItemsDetails.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmThursdayAccounts.resources
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.CustomerItem.resources
