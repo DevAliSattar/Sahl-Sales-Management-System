@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSearchEditProduct));
             this.ctrlProductsInfoWithFilter1 = new SAHL.Products.ctrlProductsInfoWithFilter();
             this.btnEdit = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
@@ -73,6 +74,7 @@
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnEdit);
             this.Controls.Add(this.ctrlProductsInfoWithFilter1);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmSearchEditProduct";
             this.Text = "frmSearchEditProduct";
             this.ResumeLayout(false);

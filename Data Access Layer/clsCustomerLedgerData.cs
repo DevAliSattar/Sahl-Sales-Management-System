@@ -547,5 +547,46 @@ WHERE i.CustomerID = @CustomerID
 
             return balance;
         }
+        public static DataTable GetAccountsSummary()
+        {
+            DataTable dt = new DataTable();
+
+            string query = @"
+                SELECT 
+                    c.CustomerID,
+                    c.FullName AS [اسم الزبون],
+                    cl.Currency AS [العملة],
+                    ISNULL(SUM(cl.Debit), 0) AS [إجمالي المبيعات],
+                    ISNULL(SUM(cl.Credit), 0) AS [إجمالي المسدد],
+                    ISNULL(SUM(cl.Debit - cl.Credit), 0) AS [إجمالي المتبقي]
+                FROM Customers c
+                INNER JOIN CustomerLedger cl ON c.CustomerID = cl.CustomerID
+                GROUP BY 
+                    c.CustomerID,
+                    c.FullName,
+                    cl.Currency
+                ORDER BY 
+                    c.FullName, cl.Currency;";
+
+            try
+            {
+                using (SqlConnection con = new SqlConnection(clsDataAccessSetting.Connection))
+                {
+                    using (SqlCommand cmd = new SqlCommand(query, con))
+                    {
+                        using (SqlDataAdapter da = new SqlDataAdapter(cmd))
+                        {
+                            da.Fill(dt);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("خطأ في الاتصال بقاعدة البيانات: " + ex.Message);
+            }
+
+            return dt;
+        }
     }
 }

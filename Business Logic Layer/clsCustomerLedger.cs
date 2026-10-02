@@ -137,6 +137,10 @@ namespace Business_Logic_Layer
         {
             return clsCustomerLedgerData.GetCustomerBalanceByCustomerID(customerID);
         }
+        public static DataTable GetAccountsSummary()
+        {
+            return clsCustomerLedgerData.GetAccountsSummary();
+        }
     }
 }
 

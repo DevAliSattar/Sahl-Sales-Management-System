@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmShowProductDetails));
             this.btnClose = new System.Windows.Forms.Button();
             this.ctrlProductsInfo1 = new SAHL.Products.ctrlProductsInfo();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -38,7 +39,7 @@
             // btnClose
             // 
             this.btnClose.BackColor = System.Drawing.Color.RoyalBlue;
-            this.btnClose.Font = new System.Drawing.Font("Janna LT", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.btnClose.Location = new System.Drawing.Point(494, 577);
             this.btnClose.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -68,11 +69,11 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Janna LT", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ButtonFace;
             this.label1.Location = new System.Drawing.Point(423, 16);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(414, 118);
+            this.label1.Size = new System.Drawing.Size(326, 73);
             this.label1.TabIndex = 0;
             this.label1.Text = "تفاصيل المادة";
             // 
@@ -84,6 +85,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.ctrlProductsInfo1);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmShowProductDetails";
             this.Text = "frmShowProductDetails";
             this.panel1.ResumeLayout(false);

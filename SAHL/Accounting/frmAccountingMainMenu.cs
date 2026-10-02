@@ -55,5 +55,10 @@ namespace SAHL.Accounting
             this.Close();
         }
 
+        private void button2_Click(object sender, EventArgs e)
+        {
+            frmAccountsSummary frm = new frmAccountsSummary();
+            frm.ShowDialog();
+        }
     }
 }
