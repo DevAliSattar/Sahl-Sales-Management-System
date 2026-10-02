@@ -485,5 +485,41 @@ ORDER BY i.InvoiceDate DESC;";
 
             return dt;
         }
+
+        public static decimal GetTotalJournalCreditByCustomerID(int customerID)
+        {
+            decimal totalCredit = 0;
+
+            string query = @"SELECT ISNULL(SUM(Credit), 0) 
+                            FROM CustomerLedger 
+                            WHERE CustomerID = @CustomerID 
+                              AND SourceType = 'Journal'";
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
+            {
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@CustomerID", customerID);
+
+                    try
+                    {
+                        connection.Open();
+                        object result = command.ExecuteScalar();
+
+                        if (result != null && decimal.TryParse(result.ToString(), out decimal value))
+                        {
+                            totalCredit = value;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // يمكنك تسجيل الخطأ هنا حسب نظام Logging المتبع لديك
+                        totalCredit = 0;
+                    }
+                }
+            }
+
+            return totalCredit;
+        }
     }
 }

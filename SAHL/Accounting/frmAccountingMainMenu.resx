@@ -120,18 +120,17 @@
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="button2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAItSURBVGhD7ZnfShtBGMUXW6WKXvgM9qq3uZHslL0VJ3q3
-        r1Kqgv+gj6FPU+kL9EoFUXBj6H2hUNjOjEeYLEfNfJv9Wsr+4AcxOzlzvk02CTHr6el5nfvRYGU8MqfV
-        yFxXNv/tbteziohAfZQt4KYevnxlzTdWbhYRE3An4Ex9CFfitFkqRcQE/N/qQ/iXTbNUiogJPN2nOkTq
-        a74pYgLx/WpDxJtKREygecydnPPOh2humipiAux450OwTVNETIAd93Y6BNswRcQE2PEnOxuCbZYiYgLs
-        eGwnQ7CNUkRMgB1vOvch2CYp1mX5BlHZ2JpfbE3Tub7Fsg1SnGwNNxDlPhTzL+pDsPAUXZFDRP0dWKkk
-        rfk52f44RJw+tFSqboixzY8nO5vv42tCBVpIUdSQw0I1RQ05LFRT1JDDQjVFDTksVFPUkMNCp7T53vfy
-        wxKWz4x/zIM1+zQzEsvlsNDYSVmsYmkyP3aHaywzFkvlsNBYfxalz4D7lD5gmbFYLoeFaooacliopqgh
-        h4VqihpyWKimqCGHhU5pzae6KN5i+bPgoj2kGS+Ih8thobH+t1MsfZVba9ZZxkvioXJY6LT551neRuvB
-        YPGffAa6FjXksFBNUUMOC9UUNeSwUE1RQ07V8uf1Nvq9UUOOe+do9Q+ONlaj/BI15Ljv+ycsXMO5/KZ0
-        V24uuzNxwTboVJt/vSmKd6jRjschzFFlzVWX14TPDnu4Mz+38j09/zVZ9ge7Rdmo0sbASwAAAABJRU5E
-        rkJggg==
+        iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        EQAACxEBf2RfkQAAAi1JREFUaEPtmd9KG0EYxRdbpYpe+Az2qre5keyUvRUnerevUqqC/6CPoU9T6Qv0
+        SgVRcGPofaFQ2M6MR5gsR818m/1ayv7gBzE7OXO+TTYJMevp6Xmd+9FgZTwyp9XIXFc2/+1u17OKiEB9
+        lC3gph6+fGXNN1ZuFhETcCfgTH0IV+K0WSpFxAT83+pD+JdNs1SKiAk83ac6ROprviliAvH9akPEm0pE
+        TKB5zJ2c886HaG6aKmIC7HjnQ7BNU0RMgB33djoE2zBFxATY8Sc7G4JtliJiAux4bCdDsI1SREyAHW86
+        9yHYJinWZfkGUdnYml9sTdO5vsWyDVKcbA03EOU+FPMv6kOw8BRdkUNE/R1YqSSt+TnZ/jhEnD60VKpu
+        iLHNjyc7m+/ja0IFWkhR1JDDQjVFDTksVFPUkMNCNUUNOSxUU9SQw0KntPne9/LDEpbPjH/MgzX7NDMS
+        y+Ww0NhJWaxiaTI/dodrLDMWS+Ww0Fh/FqXPgPuUPmCZsVguh4VqihpyWKimqCGHhWqKGnJYqKaoIYeF
+        TmnNp7oo3mL5s+CiPaQZL4iHy2Ghsf63Uyx9lVtr1lnGS+KhcljotPnnWd5G68Fg8Z98BroWNeSwUE1R
+        Qw4L1RQ15LBQTVFDTtXy5/U2+r1RQ45752j1D442VqP8EjXkuO/7Jyxcw7n8pnRXbi67M3HBNuhUm3+9
+        KYp3qNGOxyHMUWXNVZfXhM8Oe7gzP7fyPT3/NVn2B7tF2ajSxsBLAAAAAElFTkSuQmCC
 </value>
   </data>
 </root>

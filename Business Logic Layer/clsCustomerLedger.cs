@@ -128,6 +128,11 @@ namespace Business_Logic_Layer
         {
             return clsCustomerLedgerData.GetUnpaidItemsByCustomerID(customerID);
         }
+        public static decimal GetTotalJournalCreditByCustomerID(int customerID)
+        {
+
+            return clsCustomerLedgerData.GetTotalJournalCreditByCustomerID(customerID);
+        }
     }
 }
 

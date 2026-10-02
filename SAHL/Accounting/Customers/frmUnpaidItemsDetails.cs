@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Drawing.Printing;
+using System.Linq;
 using System.Windows.Forms;
 using Business_Logic_Layer;
 
@@ -36,8 +37,72 @@ namespace SAHL.Accounting.Customers
         {
             try
             {
+                // 1. جلب كافة مواد الفواتير الآجلة للزبون
                 DataTable dtItems = clsCustomerLedger.GetUnpaidItemsByCustomerID(_customerID);
-                dgvUnpaidItems.DataSource = dtItems;
+
+                if (dtItems == null || dtItems.Rows.Count == 0)
+                {
+                    dgvUnpaidItems.DataSource = null;
+                    CalculateTotals();
+                    return;
+                }
+
+                // 2. جلب إجمالي سندات المقبوضات/القبض (Credit) المسجلة للزبون في الـ Ledger
+                decimal journalPayments = clsCustomerLedger.GetTotalJournalCreditByCustomerID(_customerID);
+
+                // 3. بناء هيكل DataTable جديد لتخزين المواد المتبقية فقط بعد معالجة الـ FIFO
+                DataTable dtProcessed = dtItems.Clone();
+
+                // التأكد من وجود أعمدة الحسابات للتحكم بالقيم
+                string colInvoiceID = dtItems.Columns.Contains("رقم الفاتورة") ? "رقم الفاتورة" : "InvoiceID";
+                string colTotalAmount = dtItems.Columns.Contains("اجمالي الفاتورة") ? "اجمالي الفاتورة" : (dtItems.Columns.Contains("إجمالي الفاتورة") ? "إجمالي الفاتورة" : "TotalAmount");
+                string colPaidAmount = dtItems.Columns.Contains("المسدد") ? "المسدد" : "PaidAmount";
+                string colRemainingAmount = dtItems.Columns.Contains("المتبقي") ? "المتبقي" : "RemainingAmount";
+
+                // تجميع الفواتير بـ ID الخاص بها مع الحفاظ على الترتيب من الأقدم للأحدث
+                var invoiceGroups = dtItems.AsEnumerable()
+                                           .GroupBy(r => Convert.ToInt32(r[colInvoiceID]))
+                                           .OrderBy(g => g.Key);
+
+                decimal availablePayments = journalPayments;
+
+                foreach (var group in invoiceGroups)
+                {
+                    var firstRow = group.First();
+                    decimal invoiceTotal = Convert.ToDecimal(firstRow[colTotalAmount]);
+                    decimal directPaid = Convert.ToDecimal(firstRow[colPaidAmount]);
+
+                    // إجمالي المسدد المباشر سابقاً بالفاتورة + ما يسدده سند القيد الحالي
+                    decimal totalPaidForThisInvoice = directPaid + availablePayments;
+
+                    if (totalPaidForThisInvoice >= invoiceTotal)
+                    {
+                        // الفاتورة تسددت بالكامل -> خصم قيمتها المتبقية من المقبوضات وتخطي إضافتها للجدول
+                        decimal remainingInvoiceCost = invoiceTotal - directPaid;
+                        availablePayments -= remainingInvoiceCost;
+                        continue;
+                    }
+
+                    // الفاتورة غير مسددة بالكامل (متبقي منها جزء)
+                    decimal invoiceRemaining = invoiceTotal - totalPaidForThisInvoice;
+
+                    // إضافة مواد هذه الفاتورة إلى الجدول المعروض مع تحديث قيم المسدد والمتبقي
+                    foreach (DataRow row in group)
+                    {
+                        DataRow newRow = dtProcessed.NewRow();
+                        newRow.ItemArray = row.ItemArray.Clone() as object[];
+
+                        newRow[colPaidAmount] = totalPaidForThisInvoice;
+                        newRow[colRemainingAmount] = invoiceRemaining;
+
+                        dtProcessed.Rows.Add(newRow);
+                    }
+
+                    // استهلاك كافة المقبوضات المتاحة
+                    availablePayments = 0;
+                }
+
+                dgvUnpaidItems.DataSource = dtProcessed;
 
                 FormatDataGridViewColumns();
                 CalculateTotals();
@@ -54,7 +119,6 @@ namespace SAHL.Accounting.Customers
             dgvUnpaidItems.RightToLeft = RightToLeft.Yes;
             dgvUnpaidItems.Font = new Font("Segoe UI", 12F, FontStyle.Regular);
 
-            // 1. تكبير وتبريز خط عمود "اسم المادة"
             if (dgvUnpaidItems.Columns.Contains("اسم المادة"))
             {
                 dgvUnpaidItems.Columns["اسم المادة"].DefaultCellStyle.Font = new Font("Segoe UI", 12F);
@@ -62,22 +126,19 @@ namespace SAHL.Accounting.Customers
                 dgvUnpaidItems.Columns["اسم المادة"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             }
 
-            // 2. ضبط وتنسيق عمود "السعر"
             if (dgvUnpaidItems.Columns.Contains("السعر"))
             {
                 dgvUnpaidItems.Columns["السعر"].DefaultCellStyle.Format = "N2";
                 dgvUnpaidItems.Columns["السعر"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
 
-            // 3. ضبط وتنسيق عمود "المجموع"
             if (dgvUnpaidItems.Columns.Contains("المجموع"))
             {
                 dgvUnpaidItems.Columns["المجموع"].DefaultCellStyle.Format = "N2";
                 dgvUnpaidItems.Columns["المجموع"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             }
 
-            // 4. ضبط باقي الأعمدة الرقمية
-            foreach (string colName in new[] { "الكمية", "رقم الفاتورة", "اجمالي الفاتورة", "المسدد", "المتبقي" })
+            foreach (string colName in new[] { "الكمية", "رقم الفاتورة", "اجمالي الفاتورة", "إجمالي الفاتورة", "المسدد", "المتبقي" })
             {
                 if (dgvUnpaidItems.Columns.Contains(colName))
                 {
@@ -89,7 +150,6 @@ namespace SAHL.Accounting.Customers
                 }
             }
 
-            // 5. تحسين شكل وتنسيق رؤوس الأعمدة (Header)
             dgvUnpaidItems.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             dgvUnpaidItems.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dgvUnpaidItems.EnableHeadersVisualStyles = false;
@@ -163,34 +223,31 @@ namespace SAHL.Accounting.Customers
             float pageWidth = e.PageBounds.Width;
             float y = marginY;
 
-            // --- تعديل تنسيقات النصوص لدعم العربية بشكل صحيح ---
             StringFormat centerFormat = new StringFormat
             {
                 Alignment = StringAlignment.Center,
                 LineAlignment = StringAlignment.Center,
-                FormatFlags = StringFormatFlags.DirectionRightToLeft // ضبط الاتجاه للغة العربية
+                FormatFlags = StringFormatFlags.DirectionRightToLeft
             };
 
             StringFormat rightFormat = new StringFormat
             {
-                Alignment = StringAlignment.Near, // مع DirectionRightToLeft يصبح Near هو جهة اليمين
+                Alignment = StringAlignment.Near,
                 LineAlignment = StringAlignment.Center,
                 FormatFlags = StringFormatFlags.DirectionRightToLeft
             };
 
-            // توسيع عرض عمود "اسم المادة" قليلاً وتعديل باقي الأحجام لمنع الاقتطاع
-            float colWidth1 = 60;  // رقم المادة
-            float colWidth2 = 200; // اسم المادة (تم زيادة المساحة)
-            float colWidth3 = 50;  // الكمية
-            float colWidth4 = 75;  // السعر
-            float colWidth5 = 85;  // المجموع
-            float colWidth6 = 75;  // رقم الفاتورة
-            float colWidth7 = 150; // تاريخ الفاتورة
+            float colWidth1 = 60;
+            float colWidth2 = 200;
+            float colWidth3 = 50;
+            float colWidth4 = 75;
+            float colWidth5 = 85;
+            float colWidth6 = 75;
+            float colWidth7 = 150;
 
             float totalTableWidth = colWidth1 + colWidth2 + colWidth3 + colWidth4 + colWidth5 + colWidth6 + colWidth7;
             float startX = (pageWidth - totalTableWidth) / 2;
 
-            // رسم الهيدر العلوي
             RectangleF headerRect = new RectangleF(startX, y, totalTableWidth, 60);
             g.FillRectangle(brushRed, headerRect);
 
@@ -199,7 +256,6 @@ namespace SAHL.Accounting.Customers
 
             y += 70;
 
-            // حساب إحداثيات بداية كل عمود من اليمين إلى اليسار
             float x1 = startX + totalTableWidth - colWidth1;
             float x2 = x1 - colWidth2;
             float x3 = x2 - colWidth3;
@@ -212,10 +268,7 @@ namespace SAHL.Accounting.Customers
 
             float headerHeight = 28;
             g.DrawString("رقم المادة", fontHeader, brushBlack, new RectangleF(x1, y, colWidth1, headerHeight), centerFormat);
-
-            // استخدام rightFormat مع هامش بسيط لاسم المادة لطباعة الاسم كاملاً وواضحاً
             g.DrawString("اسم المادة", fontHeader, brushBlack, new RectangleF(x2, y, colWidth2, headerHeight), centerFormat);
-
             g.DrawString("الكمية", fontHeader, brushBlack, new RectangleF(x3, y, colWidth3, headerHeight), centerFormat);
             g.DrawString("السعر", fontHeader, brushBlack, new RectangleF(x4, y, colWidth4, headerHeight), centerFormat);
             g.DrawString("المجموع", fontHeader, brushBlack, new RectangleF(x5, y, colWidth5, headerHeight), centerFormat);
@@ -273,12 +326,8 @@ namespace SAHL.Accounting.Customers
                         processedInvoices.Add(invoiceID);
                     }
 
-                    // طباعة بيانات الصف
                     g.DrawString(productID, fontRows, brushBlack, new RectangleF(x1, y, colWidth1, rowHeight), centerFormat);
-
-                    // استخدام rightFormat لاسم المادة لطباعته جهة اليمين داخل خليته بشكل صحيح ومقروء
                     g.DrawString(productName, fontRows, brushBlack, new RectangleF(x2, y, colWidth2 - 5, rowHeight), rightFormat);
-
                     g.DrawString(quantity.ToString("N0"), fontRows, brushBlack, new RectangleF(x3, y, colWidth3, rowHeight), centerFormat);
                     g.DrawString(price.ToString("N2"), fontRows, brushBlack, new RectangleF(x4, y, colWidth4, rowHeight), centerFormat);
                     g.DrawString(rowSubTotal.ToString("N2"), fontRows, brushBlack, new RectangleF(x5, y, colWidth5, rowHeight), centerFormat);
@@ -308,7 +357,6 @@ namespace SAHL.Accounting.Customers
             string strRemaining = $"المتبقي: {remainingSum:N2}";
             g.DrawString(strRemaining, fontFooter, brushRed, new RectangleF(startX, y, footerColWidth, 25), rightFormat);
         }
-
 
         private void BtnPrint_Click(object sender, EventArgs e)
         {
