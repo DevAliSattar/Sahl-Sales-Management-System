@@ -76,6 +76,7 @@
             this.dgvProducts.Location = new System.Drawing.Point(0, 120);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.dgvProducts.RowHeadersVisible = false;
             this.dgvProducts.Size = new System.Drawing.Size(777, 440);
             this.dgvProducts.TabIndex = 1;
             // 

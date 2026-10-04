@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -34,9 +34,17 @@ namespace SAHL.Products
 
         private void InitializeCustomListBox()
         {
-            // إنشاء ListBox ديناميكي للمقترحات لدعم Contains
-            _lstSuggestions = new ListBox();
-            _lstSuggestions.Visible = false;
+            _lstSuggestions = new ListBox
+            {
+                Visible = false,
+                Font = new Font("Segoe UI", 11F, FontStyle.Regular),
+                RightToLeft = RightToLeft.Yes,
+                BorderStyle = BorderStyle.FixedSingle,
+                BackColor = Color.White,
+                ForeColor = Color.FromArgb(30, 30, 30),
+                ItemHeight = 25
+            };
+
             _lstSuggestions.Click += LstSuggestions_Click;
             _lstSuggestions.KeyDown += LstSuggestions_KeyDown;
             this.Controls.Add(_lstSuggestions);
@@ -53,17 +61,14 @@ namespace SAHL.Products
             base.OnLoad(e);
             if (!this.DesignMode)
             {
-                // إلغاء الـ AutoComplete المباشر الخاص بالتكست بوكس لأنه يدعم StartsWith فقط
                 txtFilter.AutoCompleteMode = AutoCompleteMode.None;
-
-                // جلب بيانات المنتجات
                 _dtProducts = clsProducts.GetAllProduct();
 
-                // ضبط موقع قائمة المقترحات أسفل التكست بوكس تماماً
-                _lstSuggestions.Left = txtFilter.Left;
-                _lstSuggestions.Top = txtFilter.Bottom + 2;
+                Point txtLocation = this.PointToClient(txtFilter.Parent.PointToScreen(txtFilter.Location));
+                _lstSuggestions.Left = txtLocation.X;
+                _lstSuggestions.Top = txtLocation.Y + txtFilter.Height + 2;
                 _lstSuggestions.Width = txtFilter.Width;
-                _lstSuggestions.Height = 120;
+                _lstSuggestions.Height = 150;
             }
         }
 
@@ -119,7 +124,6 @@ namespace SAHL.Products
             }
         }
 
-        // --- حدث تغير النص للبحث بأسلوب Contains ---
         private void txtFilter_TextChanged(object sender, EventArgs e)
         {
             string filterText = txtFilter.Text.Trim();
@@ -131,8 +135,6 @@ namespace SAHL.Products
             }
 
             string safeFilter = filterText.Replace("'", "''");
-
-            // البحث بـ Contains في أي مكان داخل اسم المادة
             DataRow[] foundRows = _dtProducts.Select($"ProductName LIKE '%{safeFilter}%'");
 
             if (foundRows.Length > 0)
@@ -152,7 +154,6 @@ namespace SAHL.Products
             }
         }
 
-        // عند اختيار مادة بالماوس من قائمة المقترحات
         private void LstSuggestions_Click(object sender, EventArgs e)
         {
             if (_lstSuggestions.SelectedItem != null)
@@ -163,7 +164,6 @@ namespace SAHL.Products
             }
         }
 
-        // عند التنقل بالأسهم واختيار بالـ Enter من قائمة المقترحات
         private void LstSuggestions_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter && _lstSuggestions.SelectedItem != null)

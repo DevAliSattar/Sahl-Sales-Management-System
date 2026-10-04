@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,8 +24,8 @@ namespace SAHL.Products
         }
 
         public int ProductID
-        { 
-        get { return _ProductsID; }
+        {
+            get { return _ProductsID; }
         }
         public ctrlProductsInfo()
         {
@@ -58,12 +58,12 @@ namespace SAHL.Products
         public void ResetPersonInfo()
         {
             _ProductsID = -1;
-            lblName.Text = "[????]";
-            lblProductDescription.Text = "[????]";
-            lblProductQuantity.Text = "[????]";
-            lblPurchasePrice.Text = "[????]";
-            lblSalePrice.Text = "[????]";
-            lblProductCategory.Text = "[????]";
+            lblName.Text = "";
+            lblProductDescription.Text = "";
+            lblProductQuantity.Text = "";
+            lblPurchasePrice.Text = "";
+            lblSalePrice.Text = "";
+            lblProductCategory.Text = "";
         }
         public void _FillPersonInfo()
         {
