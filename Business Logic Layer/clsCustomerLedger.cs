@@ -145,6 +145,11 @@ namespace Business_Logic_Layer
         {
             return clsCustomerLedgerData.GetLedgerByInvoiceID(invoiceID);
         }
+        public static bool DeleteCustomerLedger(int ledgerID)
+        {
+             return clsCustomerLedgerData.DeleteCustomerLedger(ledgerID);
+        }
+
     }
 }
 

@@ -342,20 +342,28 @@ namespace Data_Access_Layer
         }
 
 
-        public static decimal GetNetProfitAmount(DateTime FromDate, DateTime ToDate, string CategoryName = null, string Currency = "IQD")
+        public static decimal GetNetProfitAmount(DateTime FromDate, DateTime ToDate, string CategoryName = null, string Currency = "IQD", decimal exchangeRate = 1550m)
         {
             decimal profit = 0;
 
-            // استخدام PurchasePrice بدلاً من CostPrice
-            string query = @"SELECT ISNULL(SUM((ISNULL(D.UnitPrice, 0) - ISNULL(P.PurchasePrice, 0)) * ISNULL(D.Quantity, 0)), 0)
-                    FROM Invoices I
-                    INNER JOIN InvoiceDetails D ON I.InvoiceID = D.InvoiceID
-                    INNER JOIN Products P ON D.ProductID = P.ProductID
-                    WHERE I.InvoiceDate >= @FromDate AND I.InvoiceDate <= @ToDate
-                      AND I.Currency = @Currency
-                      AND I.InvoiceType = 1"; // 1 = Sales
+            // استعلام توحيد العملات وحساب الأرباح بناءً على العملة المطلوبة في التقرير
+            string query = @"
+        SELECT ISNULL(SUM(
+            CASE 
+                WHEN @ReportCurrency = 'IQD' THEN
+                    -- تقرير بالدينار: نحول البيع إلى دينار ونطرح التكلفة بالدينار
+                    ((CASE WHEN I.Currency = 'IQD' THEN D.UnitPrice ELSE D.UnitPrice * @ExchangeRate END) - (P.PurchasePrice * @ExchangeRate)) * D.Quantity
+                ELSE
+                    -- تقرير بالدولار: نحول البيع إلى دولار ونطرح التكلفة بالدولار
+                    ((CASE WHEN I.Currency = 'USD' THEN D.UnitPrice ELSE D.UnitPrice / @ExchangeRate END) - P.PurchasePrice) * D.Quantity
+            END
+        ), 0)
+        FROM Invoices I
+        INNER JOIN InvoiceDetails D ON I.InvoiceID = D.InvoiceID
+        INNER JOIN Products P ON D.ProductID = P.ProductID
+        WHERE I.InvoiceDate >= @FromDate AND I.InvoiceDate <= @ToDate
+          AND I.InvoiceType = 1"; // 1 = Sales
 
-            // في حال تفعيل تصفية الأصناف مستقبلاً عبر جدول Categories المربوط بالمنتجات
             if (!string.IsNullOrEmpty(CategoryName) && CategoryName != "All")
             {
                 query += @" AND P.ProductID IN (
@@ -370,7 +378,8 @@ namespace Data_Access_Layer
             {
                 command.Parameters.AddWithValue("@FromDate", FromDate);
                 command.Parameters.AddWithValue("@ToDate", ToDate);
-                command.Parameters.AddWithValue("@Currency", Currency);
+                command.Parameters.AddWithValue("@ReportCurrency", Currency);
+                command.Parameters.AddWithValue("@ExchangeRate", exchangeRate);
 
                 if (!string.IsNullOrEmpty(CategoryName) && CategoryName != "All")
                 {

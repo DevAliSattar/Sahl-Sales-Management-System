@@ -621,6 +621,36 @@ WHERE i.CustomerID = @CustomerID
             }
 
             return dt;
+     
+        }
+
+        public static bool DeleteCustomerLedger(int ledgerID)
+        {
+            int rowsAffected = 0;
+
+            using (SqlConnection connection = new SqlConnection(clsDataAccessSetting.Connection))
+            {
+                string query = @"DELETE FROM CustomerLedger WHERE LedgerID = @LedgerID";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@LedgerID", ledgerID);
+
+                    try
+                    {
+                        connection.Open();
+                        rowsAffected = command.ExecuteNonQuery();
+                    }
+                    catch (Exception ex)
+                    {
+                        // يمكن تسجيل الخطأ هنا في حال حدوث استثناء
+                        return false;
+                    }
+                }
+            }
+
+            // إرجاع true إذا تم حذف السطر، و false إذا لم يتم العثور على القيد أو حدث خطأ
+            return (rowsAffected > 0);
         }
     }
 }

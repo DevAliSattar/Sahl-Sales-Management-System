@@ -8,12 +8,7 @@ using System.Drawing.Printing;
 namespace SAHL.Accounting
 {
     // 1. تعريف الكلاس المساعد لربط الاسم بالـ ID
-    public class CustomerItem
-    {
-        public string Name { get; set; }
-        public int ID { get; set; }
-        public override string ToString() { return Name; }
-    }
+
 
     public partial class frmJournalEntry : Form
     {
@@ -381,6 +376,44 @@ namespace SAHL.Accounting
             else
             {
                 MessageBox.Show("فشل حفظ القيد في قاعدة البيانات", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        public class CustomerItem
+        {
+            public string Name { get; set; }
+            public int ID { get; set; }
+            public override string ToString() { return Name; }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (_Mode == enMode.AddNew || _LedgerID <= 0)
+            {
+                MessageBox.Show("لا يمكن حذف قيد جديد لم يتم حفظه بعد.", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // 2. إظهار رسالة تأكيد للمستخدم قبل الحذف
+            DialogResult result = MessageBox.Show(
+                "هل أنت متأكد من رغبتك في حذف هذا القيد؟ سيتم إلغاء تأثيره المالي وتعديل رصيد العميل تلقائياً.",
+                "تأكيد الحذف",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                // 3. استدعاء دالة الحذف من كلاس Business Layer
+                if (clsCustomerLedger.DeleteCustomerLedger(_LedgerID))
+                {
+                    MessageBox.Show("تم حذف القيد وتعديل الرصيد بنجاح.", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    // أغلق الفرم بعد الحذف للرجوع للشاشة السابقة
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("حدث خطأ أثناء محاولة حذف القيد من قاعدة البيانات.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }
