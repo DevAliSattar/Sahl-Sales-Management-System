@@ -32,6 +32,18 @@ namespace SAHL.Accounting
         }
         private void _StyleDataGridView()
         {
+            dgvSummary.RowsDefaultCellStyle.BackColor = Color.White;
+            dgvSummary.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240); // لون الرمادي الفاتح للأسطر الزوجية
+
+            // تحسين مظهر التحديد (Color Selection)
+            dgvSummary.DefaultCellStyle.SelectionBackColor = Color.SteelBlue;
+            dgvSummary.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // تحسين شكل الخطوط والأعمدة (اختياري)
+            dgvSummary.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvSummary.GridColor = Color.Gainsboro;
+            dgvSummary.EnableHeadersVisualStyles = false;
+
             // اتجاه الجدول من اليمين لليار
             dgvSummary.RightToLeft = RightToLeft.Yes;
             dgvSummary.AllowUserToAddRows = false;

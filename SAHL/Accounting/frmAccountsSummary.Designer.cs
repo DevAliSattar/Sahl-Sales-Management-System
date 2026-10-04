@@ -109,6 +109,7 @@
             // 
             this.lblTotalRemainingIQD.AutoSize = true;
             this.lblTotalRemainingIQD.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalRemainingIQD.ForeColor = System.Drawing.Color.Green;
             this.lblTotalRemainingIQD.Location = new System.Drawing.Point(651, 518);
             this.lblTotalRemainingIQD.Name = "lblTotalRemainingIQD";
             this.lblTotalRemainingIQD.Size = new System.Drawing.Size(66, 31);
@@ -119,6 +120,7 @@
             // 
             this.lblTotalRemainingUSD.AutoSize = true;
             this.lblTotalRemainingUSD.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalRemainingUSD.ForeColor = System.Drawing.Color.Green;
             this.lblTotalRemainingUSD.Location = new System.Drawing.Point(283, 518);
             this.lblTotalRemainingUSD.Name = "lblTotalRemainingUSD";
             this.lblTotalRemainingUSD.Size = new System.Drawing.Size(75, 31);

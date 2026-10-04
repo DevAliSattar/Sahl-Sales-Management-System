@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 using Business_Logic_Layer;
 
@@ -16,7 +17,8 @@ namespace SAHL.Accounting
             this.button1.Click += Button1_Click;
             this.عرضالفاتورةToolStripMenuItem.Click += ShowInvoice_Click;
             this.dgvInvoices.CellDoubleClick += dgvInvoices_CellDoubleClick;
-
+            dgvInvoices.CellFormatting -= dgvInvoices_CellFormatting; // إلغاء الاشتراك لتجنب التكرار
+            dgvInvoices.CellFormatting += dgvInvoices_CellFormatting;
             // Attach Context Menu to Grid
             dgvInvoices.ContextMenuStrip = contextMenuStrip1;
         }
@@ -180,6 +182,20 @@ namespace SAHL.Accounting
             dtResult.DefaultView.Sort = "التاريخ DESC";
             dgvInvoices.DataSource = dtResult.DefaultView;
             dgvInvoices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            // تفعيل الألوان المتناوبة
+            dgvInvoices.RowsDefaultCellStyle.BackColor = Color.White;
+            dgvInvoices.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240); // لون الرمادي الفاتح للأسطر الزوجية
+
+            // تحسين مظهر التحديد (Color Selection)
+            dgvInvoices.DefaultCellStyle.SelectionBackColor = Color.SteelBlue;
+            dgvInvoices.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // تحسين شكل الخطوط والأعمدة (اختياري)
+            dgvInvoices.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvInvoices.GridColor = Color.Gainsboro;
+            dgvInvoices.EnableHeadersVisualStyles = false;
+
+
 
             // Hide IDs
             if (dgvInvoices.Columns.Contains("InvoiceID")) dgvInvoices.Columns["InvoiceID"].Visible = false;
@@ -251,6 +267,37 @@ namespace SAHL.Accounting
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dgvInvoices_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (dgvInvoices.Columns[e.ColumnIndex].Name == "النوع" && e.Value != null)
+            {
+                string typeValue = e.Value.ToString();
+                Color rowColor = Color.White; // اللون الافتراضي
+
+                switch (typeValue)
+                {
+                    case "فاتورة مبيعات":
+                        rowColor = Color.LightGreen; // أخضر
+                        break;
+
+                    case "فاتورة مشتريات":
+                        rowColor = Color.Khaki; // أصفر
+                        break;
+
+                    case "قيد دائن (قبض)":
+                        rowColor = Color.LightSkyBlue; // أزرق فاتح مائل للأخضر/القبض
+                        break;
+
+                    case "قيد مدين (صرف)":
+                        rowColor = Color.Moccasin; // أصفر دافئ/بيج فاتح
+                        break;
+                }
+
+                // تطبيق اللون على الصف كاملاً
+                dgvInvoices.Rows[e.RowIndex].DefaultCellStyle.BackColor = rowColor;
+            }
         }
     }
 }
