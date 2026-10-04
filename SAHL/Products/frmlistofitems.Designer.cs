@@ -34,6 +34,7 @@
             this.dgvProducts = new System.Windows.Forms.DataGridView();
             this.button1 = new System.Windows.Forms.Button();
             this.btnprint = new System.Windows.Forms.Button();
+            this.chkShowPrice = new System.Windows.Forms.CheckBox();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
             this.SuspendLayout();
@@ -44,7 +45,7 @@
             this.panel1.Controls.Add(this.label1);
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(461, 116);
+            this.panel1.Size = new System.Drawing.Size(777, 116);
             this.panel1.TabIndex = 0;
             // 
             // label1
@@ -52,7 +53,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(66, 9);
+            this.label1.Location = new System.Drawing.Point(238, 9);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(278, 73);
             this.label1.TabIndex = 0;
@@ -66,7 +67,7 @@
             this.dgvProducts.Location = new System.Drawing.Point(0, 120);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
-            this.dgvProducts.Size = new System.Drawing.Size(461, 440);
+            this.dgvProducts.Size = new System.Drawing.Size(777, 440);
             this.dgvProducts.TabIndex = 1;
             // 
             // button1
@@ -74,7 +75,7 @@
             this.button1.BackColor = System.Drawing.Color.Red;
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(12, 577);
+            this.button1.Location = new System.Drawing.Point(12, 590);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(141, 41);
             this.button1.TabIndex = 2;
@@ -87,7 +88,7 @@
             this.btnprint.BackColor = System.Drawing.Color.RoyalBlue;
             this.btnprint.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnprint.ForeColor = System.Drawing.Color.White;
-            this.btnprint.Location = new System.Drawing.Point(289, 577);
+            this.btnprint.Location = new System.Drawing.Point(624, 590);
             this.btnprint.Name = "btnprint";
             this.btnprint.Size = new System.Drawing.Size(141, 41);
             this.btnprint.TabIndex = 3;
@@ -95,11 +96,24 @@
             this.btnprint.UseVisualStyleBackColor = false;
             this.btnprint.Click += new System.EventHandler(this.btnprint_Click);
             // 
+            // chkShowPrice
+            // 
+            this.chkShowPrice.AutoSize = true;
+            this.chkShowPrice.Location = new System.Drawing.Point(520, 601);
+            this.chkShowPrice.Name = "chkShowPrice";
+            this.chkShowPrice.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.chkShowPrice.Size = new System.Drawing.Size(74, 17);
+            this.chkShowPrice.TabIndex = 4;
+            this.chkShowPrice.Text = "مع الاسعار";
+            this.chkShowPrice.UseVisualStyleBackColor = true;
+            this.chkShowPrice.CheckedChanged += new System.EventHandler(this.chkShowPrice_CheckedChanged);
+            // 
             // frmlistofitems
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(464, 643);
+            this.ClientSize = new System.Drawing.Size(777, 643);
+            this.Controls.Add(this.chkShowPrice);
             this.Controls.Add(this.btnprint);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.dgvProducts);
@@ -112,6 +126,7 @@
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -122,5 +137,6 @@
         private System.Windows.Forms.DataGridView dgvProducts;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnprint;
+        private System.Windows.Forms.CheckBox chkShowPrice;
     }
 }

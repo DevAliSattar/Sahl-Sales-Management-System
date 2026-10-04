@@ -1,73 +1,3 @@
-D:\Sahl V0.1\SAHL\bin\Debug\Database\Schema.sql
-D:\Sahl V0.1\SAHL\bin\Debug\SAHL.exe.config
-D:\Sahl V0.1\SAHL\bin\Debug\SAHL.exe
-D:\Sahl V0.1\SAHL\bin\Debug\SAHL.pdb
-D:\Sahl V0.1\SAHL\bin\Debug\Business Logic Layer.dll
-D:\Sahl V0.1\SAHL\bin\Debug\Data Access Layer.dll
-D:\Sahl V0.1\SAHL\bin\Debug\Business Logic Layer.pdb
-D:\Sahl V0.1\SAHL\bin\Debug\Data Access Layer.pdb
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.csproj.AssemblyReference.cache
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Accounting.Checking.frmSalesChecking.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Accounting.Checking.frmProfitChecking.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Accounting.frmAccountDetails.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Accounting.frmAccountingMainMenu.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Customers.frmAddUpdateCustomer.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Accounting.frmJournalEntry.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Customers.frmManageCustomers.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Invoices.frmAddUpdateInvoice.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Invoices.frmManageInvoices.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.frmMain.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.frmLogin.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.Categories.frmAddEditCategories.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.Categories.frmShowCategories.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.ctrlProductsInfo.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.ctrlProductsInfoWithFilter.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.frmAddUpdateProducts.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.frmProductsMainMenu.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.frmSearchEditProduct.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.frmShowProductDetails.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Products.frmShowProducts.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.Properties.Resources.resources
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.csproj.GenerateResource.cache
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.csproj.CoreCompileInputs.cache
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.csproj.Up2Date
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.exe
-D:\Sahl V0.1\SAHL\obj\Debug\SAHL.pdb
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\Database\Schema.sql
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\SAHL.exe.config
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\SAHL.exe
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\SAHL.pdb
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\Business Logic Layer.dll
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\Data Access Layer.dll
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\Business Logic Layer.pdb
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\Data Access Layer.pdb
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.csproj.AssemblyReference.cache
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.Checking.frmSalesChecking.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.Checking.frmProfitChecking.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountDetails.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountingMainMenu.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Customers.frmAddUpdateCustomer.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmJournalEntry.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Customers.frmManageCustomers.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Invoices.frmAddUpdateInvoice.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Invoices.frmManageInvoices.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.frmMain.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.frmLogin.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.Categories.frmAddEditCategories.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.Categories.frmShowCategories.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.ctrlProductsInfo.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.ctrlProductsInfoWithFilter.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmAddUpdateProducts.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmProductsMainMenu.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmSearchEditProduct.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmShowProductDetails.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmShowProducts.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Properties.Resources.resources
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.csproj.GenerateResource.cache
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.csproj.CoreCompileInputs.cache
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.csproj.Up2Date
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.exe
-D:\نظام المبيعات سهل المعدل\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.pdb
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\Database\Schema.sql
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\SAHL.exe.config
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\bin\Debug\SAHL.exe
@@ -82,6 +12,8 @@ D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Manageme
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountDetails.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountingMainMenu.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Customers.frmAddUpdateCustomer.resources
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountsSummary.resources
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.CustomerItem.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Customers.frmManageCustomers.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Invoices.frmAddUpdateInvoice.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Invoices.frmManageInvoices.resources
@@ -92,6 +24,7 @@ D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Manageme
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.ctrlProductsInfo.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.ctrlProductsInfoWithFilter.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmAddUpdateProducts.resources
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmlistofitems.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmProductsMainMenu.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmSearchEditProduct.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmShowProductDetails.resources
@@ -102,6 +35,3 @@ D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Manageme
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.csproj.Up2Date
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.exe
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.pdb
-D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.CustomerItem.resources
-D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountsSummary.resources
-D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmlistofitems.resources

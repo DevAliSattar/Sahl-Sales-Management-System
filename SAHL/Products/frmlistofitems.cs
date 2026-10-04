@@ -25,12 +25,13 @@ namespace SAHL.Products
         {
             _dtAllProducts = clsProducts.GetAllProduct();
             dgvProducts.DataSource = _dtAllProducts;
+
+            // تطبيق رؤية الأعمدة والتنسيق بعد جلب البيانات
+            _UpdateColumnsVisibility();
         }
 
-        private void frmlistofitems_Load(object sender, EventArgs e)
+        private void _UpdateColumnsVisibility()
         {
-            _RefreshPeoplList();
-
             if (dgvProducts.Rows.Count > 0 || dgvProducts.Columns.Count > 0)
             {
                 // 1. إخفاء جميع الأعمدة أولاً
@@ -39,18 +40,36 @@ namespace SAHL.Products
                     col.Visible = false;
                 }
 
-                // 2. إظهار وتنسيق العمود الأول (التسلسل)
+                // 2. إظهار العمود الأول (التسلسل)
                 dgvProducts.Columns[0].Visible = true;
                 dgvProducts.Columns[0].HeaderText = "التسلسل";
                 dgvProducts.Columns[0].Width = 115;
 
-                // 3. إظهار وتنسيق العمود الثاني (اسم المادة)
+                // 3. إظهار العمود الثاني (اسم المادة)
                 dgvProducts.Columns[1].Visible = true;
                 dgvProducts.Columns[1].HeaderText = "اسم المادة";
-                dgvProducts.Columns[1].Width = 400;
-              
+
+                // تعديل عرض اسم المادة ديناميكياً ليمكّن الجدول من استغلال المساحة
+                dgvProducts.Columns[1].Width = chkShowPrice.Checked ? 350 : 550;
+
+                // 4. التحكم برؤية عمود "سعر البيع" (العمود الخامس Index 4) بناءً على الـ CheckBox
+                bool showPrice = chkShowPrice.Checked;
+
+                dgvProducts.Columns[4].Visible = showPrice;
+                if (showPrice)
+                {
+                    dgvProducts.Columns[4].HeaderText = "سعر البيع";
+                    dgvProducts.Columns[4].Width = 180;
+                    dgvProducts.Columns[4].DefaultCellStyle.Format = "N0";
+                }
             }
         }
+
+        private void frmlistofitems_Load(object sender, EventArgs e)
+        {
+            _RefreshPeoplList();
+        }
+        
 
         private void button1_Click(object sender, EventArgs e)
         {
@@ -113,24 +132,56 @@ namespace SAHL.Products
 
             y += 80;
 
-            // 7. أبعاد جدول المواد (التسلسل، اسم المادة)
-            float colSeqWidth = contentWidth * 0.25f;  // التسلسل
-            float colNameWidth = contentWidth * 0.75f; // اسم المادة
+            // 7. التحقق من حالة الـ CheckBox وتحديد أبعاد الأعمدة ديناميكياً
+            bool showPrice = chkShowPrice.Checked; // اسم الـ CheckBox الخاص بك
 
-            float xSeq = marginX + contentWidth - colSeqWidth; // مكان عمود التسلسل (يمين)
-            float xName = marginX;                            // مكان عمود اسم المادة (يسار)
+            float colSeqWidth, colNameWidth, colPriceWidth = 0;
+            float xSeq, xName, xPrice = 0;
 
-            // رسم هيدر الجدول
+            if (showPrice)
+            {
+                // 3 أعمدة (التسلسل، اسم المادة، السعر)
+                colSeqWidth = contentWidth * 0.15f;  // التسلسل (15%)
+                colNameWidth = contentWidth * 0.55f; // اسم المادة (55%)
+                colPriceWidth = contentWidth * 0.30f; // السعر (30%)
+
+                xSeq = marginX + contentWidth - colSeqWidth;
+                xName = xSeq - colNameWidth;
+                xPrice = marginX;
+            }
+            else
+            {
+                // عمودين فقط (التسلسل، اسم المادة)
+                colSeqWidth = contentWidth * 0.25f;  // التسلسل (25%)
+                colNameWidth = contentWidth * 0.75f; // اسم المادة (75%)
+
+                xSeq = marginX + contentWidth - colSeqWidth;
+                xName = marginX;
+            }
+
+            // 8. رسم هيدر الجدول
             float tableHeaderHeight = 32;
             g.FillRectangle(Brushes.WhiteSmoke, marginX, y, contentWidth, tableHeaderHeight);
             g.DrawRectangle(borderPen, marginX, y, contentWidth, tableHeaderHeight);
 
+            // كتابة العناوين ورسم خطوط الفواصل في الهيدر
             g.DrawString("التسلسل", fontHeader, textDarkBlue, new RectangleF(xSeq, y, colSeqWidth, tableHeaderHeight), centerFormat);
             g.DrawString("اسم المادة", fontHeader, textDarkBlue, new RectangleF(xName - 10, y, colNameWidth, tableHeaderHeight), rightFormat);
 
+            if (showPrice)
+            {
+                g.DrawLine(borderPen, xSeq, y, xSeq, y + tableHeaderHeight);
+                g.DrawLine(borderPen, xName, y, xName, y + tableHeaderHeight);
+                g.DrawString("سعر البيع", fontHeader, textDarkBlue, new RectangleF(xPrice, y, colPriceWidth, tableHeaderHeight), centerFormat);
+            }
+            else
+            {
+                g.DrawLine(borderPen, xSeq, y, xSeq, y + tableHeaderHeight);
+            }
+
             y += tableHeaderHeight;
 
-            // 8. طباعة صفوف المواد من _dtAllProducts أو DataGridView
+            // 9. طباعة صفوف المواد
             float rowHeight = 28;
             int seqCounter = 1;
 
@@ -139,23 +190,35 @@ namespace SAHL.Products
                 foreach (DataRow row in _dtAllProducts.Rows)
                 {
                     string seq = seqCounter.ToString();
-                    string prodName = row[1] != null ? row[1].ToString() : ""; // استخدام العمود الثاني لاسم المادة
+                    string prodName = row[1] != null ? row[1].ToString() : ""; // اسم المادة
 
                     // خلفية الصف والإطار
                     g.FillRectangle(Brushes.White, marginX, y, contentWidth, rowHeight);
                     g.DrawRectangle(borderPen, marginX, y, contentWidth, rowHeight);
 
-                    // خط فاصل بين العمودين
-                    g.DrawLine(borderPen, xSeq, y, xSeq, y + rowHeight);
-
-                    // كتابة البيانات
+                    // كتابة التسلسل واسم المادة
                     g.DrawString(seq, fontRows, textBlack, new RectangleF(xSeq, y, colSeqWidth, rowHeight), centerFormat);
                     g.DrawString(prodName, fontRows, textBlack, new RectangleF(xName - 10, y, colNameWidth - 10, rowHeight), rightFormat);
+                    g.DrawLine(borderPen, xSeq, y, xSeq, y + rowHeight);
+
+                    // إظهار وتنسيق السعر إذا كان الـ CheckBox مفعلاً
+                    if (showPrice)
+                    {
+                        g.DrawLine(borderPen, xName, y, xName, y + rowHeight);
+
+                        decimal price = 0;
+                        if (row[4] != DBNull.Value && row[4] != null)
+                        {
+                            price = Convert.ToDecimal(row[4]); // العمود الخامس لسعر البيع
+                        }
+
+                        g.DrawString(price.ToString("N0"), fontRows, textBlack, new RectangleF(xPrice, y, colPriceWidth, rowHeight), centerFormat);
+                    }
 
                     y += rowHeight;
                     seqCounter++;
 
-                    // حماية من تجاوز نهاية الصفحة عند كثرة المواد
+                    // الانتقال لصفحة جديدة عند الامتلاء
                     if (y > e.PageBounds.Height - 60)
                     {
                         e.HasMorePages = true;
@@ -167,8 +230,7 @@ namespace SAHL.Products
             y += 10;
             g.DrawLine(thickPen, marginX, y, marginX + contentWidth, y);
         }
-
-
+        
         private void btnprint_Click(object sender, EventArgs e)
         {
             PrintDocument printDoc = new PrintDocument();
@@ -177,6 +239,11 @@ namespace SAHL.Products
             PrintPreviewDialog previewDialog = new PrintPreviewDialog();
             previewDialog.Document = printDoc;
             previewDialog.ShowDialog();
+        }
+
+        private void chkShowPrice_CheckedChanged(object sender, EventArgs e)
+        {
+            _UpdateColumnsVisibility();
         }
     }
 }
