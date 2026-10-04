@@ -48,5 +48,11 @@ namespace SAHL.Products
         {
             this.Close();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Form frm = new frmlistofitems();
+            frm.ShowDialog();
+        }
     }
 }

@@ -118,6 +118,17 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="button1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAVBJREFUSEvN
+        lTFOAzEQRb9ESQ0dHfRwhzWIA3AA6CloUDpOAhLcASRaUlBQUNITKChTpzB/rG9nd/GydhQknjTyzNd4
+        vu2sFJTiG3x4B6+YSS7Hn2CDQ66y4TBn7IU4wq7yebbXgrM0dgk3fCpN+EPsUF+otJ4ZB7yrtHphPSoT
+        uVkmeqUJO43SQXI9uVlJ5IZJuKaFwx3X61T3w+GGN7htaZP2rA4tg9FTDxH3FhmkOmM81hPrDj+aGpx2
+        Vod9Ww1qB1q7PTUGq1BtwB9wk/pU5Sj1BvyezSTk1IciNJOYFxvUUm1gGm+wnfJ+NHgKjeIf3qDBK/WX
+        kNuJc9HgLDSTaoNaqg2Yn1N/Vh6/mnTiPnFvuYGe5zfYY/8V8ckupZUZlBBudYwtrm+S1mzg8Mg9XyoD
+        YwYXlhdHb7hhutIlWXFFhgwe7HnWEg73GvvXAN/oY4qvyEJ78QAAAABJRU5ErkJggg==
+</value>
+  </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         AAABAAkAEBAAAAEAIABoBAAAlgAAABgYAAABACAAiAkAAP4EAAAgIAAAAQAgAKgQAACGDgAAMDAAAAEA

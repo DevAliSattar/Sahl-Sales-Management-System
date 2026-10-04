@@ -104,3 +104,4 @@ D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Manageme
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.pdb
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.CustomerItem.resources
 D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Accounting.frmAccountsSummary.resources
+D:\SahlCommits\نظام المبيعات سهل المعدل\Sahl-Sales-Management-main\Sahl-Sales-Management-main\SAHL\obj\Debug\SAHL.Products.frmlistofitems.resources
