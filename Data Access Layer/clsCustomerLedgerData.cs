@@ -588,5 +588,39 @@ WHERE i.CustomerID = @CustomerID
 
             return dt;
         }
+
+        public static DataTable GetLedgerByInvoiceID(int invoiceID, SqlConnection con = null, SqlTransaction tran = null)
+        {
+            DataTable dt = new DataTable();
+            bool externalCon = (con != null);
+            if (!externalCon) con = new SqlConnection(clsDataAccessSetting.Connection);
+
+            string query = @"
+        SELECT LedgerID, CustomerID, InvoiceID, EntryNumber, TranDate, Debit, Credit, Notes, SourceType, Currency
+        FROM CustomerLedger
+        WHERE InvoiceID = @InvoiceID
+        ORDER BY LedgerID DESC;";
+
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                if (tran != null) cmd.Transaction = tran;
+                cmd.Parameters.AddWithValue("@InvoiceID", invoiceID);
+
+                try
+                {
+                    if (!externalCon) con.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        dt.Load(reader);
+                    }
+                }
+                finally
+                {
+                    if (!externalCon) con.Close();
+                }
+            }
+
+            return dt;
+        }
     }
 }
