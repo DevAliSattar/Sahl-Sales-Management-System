@@ -32,6 +32,30 @@ namespace SAHL.Products
             
             txtFilter.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             txtFilter.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            dgvProducts.RowsDefaultCellStyle.BackColor = Color.White;
+            dgvProducts.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240); // لون الرمادي الفاتح للأسطر الزوجية
+
+            // تحسين مظهر التحديد (Color Selection)
+            dgvProducts.DefaultCellStyle.SelectionBackColor = Color.SteelBlue;
+            dgvProducts.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // تحسين شكل الخطوط والأعمدة (اختياري)
+            dgvProducts.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvProducts.GridColor = Color.Gainsboro;
+            dgvProducts.EnableHeadersVisualStyles = false;
+            // تفعيل الألوان المتناوبة
+            dgvProducts.RowsDefaultCellStyle.BackColor = Color.White;
+            dgvProducts.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240); // لون الرمادي الفاتح للأسطر الزوجية
+
+            // تحسين مظهر التحديد (Color Selection)
+            dgvProducts.DefaultCellStyle.SelectionBackColor = Color.SteelBlue;
+            dgvProducts.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // تحسين شكل الخطوط والأعمدة (اختياري)
+            dgvProducts.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvProducts.GridColor = Color.Gainsboro;
+            dgvProducts.EnableHeadersVisualStyles = false;
+
             AutoCompleteStringCollection coll = new AutoCompleteStringCollection();
             foreach (DataRow row in _dtAllProducts.Rows)
             {

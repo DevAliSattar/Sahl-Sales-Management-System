@@ -55,7 +55,7 @@
             this.panel1.Controls.Add(this.label1);
             this.panel1.Location = new System.Drawing.Point(-110, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1932, 135);
+            this.panel1.Size = new System.Drawing.Size(2031, 135);
             this.panel1.TabIndex = 1;
             // 
             // label1
@@ -63,7 +63,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 48F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label1.Location = new System.Drawing.Point(602, 7);
+            this.label1.Location = new System.Drawing.Point(771, 20);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(440, 73);
             this.label1.TabIndex = 0;
@@ -97,6 +97,7 @@
             this.dgvProducts.Location = new System.Drawing.Point(2, 235);
             this.dgvProducts.Name = "dgvProducts";
             this.dgvProducts.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
+            this.dgvProducts.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -105,7 +106,7 @@
             dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvProducts.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvProducts.Size = new System.Drawing.Size(1820, 589);
+            this.dgvProducts.Size = new System.Drawing.Size(1919, 699);
             this.dgvProducts.TabIndex = 2;
             // 
             // contextMenuStrip1
@@ -146,7 +147,7 @@
             // 
             this.lblCounts.AutoSize = true;
             this.lblCounts.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCounts.Location = new System.Drawing.Point(1733, 860);
+            this.lblCounts.Location = new System.Drawing.Point(1804, 982);
             this.lblCounts.Name = "lblCounts";
             this.lblCounts.Size = new System.Drawing.Size(38, 29);
             this.lblCounts.TabIndex = 3;
@@ -179,7 +180,7 @@
             this.btnClose.BackColor = System.Drawing.Color.Red;
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.ForeColor = System.Drawing.Color.White;
-            this.btnClose.Location = new System.Drawing.Point(12, 860);
+            this.btnClose.Location = new System.Drawing.Point(12, 964);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(130, 60);
             this.btnClose.TabIndex = 11;
@@ -191,7 +192,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1821, 932);
+            this.ClientSize = new System.Drawing.Size(1924, 1061);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.txtFilter);
             this.Controls.Add(this.cbFilterBy);

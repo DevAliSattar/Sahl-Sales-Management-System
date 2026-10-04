@@ -74,6 +74,20 @@ namespace SAHL.Invoices
 
         private void _InitDetailsTable()
         {
+            // تفعيل الألوان المتناوبة
+            dgvItems.RowsDefaultCellStyle.BackColor = Color.White;
+            dgvItems.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240); // لون الرمادي الفاتح للأسطر الزوجية
+
+            // تحسين مظهر التحديد (Color Selection)
+            dgvItems.DefaultCellStyle.SelectionBackColor = Color.SteelBlue;
+            dgvItems.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // تحسين شكل الخطوط والأعمدة (اختياري)
+            dgvItems.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvItems.GridColor = Color.Gainsboro;
+            dgvItems.EnableHeadersVisualStyles = false;
+
+
             _dtInvoiceDetails = new DataTable();
             _dtInvoiceDetails.Columns.Add("ProductID", typeof(int));
             _dtInvoiceDetails.Columns.Add("اسم المادة", typeof(string));

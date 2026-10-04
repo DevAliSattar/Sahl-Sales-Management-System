@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
 using Business_Logic_Layer;
 namespace SAHL.Invoices
@@ -57,6 +58,18 @@ namespace SAHL.Invoices
         {
             _dtAllInvoices = clsInvoices.GetAllInvoices((byte)_InvoiceType);
             dgvInvoices.DataSource = _dtAllInvoices;
+            // تفعيل الألوان المتناوبة
+            dgvInvoices.RowsDefaultCellStyle.BackColor = Color.White;
+            dgvInvoices.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240); // لون الرمادي الفاتح للأسطر الزوجية
+
+            // تحسين مظهر التحديد (Color Selection)
+            dgvInvoices.DefaultCellStyle.SelectionBackColor = Color.SteelBlue;
+            dgvInvoices.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // تحسين شكل الخطوط والأعمدة (اختياري)
+            dgvInvoices.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvInvoices.GridColor = Color.Gainsboro;
+            dgvInvoices.EnableHeadersVisualStyles = false;
             if (dgvInvoices.Columns.Contains("InvoiceType")) // أو "invoice type" حسب اسم العمود في الداتا سورس
             {
                 dgvInvoices.Columns["InvoiceType"].Visible = false;

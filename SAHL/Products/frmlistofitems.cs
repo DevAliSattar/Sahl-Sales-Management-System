@@ -32,6 +32,18 @@ namespace SAHL.Products
 
         private void _UpdateColumnsVisibility()
         {
+            // تفعيل الألوان المتناوبة
+            dgvProducts.RowsDefaultCellStyle.BackColor = Color.White;
+            dgvProducts.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 240); // لون الرمادي الفاتح للأسطر الزوجية
+
+            // تحسين مظهر التحديد (Color Selection)
+            dgvProducts.DefaultCellStyle.SelectionBackColor = Color.SteelBlue;
+            dgvProducts.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            // تحسين شكل الخطوط والأعمدة (اختياري)
+            dgvProducts.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvProducts.GridColor = Color.Gainsboro;
+            dgvProducts.EnableHeadersVisualStyles = false;
             if (dgvProducts.Rows.Count > 0 || dgvProducts.Columns.Count > 0)
             {
                 // 1. إخفاء جميع الأعمدة أولاً
