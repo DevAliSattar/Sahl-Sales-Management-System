@@ -459,19 +459,19 @@ namespace SAHL.Invoices
             decimal debitAmount = 0;  // مدين
             decimal creditAmount = 0; // دائن
             string statusText = cmbStatus.Text.Trim();
+            bool isReturned = statusText.Contains("راجع");
 
             if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
             {
                 // --- فاتورة مبيعات ---
-                debitAmount = total; // إجمالي الفاتورة دين على الزبون
+                debitAmount = total;
 
                 if (statusText.Contains("كاش"))
                 {
-                    creditAmount = total; // سداد كامل
+                    creditAmount = total;
                 }
                 else if (statusText.Contains("آجل") || statusText.Contains("اجل"))
                 {
-                    // قراءة المبلغ المدفوع جزئياً من txtPaidAmount
                     if (!string.IsNullOrWhiteSpace(txtPaidAmount.Text))
                     {
                         decimal.TryParse(
@@ -492,11 +492,11 @@ namespace SAHL.Invoices
             else // clsInvoices.enInvoiceType.Purchases
             {
                 // --- فاتورة مشتريات ---
-                creditAmount = total; // إجمالي الفاتورة دائن للمورد
+                creditAmount = total;
 
                 if (statusText.Contains("كاش"))
                 {
-                    debitAmount = total; // تسديد كامل للمورد
+                    debitAmount = total;
                 }
                 else if (statusText.Contains("آجل") || statusText.Contains("اجل"))
                 {
@@ -518,43 +518,58 @@ namespace SAHL.Invoices
                 }
             }
 
-            // 4. تعبئة كائن الفاتورة الأساسي
-            _Invoice.CustomerID = custID;
-            _Invoice.InvoiceDate = dtpInvoiceDate.Value;
-            _Invoice.Status = statusText;
-            _Invoice.Currency = currency;
-            _Invoice.TotalAmount = (_Invoice.Status == "راجع") ? 0 : total;
+            // === تصفير الأثر المالي إذا كانت الحالة راجع ===
+            if (isReturned)
+            {
+                debitAmount = 0;
+                creditAmount = 0;
+            }
 
             try
             {
-                // 5. في حالة التعديل: إرجاع الكميات القديمة وحذف التفاصيل القديمة
+                // 4. في حالة التعديل: التراجع عن المخزون بناءً على **الحالة القديمة** قبل التعديل
                 if (_Mode == enMode.Update)
                 {
-                    DataTable oldDetails = clsInvoiceDetails.GetInvoiceDetails(_Invoice.InvoiceID);
-                    foreach (DataRow row in oldDetails.Rows)
+                    // حفظ الحالة القديمة قبل إسناد القيم الجديدة للكائن
+                    bool oldWasReturned = !string.IsNullOrEmpty(_Invoice.Status) && _Invoice.Status.Contains("راجع");
+
+                    // نرجع الكميات القديمة للمخزن فقط إذا كانت الفاتورة القديمة عادية وليست راجع
+                    if (!oldWasReturned)
                     {
-                        int prodId = (int)row["ProductID"];
-                        int oldQty = (int)row["Quantity"];
-                        clsProducts prod = clsProducts.Find(prodId);
-
-                        if (prod != null)
+                        DataTable oldDetails = clsInvoiceDetails.GetInvoiceDetails(_Invoice.InvoiceID);
+                        foreach (DataRow row in oldDetails.Rows)
                         {
-                            if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
-                                prod.QuantityInStock += oldQty;
-                            else
-                                prod.QuantityInStock -= oldQty;
+                            int prodId = (int)row["ProductID"];
+                            int oldQty = (int)row["Quantity"];
+                            clsProducts prod = clsProducts.Find(prodId);
 
-                            prod.Save();
+                            if (prod != null)
+                            {
+                                if (_InvoiceType == clsInvoices.enInvoiceType.Sales)
+                                    prod.QuantityInStock += oldQty; // إرجاع الكمية المخصومة للمخزن
+                                else
+                                    prod.QuantityInStock -= oldQty; // خصم الكمية المضافة للمخزن
+
+                                prod.Save();
+                            }
                         }
                     }
 
+                    // حذف التفاصيل القديمة لإعادة إدراج التفاصيل الجديدة
                     clsInvoiceDetails.DeleteDetailsByInvoiceID(_Invoice.InvoiceID);
                 }
+
+                // 5. تعبئة القيم الجديدة بكائن الفاتورة الآن (بعد معالجة الحالة القديمة)
+                _Invoice.CustomerID = custID;
+                _Invoice.InvoiceDate = dtpInvoiceDate.Value;
+                _Invoice.Status = statusText;
+                _Invoice.Currency = currency;
+                _Invoice.TotalAmount = isReturned ? 0 : total;
 
                 // 6. حفظ الفاتورة الأساسية
                 if (_Invoice.Save())
                 {
-                    // 7. حفظ التفاصيل الجديدة وتحديث المخزون
+                    // 7. حفظ التفاصيل الجديدة وتحديث المخزون للحالة الجديدة
                     foreach (DataRow row in _dtInvoiceDetails.Rows)
                     {
                         clsInvoiceDetails detail = new clsInvoiceDetails();
@@ -565,7 +580,8 @@ namespace SAHL.Invoices
                         detail.Subtotal = (decimal)row["الاجمالي"];
                         detail.Save();
 
-                        if (_Invoice.Status != "راجع")
+                        // إذا كانت الحالة الجديدة "راجع"، لا نخصم أو نضيف أي كميات جديدة للمخزن
+                        if (!isReturned)
                         {
                             clsProducts product = clsProducts.Find(detail.ProductID);
                             if (product != null)
@@ -580,7 +596,7 @@ namespace SAHL.Invoices
                         }
                     }
 
-                    // 8. مزامنة القيد المحاسبي ومبلغ المسدد جزئياً/كلياً في CustomerLedger
+                    // 8. مزامنة القيد المحاسبي المالي
                     string note = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "فاتورة مبيعات #" : "فاتورة مشتريات #";
 
                     clsCustomerLedger.SyncInvoiceLedger(
@@ -590,7 +606,7 @@ namespace SAHL.Invoices
                         debitAmount,
                         creditAmount,
                         currency,
-                        note + _Invoice.InvoiceID,
+                        note + _Invoice.InvoiceID + (isReturned ? " (مرجعة)" : ""),
                         null,
                         null,
                         (byte)_InvoiceType
@@ -599,7 +615,7 @@ namespace SAHL.Invoices
                     // 9. مزامنة رصيد الزبون
                     _SyncCustomerBalance(custID, currency);
 
-                    MessageBox.Show("تم حفظ الفاتورة وتحديث الحساب بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("تم حفظ الفاتورة وتحديث الحساب والمخزون بنجاح", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     this.Close();
                 }
                 else
@@ -612,7 +628,6 @@ namespace SAHL.Invoices
                 MessageBox.Show("حدث خطأ أثناء الحفظ: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();

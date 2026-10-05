@@ -25,7 +25,7 @@ namespace SAHL.Invoices
         private void frmManageInvoices_Load(object sender, EventArgs e)
         {
             this.Text = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? "إدارة المبيعات" : "إدارة المشتريات";
-            
+            lblTitle.Text = (_InvoiceType == clsInvoices.enInvoiceType.Sales) ? " المبيعات" : "المشتريات";
             dgvInvoices.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvInvoices.CellDoubleClick += dgvInvoices_CellDoubleClick;
             _RefreshInvoicesList();
