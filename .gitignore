@@ -3,3 +3,6 @@ bin/
 obj/
 *.suo
 *.user
+OfflineLicenseGenerator/
+SAHL_Setup.exe
+SAHL.iss
